@@ -1,0 +1,38 @@
+{
+  "generated_utc": "2026-12-26T09:47:17Z",
+  "parity_checks": 38,
+  "sanitizer_logs": {
+    "k1_cu_initcheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "d3f40e5bd9b6380d5ef0cc653424fb05550b98241230cefe269ba6f70828f5e5"
+    },
+    "k1_cu_memcheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "6286e84e552c94b4395256a3b3f174c12106b8d53422d694c28b01fbbc71614a"
+    },
+    "k1_cu_racecheck.log": {
+      "summary": "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+      "sha256": "2dd47b5c0add3c0eebb8c31c3c8cade0f3c655739473f52aa4511104850408a3"
+    },
+    "k1_cu_synccheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "06d55bac54e073c50971094593b4b4fec19a1ee2d38a164ca9032b0e5685b5b0"
+    },
+    "k1_rs_initcheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "bc1055a08247c0837544bdfa18ce83c55436513e947d572ff8f80dc8b0c0e87a"
+    },
+    "k1_rs_memcheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "dbedf59468f2d7cd751725cdc8d0c340b0236e926a3a0f4a0384df12e6449139"
+    },
+    "k1_rs_racecheck.log": {
+      "summary": "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)",
+      "sha256": "a6826cc1d029781cfc8f0d57740df27bdeeffec5e3b50e9a821e8046a1dd6f5e"
+    },
+    "k1_rs_synccheck.log": {
+      "summary": "========= ERROR SUMMARY: 0 errors",
+      "sha256": "163ae1fb4f8b626f1431a8a17e416663426938cc3ee1f735a81eec14d1924ea0"
+    }
+  }
+}

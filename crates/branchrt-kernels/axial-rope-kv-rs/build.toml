@@ -1,0 +1,20 @@
+# hf-kernel-builder build manifest (scaffold — NOT validated; Nix + kernel-builder
+# are absent on spark-1240 and on the Windows dev host, see
+# crates/branchrt-kernels/TOOLCHAIN_PINS_SPARK.md §4).
+# Layout follows docs/v01_kernel_shortlist.md §4 and huggingface/kernels-community-rs.
+[general]
+name = "axial-rope-kv-rs"
+version = "0.1.0"
+edition = 6
+backends = ["cuda"]
+
+[cargo]
+cargo-manifest = "Cargo.toml"
+
+# Toolchain pins (mirrored in rust-toolchain.toml):
+#   rustc  : nightly-2026-08-28 (LLVM 23.1.0) — required by cuda-oxide 0.2.1
+#   CUDA   : 13.0.x verified (13.0.88 on spark-1240); sm_121a / GB10 validated
+#   cuda-oxide git rev : 55fa80345539beebb59a657c2c4498cb591bf224
+#   cuda-core          : 0.3.1
+# tvm-ffi / DLPack host bindings are NOT yet wired (no tvm-ffi on Spark);
+# the verified path today is ctypes -> build/libaxial_rope_kv.so (CUDA C++ fallback).

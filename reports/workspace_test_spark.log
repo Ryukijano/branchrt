@@ -1,0 +1,170 @@
+   Compiling branchrt-core v0.1.0 (/home/aimsgroupuol/projects/branchrt/crates/branchrt-core)
+   Compiling proc-macro2 v1.0.112
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling branchrt-arena v0.1.0 (/home/aimsgroupuol/projects/branchrt/crates/branchrt-arena)
+   Compiling branchrt-sched v0.1.0 (/home/aimsgroupuol/projects/branchrt/crates/branchrt-sched)
+   Compiling branchrt-py v0.1.0 (/home/aimsgroupuol/projects/branchrt/crates/branchrt-py)
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+   Compiling branchrt-mcp v0.1.0 (/home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.31s
+     Running unittests src/lib.rs (target-workspace/debug/deps/branchrt_arena-cab736663abc3fb0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/arena_tests.rs (target-workspace/debug/deps/arena_tests-5c5fddf800e3a82e)
+
+running 10 tests
+test generation_checked_handles_reject_stale ... ok
+test cow_shared_blocks_copy_only_on_write ... ok
+test dlpack_import_validation_fails_closed ... ok
+test double_release_and_reclaim_without_release_fail ... ok
+test ledger_admission_fails_closed_before_alloc ... ok
+test frozen_prefix_denies_mutation ... ok
+test staging_requires_explicit_policy_and_stays_bounded ... ok
+test ring_wraparound_evicts_oldest_in_place ... ok
+test wrong_handle_kind_rejected ... ok
+test reclamation_waits_for_events_then_drains_to_zero ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test ledger_preflight_admission_and_suggested_chunk_robojepa_1b_model ... ok
+test transfer_policy_device_only_rejects_host_copy ... ok
+test deferred_reclamation_and_zero_leak_accounting ... ok
+test adapter_trait_manifest_and_trace_json_serialization ... ok
+test dtype_byte_sizes_and_no_hidden_upcasts ... ok
+test unified_memory_gb10_vs_discrete_h200_l40s_accounting ... ok
+test typed_ids_and_generation_checks ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test cancellation_is_idempotent ... ok
+test api_error_envelope_shape ... ok
+test export_trace_rejects_path_traversal ... ok
+test deterministic_json_field_names ... ok
+test invalid_enum_tag_rejected ... ok
+test service_validation_rejects_bad_requests ... ok
+test unknown_fields_rejected ... ok
+test transport_tool_names_complete ... ok
+test proto_rpc_parity ... ok
+test serde_round_trip_all_tools ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test errors::tests::structured_error_carries_code_and_action ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test dlpack_dtype_codes_round_trip ... ok
+test adapter_factory_seam_is_generic ... ok
+test dlpack_import_validates_and_propagates_read_only ... ok
+test engine_create_fork_execute_cancel_mock_path ... ok
+test engine_fail_closed_paths ... ok
+test handles_generation_checks_and_expiry ... ok
+test structured_errors_carry_stable_codes ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 15 tests
+     Running unittests src/lib.rs (target-workspace/debug/deps/branchrt_core-cdc979d1a6104ab1)
+     Running tests/core_contracts.rs (target-workspace/debug/deps/core_contracts-2e38682c6a9ab26e)
+     Running unittests src/lib.rs (target-workspace/debug/deps/branchrt_mcp-7bcfe6054df388ce)
+     Running tests/schema_tests.rs (target-workspace/debug/deps/schema_tests-5221620c4337f637)
+     Running unittests src/lib.rs (target-workspace/debug/deps/branchrt_py-40e3a79c97155c63)
+     Running tests/contract_tests.rs (target-workspace/debug/deps/contract_tests-ea81021ec818f382)
+     Running unittests src/lib.rs (target-workspace/debug/deps/branchrt_sched-5532222eade9647d)
+test cancel::tests::cancel_is_idempotent_and_shared ... ok
+test planner::tests::max_batch_hint_caps_chunk ... ok
+test planner::tests::suggested_chunk_respects_budget ... ok
+test planner::tests::chunk_ranges_cover_all_candidates ... ok
+test planner::tests::zero_headroom_is_typed_error ... ok
+test rank::tests::exact_ties_break_lowest_index ... ok
+test rank::tests::mismatched_uncertainty_len_rejected ... ok
+test rank::tests::nan_scores_sort_last ... ok
+test rng::tests::draw_f32_in_unit_interval ... ok
+test rng::tests::seed_is_index_keyed_not_order_keyed ... ok
+test rng::tests::stream_matches_free_function ... ok
+test planner::tests::full_batch_fits_in_one_pass ... ok
+test rank::tests::descending_order_with_indices ... ok
+test trace::tests::logical_clock_traces_are_deterministic ... ok
+test trace::tests::per_exec_export_filters ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test budget_admission_auto_chunks_oversized_batch ... ok
+test cancel_execution_lookup ... ok
+test budget_admission_rejects_when_one_candidate_cannot_fit ... ok
+test cancellation_reclaims_all_bytes ... ok
+test device_only_blocks_adapter_host_syncs ... ok
+test deterministic_tie_break_lowest_index ... ok
+test staged_copy_policy_permits_bounded_transfer ... ok
+test suggested_chunk_sizes_rollout ... ok
+test trace_is_serialized_and_scoped ... ok
+test results_are_invariant_under_chunk_size ... ok
+test step_call_budget_is_enforced ... ok
+test pending_release_counts_until_event_completes ... ok
+     Running tests/deterministic.rs (target-workspace/debug/deps/deterministic-df6e09d34275b9a3)
+test device_only_blocks_runtime_host_copies ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests branchrt_arena
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests branchrt_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests branchrt_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests branchrt_py
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests branchrt_sched
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

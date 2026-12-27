@@ -1,0 +1,59 @@
+{
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)",
+  "checks": [
+    {
+      "name": "ptr_table_float32_biasFalse",
+      "pass": true,
+      "detail": "max_abs=4.768e-07"
+    },
+    {
+      "name": "ptr_table_float32_biasTrue",
+      "pass": true,
+      "detail": "max_abs=9.537e-07"
+    },
+    {
+      "name": "ptr_table_float16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_float16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=3.815e-06"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ring_pos_sentinel_skip",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130",
+  "bench": {
+    "L": 7,
+    "B": 128,
+    "Hq": 4,
+    "Hkv": 4,
+    "N": 602,
+    "D": 128,
+    "dtype": "float16",
+    "median_ms": 15.324128150939941,
+    "min_ms": 15.090751647949219,
+    "max_ms": 15.988639831542969,
+    "rw_gb": 2.76168704,
+    "eff_gbps": 180.2182161880841,
+    "mem_available_gib": 105.14
+  }
+}

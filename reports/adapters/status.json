@@ -1,0 +1,50 @@
+{
+  "slice": "branchrt external adapters (disjoint)",
+  "scope_edited": ["integrations/**", "reports/adapters/**"],
+  "research_repos_untouched": true,
+  "local_gpu_workloads_run": false,
+  "files": {
+    "integrations/robojepa/manifest.json": "adapter contract (state/action/dtype/snapshot/host-sync)",
+    "integrations/robojepa/run_invariance.py": "real-checkpoint invariance runner interface (parity|rollout)",
+    "integrations/lewm/manifest.json": "PushT contract + identity guard",
+    "integrations/lewm/pusht_adapter.py": "inspect-before-run; refuses non-PushT configs",
+    "integrations/geosurg/manifest.json": "synthetic-only contract",
+    "integrations/geosurg/prefix_replay_fallback.py": "PrefixReplayFallback deterministic replay",
+    "integrations/cluster/calder_kernel_validate.sbatch": "1n/1g/30min H200 kernel validation",
+    "integrations/cluster/aire_kernel_validate.sbatch": "1n/1g/30min L40S kernel validation",
+    "integrations/cluster/README.md": "staging instructions",
+    "integrations/isambard/robojepa_invariance.sbatch": "1n/1g/30min GH200 real-ckpt invariance",
+    "integrations/isambard/model_hook.py": "load_wm hook stub for repo-specific loader",
+    "integrations/isambard/README.md": "submission instructions"
+  },
+  "verification": {
+    "host": "spark-1240-tailscale",
+    "py_compile_all": "pass",
+    "lewm_guard_accepts_pusht_config": "pass",
+    "lewm_guard_refuses_droid_config_input_dim_35": "pass",
+    "geosurg_self_check": "pass",
+    "synthetic_shim_parity_verify_invariance_py": "pass (prior session, unchanged files)"
+  },
+  "synthetic_vs_real": {
+    "synthetic_verified": ["geosurg prefix_replay_fallback", "lewm config guard", "robojepa shim math parity"],
+    "real_blocked": {
+      "robojepa_22m_rollout_invariance": "isambard_clifton_auth + model_hook.load_wm unimplemented",
+      "lewm_pusht_weight_load_rollout": "guard green; deferred to cluster job",
+      "geosurg_real_workload": "none exists in repo (not a temporary blocker)"
+    }
+  },
+  "cluster_status": {
+    "spark-1240-tailscale": "UP",
+    "calder": "DOWN (needs human Duo)",
+    "aire": "DOWN (needs human Duo)",
+    "isambard_u6xn": "TIMEOUT banner exchange (Clifton login likely expired)"
+  },
+  "constraints_observed": [
+    "no local GPU/benchmark runs",
+    "no downloads inside jobs",
+    "no architecture mixing (x86 Calder/Aire vs aarch64 Isambard kept separate)",
+    "default 1 node / 1 GPU / 00:30:00 on all sbatch",
+    "no credentials requested/stored/logged; no interactive Duo initiated",
+    "no results/checkpoints/research repos edited or deleted"
+  ]
+}

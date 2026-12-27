@@ -1,0 +1,58 @@
+{
+  "crate": "branchrt-sched",
+  "date": "2026-12-25",
+  "scope": "v0.2 chunk planner + chunked executor + deterministic RNG + cancellation + FP32 rank + typed ops + trace export",
+  "files": [
+    "crates/branchrt-sched/Cargo.toml",
+    "crates/branchrt-sched/src/lib.rs",
+    "crates/branchrt-sched/src/rng.rs",
+    "crates/branchrt-sched/src/planner.rs",
+    "crates/branchrt-sched/src/executor.rs",
+    "crates/branchrt-sched/src/cancel.rs",
+    "crates/branchrt-sched/src/rank.rs",
+    "crates/branchrt-sched/src/trace.rs",
+    "crates/branchrt-sched/src/mock.rs",
+    "crates/branchrt-sched/tests/deterministic.rs",
+    "reports/sched/STATUS.md",
+    "reports/sched/status.json"
+  ],
+  "compute": {
+    "host": "spark-1240-tailscale (DGX Spark, aarch64)",
+    "remote_path": "~/projects/branchrt/crates/branchrt-sched",
+    "toolchain": "rustc/cargo 1.95.0 aarch64-unknown-linux-gnu",
+    "command": "CARGO_TARGET_DIR=target-sched cargo test",
+    "local_gpu_used": false,
+    "core_parity": "remote branchrt-core verified byte-identical to local before build"
+  },
+  "tests": {
+    "unit": { "passed": 15, "failed": 0 },
+    "integration": { "passed": 13, "failed": 0 },
+    "warnings": 0,
+    "cuda_required": false,
+    "coverage": [
+      "budget admission (auto-chunk + hard reject with suggested_chunk)",
+      "suggested chunk sizing incl. max_batch_hint",
+      "chunk-order invariance of RNG seeds/scores/metas (chunk 64 vs 13 vs 1)",
+      "deterministic lowest-index tie-break + num_tied_at_cutoff",
+      "graceful/abort cancellation with full ledger reclamation",
+      "M4 pending-release accounting (EventNeverReady hook)",
+      "DeviceOnly host-copy/host-sync enforcement (declared + runtime)",
+      "AllowStagedCopy permit path",
+      "max_step_calls BudgetExceeded",
+      "deterministic JSONL trace export scoped per exec"
+    ]
+  },
+  "typed_ops": {
+    "estimate_resources": "Engine::estimate",
+    "execute_rollouts": "Engine::execute",
+    "cancel_execution": "Engine::cancel_execution + CancellationToken",
+    "rank_trajectories": "rank_top_k",
+    "export_trace": "TraceLog::to_jsonl_for"
+  },
+  "blockers": [],
+  "notes": [
+    "Crate is its own workspace root ([workspace] table in its Cargo.toml) because root Cargo.toml may not be edited; depends on branchrt-core via path.",
+    "Cancellation returns ExecutionResult{status: Cancelled} with partial per-index scores; reclamation identical for success/cancel/error paths.",
+    "ReclaimHook abstracts cudaEventQuery for M4 gating; EventReadyNow ships, EventNeverReady used in tests."
+  ]
+}

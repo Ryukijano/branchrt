@@ -1,0 +1,41 @@
+{
+  "aire": {
+    "job_id": "10222840",
+    "state": "COMPLETED",
+    "gpu": "NVIDIA L40S",
+    "torch": "2.11.0+cu126",
+    "k1": {
+      "parity_passed": 38,
+      "parity_total": 38,
+      "quant_1b_speedup": 11.707,
+      "dequant_1b_speedup": 6.419,
+      "memcheck": "0 errors; compact 24/24 PASS (raw log)"
+    },
+    "rope": {
+      "parity_passed": 7,
+      "parity_total": 7,
+      "median_ms": 4.09497594833374,
+      "eff_gbps": 674.4086106595424,
+      "memcheck": "0 errors; compact 3/3 PASS"
+    },
+    "k2": {
+      "parity_passed": 11,
+      "parity_total": 11,
+      "median_ms": 3.8092799186706543,
+      "speedup": 10.076613050107785,
+      "eff_gbps": 670.9677562608599,
+      "memcheck": "0 errors; compact 6/6 PASS"
+    }
+  },
+  "calder": {
+    "job_id": "1376449",
+    "state": "PENDING",
+    "reason": "Priority",
+    "estimated_start": "2026-12-26T22:18:00 (scheduler estimate)",
+    "note": "H200 validation submitted but not yet run; do not claim H200 results"
+  },
+  "isambard": {
+    "state": "BLOCKED",
+    "reason": "Perch reports logins closed until 5 January 2027"
+  }
+}

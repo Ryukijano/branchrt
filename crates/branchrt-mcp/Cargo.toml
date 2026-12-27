@@ -1,0 +1,29 @@
+[package]
+name = "branchrt-mcp"
+description = "Typed ExecutionService control-plane schema (10 tools) shared by MCP, CLI, and gRPC frontends for BranchRT"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+rust-version = "1.89"
+
+[features]
+default = ["cli"]
+# Transport frontends are feature-gated seams; each only re-serializes the
+# same typed request/response schema — no transport-specific types.
+cli = []
+mcp = []
+grpc = []
+
+[dependencies]
+branchrt-core = { path = "../branchrt-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+# Standalone package: intentionally not listed in the root workspace `members`
+# (root Cargo.toml is a shared file this slice must not edit). An empty
+# [workspace] table makes this crate its own workspace root so `cargo test`
+# works in isolation; `branchrt-core` is still reachable via the path dep.

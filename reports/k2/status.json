@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-26",
+  "host": "spark-1240-tailscale",
+  "gpu": "NVIDIA GB10",
+  "arch": "sm_121a",
+  "cuda": "13.0.88",
+  "torch": "2.11.0+cu130",
+  "cuda_fallback": {
+    "status": "done",
+    "artifact": "build/libtraj_risk_reduce.so",
+    "version": "branchrt-k2-fallback 0.1.0 (cuda-13.0)",
+    "parity": {"passed": 11, "total": 11},
+    "bench": {
+      "shape": {"B": 1024, "T": 5, "V": 2, "P": 300, "D": 1664},
+      "dtype": "float16",
+      "metric": "l1",
+      "median_ms": 156.517,
+      "min_ms": 152.886,
+      "max_ms": 162.098,
+      "eager_median_ms": 1564.037,
+      "speedup": 9.993,
+      "rw_gb": 10.2236,
+      "eff_gbps": 65.32
+    },
+    "sanitizers": {
+      "memcheck": {"rc": 0, "errors": 0},
+      "racecheck": {"rc": 0, "hazards": 0, "errors": 0, "warnings": 0},
+      "initcheck": {"rc": 0, "errors": 0},
+      "synccheck": {"rc": 0, "errors": 0}
+    },
+    "logs": [
+      "reports/k2/logs/k2_memcheck.log",
+      "reports/k2/logs/k2_racecheck.log",
+      "reports/k2/logs/k2_initcheck.log",
+      "reports/k2/logs/k2_synccheck.log"
+    ]
+  },
+  "cutile": {
+    "status": "blocked",
+    "scaffold": "crates/branchrt-kernels/traj-risk-rs/cutile-rs",
+    "blockers": [
+      "tileiras absent (requires CUDA >= 13.2; host has 13.0.88)",
+      "cuda.tile module not installed",
+      "Nix not installed (kernel-builder flake unusable)"
+    ],
+    "compiled": false
+  },
+  "remaining_gaps": [
+    "dead flattened-cosine path in cuda/traj_risk_reduce.cu (unreachable, cosmetic)",
+    "cutile-rs port cannot compile until CUDA >= 13.2 toolchain is available"
+  ]
+}

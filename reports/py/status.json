@@ -1,0 +1,61 @@
+{
+  "slice": "branchrt-py",
+  "date": "2026-12-26",
+  "status": "pass",
+  "host": "spark-1240-tailscale",
+  "arch": "aarch64-unknown-linux-gnu",
+  "toolchain": {
+    "rustc": "1.95.0",
+    "python": "3.12.3",
+    "maturin": "1.17.1",
+    "pyo3": "0.23.5"
+  },
+  "files": [
+    "crates/branchrt-py/Cargo.toml",
+    "crates/branchrt-py/pyproject.toml",
+    "crates/branchrt-py/README.md",
+    "crates/branchrt-py/src/lib.rs",
+    "crates/branchrt-py/src/errors.rs",
+    "crates/branchrt-py/src/handles.rs",
+    "crates/branchrt-py/src/dlpack.rs",
+    "crates/branchrt-py/src/engine.rs",
+    "crates/branchrt-py/src/python.rs",
+    "crates/branchrt-py/python/branchrt/__init__.py",
+    "crates/branchrt-py/python/branchrt/py.typed",
+    "crates/branchrt-py/tests/contract_tests.rs",
+    "crates/branchrt-py/tests_py/test_bindings.py"
+  ],
+  "evidence": {
+    "cargo_test_offline_default": {"passed": 8, "failed": 0},
+    "cargo_test_offline_features_python": {"passed": 8, "failed": 0},
+    "clippy_branchrt_py_warnings": 0,
+    "maturin_develop": "branchrt-0.1.0-cp39-abi3-linux_aarch64.whl installed editable",
+    "pytest": {"passed": 6, "failed": 0},
+    "commands": [
+      "CARGO_TARGET_DIR=~/projects/branchrt/target-py cargo test --offline",
+      "CARGO_TARGET_DIR=~/projects/branchrt/target-py cargo test --offline --features python",
+      "CARGO_TARGET_DIR=~/projects/branchrt/target-py cargo clippy --offline --all-targets [--features python]",
+      "~/projects/branchrt/.venv/bin/maturin develop",
+      "~/projects/branchrt/.venv/bin/python -m pytest tests_py -q"
+    ]
+  },
+  "design": {
+    "gil": "all blocking Engine methods wrapped in py.allow_threads; MutexGuard locked inside the Ungil closure (D4 enforced by layering: engine.rs has zero Python types)",
+    "errors": "BranchError -> branchrt.BranchError with .code/.suggested_action/.retryable from ErrorCode",
+    "dlpack": "descriptor-level fail-closed validation via branchrt-arena DlTensorSpec::validate_import (D2/D3); no unsafe, no DLManagedTensor FFI in this slice",
+    "adapter_seam": "AdapterFactory trait; EngineInner generic over WorldModelAdapter; MockAdapter backend",
+    "features": "python (pyo3+macros+abi3-py39) optional; extension-module separate so cargo test links without libpython"
+  },
+  "blockers_open": [],
+  "blockers_resolved": [
+    "pyo3 absent from Spark cargo cache; resolved via cargo fetch (network reachable). Offline default-feature tests unaffected.",
+    "pyo3 default-features=false dropped macros; added explicitly",
+    "MutexGuard !Send across allow_threads; lock moved inside closure",
+    "maturin needed project.version and extension-module feature split"
+  ],
+  "deferred": [
+    "DLManagedTensor extern \"C\" deleter plumbing (D1) — unsafe kernel bridge slice",
+    "PyCallbackAdapter (PyObject WorldModelAdapter) — seam (AdapterFactory/generic EngineInner) in place, adapter not implemented"
+  ],
+  "venv": "~/projects/branchrt/.venv (new, separate; ~/aimsenv untouched)"
+}

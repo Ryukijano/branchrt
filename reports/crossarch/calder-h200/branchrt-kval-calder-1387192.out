@@ -1,0 +1,103 @@
+== environment ==
+calder-h200-07
+2026-12-26T22:41:05Z
+NVIDIA H200 NVL, 9.0, 143771 MiB
+/uol/apps/calder/Spack/opt-2026-07-01/linux-zen5/cuda-13.3.0-msgvvcowsiadsxkzqblv5mbxecenmws5/bin/nvcc
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Fri_Apr_24_07:22:02_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.33
+Build cuda_13.3.r13.3/compiler.37862127_0
+torch 2.8.0+cu126 cuda 12.6 available True
+device NVIDIA H200 NVL capability (9, 0)
+== build sm arch sm_90 ==
+-rwxr-xr-x 1 kcwp264 domain users 1.1M Dec 26 22:41 crates/branchrt-kernels/axial-rope-kv-rs/build/libaxial_rope_kv.so
+-rwxr-xr-x 1 kcwp264 domain users 2.2M Dec 26 22:41 crates/branchrt-kernels/build/libkv_gather_scatter.so
+-rwxr-xr-x 1 kcwp264 domain users 1.2M Dec 26 22:41 crates/branchrt-kernels/traj-risk-rs/build/libtraj_risk_reduce.so
+== parity and benchmarks ==
+Loaded: branchrt-k1-cuda 0.1.0 (cuda-13.0 sm_121a)
+GPU: NVIDIA H200 NVL, cc=(9, 0), MemAvailable=1427.0 GiB
+=== Running Parity Suite ===
+  [PASS] identity_vec16_float16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_float16_int64 (bitwise 0-diff)
+  [PASS] identity_vec16_bfloat16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_bfloat16_int64 (bitwise 0-diff)
+  [PASS] identity_vec16_float32_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_float32_int64 (bitwise 0-diff)
+  [PASS] identity_scalar_prime_noncontig_float16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_bfloat16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_float32 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_noncontig_outer_has_t0 (whole-slot has_t=0)
+  [PASS] identity_empty_ops
+  [PASS] identity_pointer_table_8L (8 separate layer tensors, 1 launch)
+  [PASS] quant_dequant_float16_G128 (sc=0.00e+00, q_max=1 (2 @1LSB), deq=0.00e+00, cos=0.999956)
+  [PASS] quant_dequant_float16_G32 (sc=0.00e+00, q_max=1 (1 @1LSB), deq=0.00e+00, cos=0.999979)
+  [PASS] quant_dequant_float16_G64 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999971)
+  [PASS] quant_dequant_float16_G13 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999980)
+  [PASS] quant_dequant_bfloat16_G128 (sc=0.00e+00, q_max=1 (17 @1LSB), deq=0.00e+00, cos=0.999964)
+  [PASS] quant_dequant_bfloat16_G32 (sc=0.00e+00, q_max=1 (16 @1LSB), deq=0.00e+00, cos=0.999977)
+  [PASS] quant_dequant_bfloat16_G64 (sc=0.00e+00, q_max=1 (18 @1LSB), deq=0.00e+00, cos=0.999970)
+  [PASS] quant_dequant_bfloat16_G13 (sc=0.00e+00, q_max=1 (3 @1LSB), deq=0.00e+00, cos=0.999978)
+  [PASS] quant_dequant_float32_G128 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999959)
+  [PASS] quant_dequant_float32_G32 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999978)
+  [PASS] quant_dequant_float32_G64 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999960)
+  [PASS] quant_dequant_float32_G13 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999983)
+  [PASS] quant_strict_finite_err_flag (err=1)
+  [PASS] val_clean_with_dup_sentinels
+  [PASS] val_reject_neg_lt_m1
+  [PASS] val_reject_oob
+  [PASS] val_reject_dup_dst_t
+  [PASS] val_allow_same_slot_diff_t
+  [PASS] val_reject_alias_overlap
+  [PASS] val_allow_alias_disjoint
+  [PASS] tail_warp_nops_1
+  [PASS] tail_warp_nops_31
+  [PASS] tail_warp_nops_32
+  [PASS] tail_warp_nops_33
+  [PASS] tail_warp_nops_65
+  [PASS] quant_dequant_ptr_table_4L (min_cos=0.999977)
+Parity PASSED: 38 checks
+=== Running GB10 Benchmarks ===
+  [BENCH] 1B_40L_B32_torch_cat_roll: med=7.839 ms, eff=1610.6 GB/s
+  [BENCH] 1B_40L_B32_T1_py_loop_quant_i8: med=8.548 ms, eff=139.9 GB/s
+  [BENCH] 1B_40L_B32_T1_k1_ptrs_quant_i8: med=2.991 ms, eff=399.9 GB/s (2.86x)
+  [BENCH] 1B_40L_B32_py_loop_slice_copy: med=1.123 ms, eff=1404.8 GB/s
+  [BENCH] 1B_40L_B32_py_loop_index_copy: med=1.372 ms, eff=1149.9 GB/s
+  [BENCH] 1B_40L_B32_k1_ptrs_1launch: med=0.721 ms, eff=2189.8 GB/s (1.90x)
+  [BENCH] 1B_40L_B16_ctx2_py_expand_copy: med=0.989 ms, eff=847.8 GB/s
+  [BENCH] 1B_40L_B16_ctx2_k1_ptrs_1launch: med=0.641 ms, eff=1308.2 GB/s (1.54x)
+  [BENCH] 1B_40L_6D_B16_T8_torch_index_copy: med=5.433 ms, eff=1161.9 GB/s
+  [BENCH] 1B_40L_6D_B16_T8_k1_identity: med=2.488 ms, eff=2537.7 GB/s (2.18x)
+  [BENCH] 1B_40L_B16_T1_py_eager_quant_i8: med=3.392 ms, eff=176.3 GB/s
+  [BENCH] 1B_40L_B16_T1_k1_quant_i8: med=1.552 ms, eff=385.2 GB/s (2.19x)
+  [BENCH] 1B_40L_B16_T1_py_eager_dequant_i8: med=1.451 ms, eff=412.1 GB/s
+  [BENCH] 1B_40L_B16_T1_k1_dequant_i8: med=0.234 ms, eff=2550.3 GB/s (6.19x)
+  [BENCH] 22M_24L_B32_T1_py_eager_quant_i8: med=4.065 ms, eff=176.5 GB/s
+  [BENCH] 22M_24L_B32_T1_k1_quant_i8: med=1.860 ms, eff=385.9 GB/s (2.19x)
+  [BENCH] 22M_24L_B32_T1_py_eager_dequant_i8: med=1.738 ms, eff=412.8 GB/s
+  [BENCH] 22M_24L_B32_T1_k1_dequant_i8: med=0.278 ms, eff=2579.8 GB/s (6.25x)
+Wrote JSON: results/crossarch/calder-h200_k1.json
+Loaded: branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)
+  [PASS] ptr_table_float32_biasFalse max_abs=4.768e-07
+  [PASS] ptr_table_float32_biasTrue max_abs=9.537e-07
+  [PASS] ptr_table_float16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_float16_biasTrue max_abs=3.815e-06
+  [PASS] ptr_table_bfloat16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_bfloat16_biasTrue max_abs=0.000e+00
+  [PASS] ring_pos_sentinel_skip 
+Parity 7/7 -> results/crossarch/calder-h200_rope.json
+Loaded: branchrt-k2-fallback 0.1.0 (cuda-13.0)
+  [PASS] l1_float32 score_max=0.000e+00 step_max=1.192e-07
+  [PASS] l2_float32 score_max=4.768e-07 step_max=2.384e-07
+  [PASS] cosine_float32 score_max=2.980e-08 step_max=2.235e-08
+  [PASS] l1_float16 score_max=2.384e-07 step_max=1.192e-07
+  [PASS] l2_float16 score_max=2.384e-07 step_max=2.384e-07
+  [PASS] cosine_float16 score_max=2.235e-08 step_max=3.725e-08
+  [PASS] l1_bfloat16 score_max=0.000e+00 step_max=1.192e-07
+  [PASS] l2_bfloat16 score_max=0.000e+00 step_max=2.384e-07
+  [PASS] cosine_bfloat16 score_max=7.451e-09 step_max=1.490e-08
+  [PASS] masked_nan_ignored 
+  [PASS] valid_nan_propagates 
+Parity 11/11 -> results/crossarch/calder-h200_k2.json
+== compact memory-safety validation (memcheck) ==
+sanitizer_pass=memcheck
+== validation complete ==

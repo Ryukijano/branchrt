@@ -1,0 +1,68 @@
+{
+  "crate": "branchrt-arena",
+  "slice": "arena-v0.2-scaffold",
+  "date": "2026-12-26",
+  "files": [
+    "crates/branchrt-arena/Cargo.toml",
+    "crates/branchrt-arena/src/lib.rs",
+    "crates/branchrt-arena/src/handle.rs",
+    "crates/branchrt-arena/src/event.rs",
+    "crates/branchrt-arena/src/backend.rs",
+    "crates/branchrt-arena/src/slab.rs",
+    "crates/branchrt-arena/src/prefix.rs",
+    "crates/branchrt-arena/src/cow.rs",
+    "crates/branchrt-arena/src/ring.rs",
+    "crates/branchrt-arena/src/staging.rs",
+    "crates/branchrt-arena/src/dlpack.rs",
+    "crates/branchrt-arena/src/arena.rs",
+    "crates/branchrt-arena/tests/arena_tests.rs",
+    "reports/arena/STATUS.md",
+    "reports/arena/status.json"
+  ],
+  "external_dependencies": [],
+  "compute": {
+    "host": "spark-1240-tailscale",
+    "cargo": "1.95.0",
+    "rustc": "1.95.0",
+    "local_gpu_workloads": false
+  },
+  "verification": {
+    "command": "cd ~/projects/branchrt/crates/branchrt-arena && CARGO_TARGET_DIR=/tmp/brt-arena-target cargo test --offline",
+    "tests_passed": 10,
+    "tests_failed": 0,
+    "clippy_warnings": 0,
+    "cuda_feature_check": "clean (stub backend, no CUDA toolchain required)",
+    "network_fetches": 0
+  },
+  "tests": [
+    "generation_checked_handles_reject_stale",
+    "wrong_handle_kind_rejected",
+    "frozen_prefix_denies_mutation",
+    "cow_shared_blocks_copy_only_on_write",
+    "ring_wraparound_evicts_oldest_in_place",
+    "ledger_admission_fails_closed_before_alloc",
+    "staging_requires_explicit_policy_and_stays_bounded",
+    "reclamation_waits_for_events_then_drains_to_zero",
+    "double_release_and_reclaim_without_release_fail",
+    "dlpack_import_validation_fails_closed"
+  ],
+  "invariants_implemented": {
+    "C1": "ArenaHandle slot+generation via HandleTable; ABA-safe slot reuse",
+    "C2": "is_frozen slabs; PrefixHandle read-only; mutation forces CoW",
+    "C3": "Slab.last_use (StreamId, EventId) list; reclaim only after all events + release gate complete",
+    "C4": "Buffer ownership via MemoryBackend; caller-owned DLPack imports untouched",
+    "M1/M2": "five-bucket ledger admission before every backend alloc",
+    "M3": "checked_same_dtype on CoW rebind; no implicit casts anywhere",
+    "M4": "begin_release -> PendingRelease -> mark_reclaimed after event completion; assert_zero_leak",
+    "H2": "staging leases gated by TransferPolicy::check_host_copy",
+    "D2": "DlTensorSpec::validate_import (device, dtype, alignment, explicit contiguous strides)",
+    "D3": "export_flags -> DLPACK_FLAG_BITMASK_READ_ONLY"
+  },
+  "deferred": [
+    "DLPack extern-C DLManagedTensor export/deleter (D1) - needs unsafe, belongs to branchrt-py bridge",
+    "ExecId-scoped bulk cancel draining all reservations",
+    "cuMemCreate VA-range sub-allocation backend",
+    "SmallVec last_use (zero-dep slice used Vec)"
+  ],
+  "blockers": []
+}

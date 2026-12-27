@@ -1,0 +1,29 @@
+
+NOTICE: Existing SQLite export found: postfix_gb10.sqlite
+        It is assumed file was previously exported from: postfix_gb10.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [postfix_gb10.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-armv8/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+61.1,36944552224,955,38685395.0,848.0,544,2907602304,192808960.2,cudaDeviceSynchronize
+18.1,10950455344,107,102340704.1,15429200.0,118576,7459618400,722349403.6,cudaMalloc
+13.1,7942776352,84936,93514.8,2832.0,2176,19852144,708139.0,cudaLaunchKernel
+4.1,2460633840,1403,1753837.4,2832.0,1952,816726976,34352037.0,cudaMemcpyAsync
+2.5,1529122096,93,16442173.1,6052800.0,68352,567476336,62689091.3,cudaFree
+0.7,430396128,32,13449879.0,7241128.0,31888,63464976,17335757.5,cuLibraryLoadData
+0.1,75422336,3960,19046.0,2400.0,2048,1575312,132786.8,cuLaunchKernel
+0.1,69959824,183,382294.1,3056.0,320,58392048,4387963.9,cudaStreamSynchronize
+0.0,5405920,87,62137.0,1088.0,176,957856,196583.1,cuLibraryGetKernel
+0.0,3888736,84936,45.8,32.0,0,14016,112.3,cuKernelGetName
+0.0,2445744,900,2717.5,2368.0,2128,225744,7477.9,cuLaunchKernelEx
+0.0,2385584,964,2474.7,1824.0,1488,89376,3690.6,cudaEventRecordWithFlags_v11010
+0.0,1902336,3960,480.4,176.0,128,974480,15511.5,cuKernelGetFunction
+0.0,1314976,2,657488.0,657488.0,7984,1306992,918537.4,cudaHostAlloc
+0.0,728624,3228,225.7,64.0,32,14368,681.2,cudaMemsetAsync
+0.0,626464,1430,438.1,144.0,96,15088,1016.6,cudaStreamIsCapturing_v10000
+0.0,362688,964,376.2,280.0,208,3264,384.8,cudaEventQuery
+0.0,127472,42,3035.0,2768.0,432,14544,3038.3,cudaEventCreateWithFlags
+0.0,68144,42,1622.5,816.0,208,7200,1524.7,cudaEventDestroy
+0.0,53760,1,53760.0,53760.0,53760,53760,0.0,cuKernelSetAttribute
+0.0,4304,1,4304.0,4304.0,4304,4304,0.0,cuProfilerStart
+

@@ -1,0 +1,30 @@
+========= COMPUTE-SANITIZER
+Loaded: branchrt-k1-cuda 0.1.0 (cuda-13.0 sm_121a)
+GPU: NVIDIA GB10, cc=(12, 1), MemAvailable=101.8 GiB
+=== Running Parity Suite ===
+  [PASS] identity_vec16_float16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_bfloat16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_float32_int32 (bitwise 0-diff)
+  [PASS] identity_scalar_prime_noncontig_float16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_bfloat16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_float32 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_noncontig_outer_has_t0 (whole-slot has_t=0)
+  [PASS] identity_empty_ops
+  [PASS] identity_pointer_table_8L (8 separate layer tensors, 1 launch)
+  [PASS] quant_dequant_float16_G32 (sc=0.00e+00, q_max=1 (3 @1LSB), deq=0.00e+00, cos=0.999975)
+  [PASS] quant_dequant_float16_G13 (sc=0.00e+00, q_max=1 (1 @1LSB), deq=0.00e+00, cos=0.999979)
+  [PASS] quant_dequant_bfloat16_G32 (sc=0.00e+00, q_max=1 (9 @1LSB), deq=0.00e+00, cos=0.999975)
+  [PASS] quant_dequant_bfloat16_G13 (sc=0.00e+00, q_max=1 (2 @1LSB), deq=0.00e+00, cos=0.999982)
+  [PASS] quant_dequant_float32_G32 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999978)
+  [PASS] quant_dequant_float32_G13 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999977)
+  [PASS] quant_strict_finite_err_flag (err=1)
+  [PASS] val_clean_with_dup_sentinels
+  [PASS] val_reject_neg_lt_m1
+  [PASS] val_reject_oob
+  [PASS] val_reject_dup_dst_t
+  [PASS] val_allow_same_slot_diff_t
+  [PASS] val_reject_alias_overlap
+  [PASS] val_allow_alias_disjoint
+  [PASS] quant_dequant_ptr_table_4L (min_cos=0.999975)
+Parity PASSED: 24 checks
+========= ERROR SUMMARY: 0 errors

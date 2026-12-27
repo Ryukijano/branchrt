@@ -1,0 +1,41 @@
+{
+  "adapter": "robojepa",
+  "version": "0.2.0",
+  "research_repo": "world_models_interpra (read-only; do not edit)",
+  "wrapped_target": {
+    "repo_subpath": "isambard/rankability + vendored RoboJEPA world model",
+    "modules": ["modules.py", "world_model.py"],
+    "checkpoints": [
+      "ckpt/wm-22m/cooldown_22m_150k.pth.tar",
+      "ckpt/vjepa2-ac/vjepa2-ac-vitg.pt"
+    ]
+  },
+  "state": {
+    "kind": "predictive_latent",
+    "description": "JEPA embedding of the wrist/multicam frame, rolled forward by the action-conditioned predictor; no pixel decode",
+    "layout": "[B, n_tokens, emb_dim], tokens_per_frame = gh*gw*gv + extra (default 15*20*2 + 2 = 602)",
+    "emb_dim": 192
+  },
+  "action": {
+    "spec": "DROID 7-DoF delta",
+    "dim": 7,
+    "layout": "[B, T, 7] = [dx, dy, dz, droll, dpitch, dyaw, dgrip]",
+    "pose_integration": "SO(3) xyz-Euler matrix compose + xyz add + gripper clamp [0,1]",
+    "embodiments": ["droid", "franka_omron (action-only, pose zeroed)", "franka_omron_state_delta"]
+  },
+  "dtypes": {
+    "inference": "float16 activations, float32 RoPE tables",
+    "pose_update": "float32",
+    "output_pose": "float32 [B,1,K]"
+  },
+  "snapshot_mode": "frozen_weights; shim patches compute_new_pose and rotate_queries_or_keys in-memory only",
+  "host_sync": {
+    "expectation": "none_per_step",
+    "detail": "shim removes per-step .cpu()/scipy pose sync; all math stays on device. One host sync allowed at episode end for logging."
+  },
+  "verification": {
+    "synthetic": "integrations/robojepa/verify_invariance.py (passes locally)",
+    "real_checkpoint": "integrations/robojepa/run_invariance.py via integrations/isambard/robojepa_invariance.sbatch",
+    "real_checkpoint_status": "blocked_on_isambard_clifton_auth"
+  }
+}

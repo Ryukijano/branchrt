@@ -1,0 +1,6 @@
+crates/branchrt-kernels/traj-risk-rs/cuda/traj_risk_reduce.cu(12): warning #177-D: variable "<unnamed>::DTYPE_BF16" was declared but never referenced
+  constexpr int DTYPE_FP32 = 0, DTYPE_FP16 = 1, DTYPE_BF16 = 2;
+                                                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+

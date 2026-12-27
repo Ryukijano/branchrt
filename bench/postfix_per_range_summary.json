@@ -1,0 +1,845 @@
+{
+  "ranges": {
+    "RJ22M_B128_A_unfixed": {
+      "outer_host_ms": 3851.427,
+      "outer_gpu_kern_ms": 3801.249,
+      "outer_gpu_kern_count": 9140,
+      "outer_gpu_mem_ms": 0.036,
+      "outer_gpu_mem_mb": 0.072,
+      "stages": {
+        "attn": {
+          "count": 70,
+          "host_ms": 72.0704,
+          "host_pct": 1.87,
+          "gpu_kern_ms": 717.5509,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 717.5509,
+          "gpu_pct": 18.88,
+          "kern_launches": 595
+        },
+        "kv_update": {
+          "count": 35,
+          "host_ms": 81.9697,
+          "host_pct": 2.13,
+          "gpu_kern_ms": 470.1254,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 470.1254,
+          "gpu_pct": 12.37,
+          "kern_launches": 210
+        },
+        "mlp": {
+          "count": 35,
+          "host_ms": 330.1108,
+          "host_pct": 8.57,
+          "gpu_kern_ms": 537.3422,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 537.3422,
+          "gpu_pct": 14.14,
+          "kern_launches": 560
+        },
+        "pose_update": {
+          "count": 5,
+          "host_ms": 28.9014,
+          "host_pct": 0.75,
+          "gpu_kern_ms": 0.0109,
+          "gpu_mem_ms": 0.036,
+          "gpu_total_ms": 0.0469,
+          "gpu_pct": 0.0,
+          "kern_launches": 5
+        },
+        "rope": {
+          "count": 35,
+          "host_ms": 1263.8311,
+          "host_pct": 32.81,
+          "gpu_kern_ms": 2076.2194,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 2076.2194,
+          "gpu_pct": 54.62,
+          "kern_launches": 7770
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 10)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 947.0558,
+          "count": 1715,
+          "pct": 24.91
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 446.8323,
+          "count": 700,
+          "pct": 11.75
+        },
+        {
+          "name": "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)",
+          "gpu_ms": 418.2582,
+          "count": 70,
+          "pct": 11.0
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<c10::Half>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+          "gpu_ms": 348.7288,
+          "count": 245,
+          "pct": 9.17
+        },
+        {
+          "name": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<(int)128, (int)128, (int)64, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)128, (int)64, (int)4, cutlass::half_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>(pytorch_flash::Flash_fwd_params)",
+          "gpu_ms": 322.735,
+          "count": 35,
+          "pct": 8.49
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Params)",
+          "gpu_ms": 280.3016,
+          "count": 140,
+          "pct": 7.37
+        },
+        {
+          "name": "void at::native::<unnamed>::CatArrayBatchedCopy_vectorized<at::native::<unnamed>::OpaqueType<(unsigned int)2>, unsigned int, (int)4, (int)128, (int)1, (int)16, (int)8>(char *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+          "gpu_ms": 219.6332,
+          "count": 35,
+          "pct": 5.78
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 182.7862,
+          "count": 140,
+          "pct": 4.81
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::neg_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 8)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 178.9875,
+          "count": 350,
+          "pct": 4.71
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 94.0927,
+          "count": 70,
+          "pct": 2.48
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase &, at::native::GeluType)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 92.4562,
+          "count": 35,
+          "pct": 2.43
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 73.9459,
+          "count": 700,
+          "pct": 1.95
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+          "gpu_ms": 69.7625,
+          "count": 425,
+          "pct": 1.84
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 47.9553,
+          "count": 70,
+          "pct": 1.26
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 37.1437,
+          "count": 175,
+          "pct": 0.98
+        }
+      ]
+    },
+    "RJ22M_B128_B_fixed": {
+      "outer_host_ms": 2741.553,
+      "outer_gpu_kern_ms": 2734.726,
+      "outer_gpu_kern_count": 1975,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "attn": {
+          "count": 70,
+          "host_ms": 9.8235,
+          "host_pct": 0.36,
+          "gpu_kern_ms": 715.213,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 715.213,
+          "gpu_pct": 26.15,
+          "kern_launches": 560
+        },
+        "kv_update": {
+          "count": 35,
+          "host_ms": 1.3059,
+          "host_pct": 0.05,
+          "gpu_kern_ms": 59.9013,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 59.9013,
+          "gpu_pct": 2.19,
+          "kern_launches": 70
+        },
+        "mlp": {
+          "count": 35,
+          "host_ms": 7.468,
+          "host_pct": 0.27,
+          "gpu_kern_ms": 543.6623,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 543.6623,
+          "gpu_pct": 19.88,
+          "kern_launches": 560
+        },
+        "pose_update": {
+          "count": 5,
+          "host_ms": 3.378,
+          "host_pct": 0.12,
+          "gpu_kern_ms": 0.5905,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.5905,
+          "gpu_pct": 0.02,
+          "kern_launches": 365
+        },
+        "rope": {
+          "count": 35,
+          "host_ms": 5.5834,
+          "host_pct": 0.2,
+          "gpu_kern_ms": 1415.3589,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 1415.3589,
+          "gpu_pct": 51.76,
+          "kern_launches": 420
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 10)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 536.8017,
+          "count": 210,
+          "pct": 19.63
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 450.4508,
+          "count": 140,
+          "pct": 16.47
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<c10::Half>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+          "gpu_ms": 355.189,
+          "count": 105,
+          "pct": 12.99
+        },
+        {
+          "name": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<(int)128, (int)128, (int)64, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)128, (int)64, (int)4, cutlass::half_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>(pytorch_flash::Flash_fwd_params)",
+          "gpu_ms": 334.2565,
+          "count": 35,
+          "pct": 12.22
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Params)",
+          "gpu_ms": 284.5434,
+          "count": 140,
+          "pct": 10.4
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 186.4245,
+          "count": 300,
+          "pct": 6.82
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::neg_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 8)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 167.1832,
+          "count": 70,
+          "pct": 6.11
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 95.6068,
+          "count": 70,
+          "pct": 3.5
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase &, at::native::GeluType)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 92.9306,
+          "count": 35,
+          "pct": 3.4
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 74.7415,
+          "count": 350,
+          "pct": 2.73
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+          "gpu_ms": 70.1829,
+          "count": 70,
+          "pct": 2.57
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 49.3774,
+          "count": 70,
+          "pct": 1.81
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 36.2548,
+          "count": 35,
+          "pct": 1.33
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.1977,
+          "count": 70,
+          "pct": 0.01
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.1717,
+          "count": 70,
+          "pct": 0.01
+        }
+      ]
+    },
+    "RJ22M_B128_B2_prerot": {
+      "outer_host_ms": 1642.619,
+      "outer_gpu_kern_ms": 1635.551,
+      "outer_gpu_kern_count": 1975,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "attn": {
+          "count": 70,
+          "host_ms": 10.5345,
+          "host_pct": 0.64,
+          "gpu_kern_ms": 710.2676,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 710.2676,
+          "gpu_pct": 43.43,
+          "kern_launches": 560
+        },
+        "kv_update": {
+          "count": 35,
+          "host_ms": 1.1585,
+          "host_pct": 0.07,
+          "gpu_kern_ms": 59.9178,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 59.9178,
+          "gpu_pct": 3.66,
+          "kern_launches": 70
+        },
+        "mlp": {
+          "count": 35,
+          "host_ms": 7.5298,
+          "host_pct": 0.46,
+          "gpu_kern_ms": 549.0,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 549.0,
+          "gpu_pct": 33.57,
+          "kern_launches": 560
+        },
+        "pose_update": {
+          "count": 5,
+          "host_ms": 3.4547,
+          "host_pct": 0.21,
+          "gpu_kern_ms": 0.5602,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.5602,
+          "gpu_pct": 0.03,
+          "kern_launches": 365
+        },
+        "rope": {
+          "count": 35,
+          "host_ms": 5.6268,
+          "host_pct": 0.34,
+          "gpu_kern_ms": 315.8058,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 315.8058,
+          "gpu_pct": 19.31,
+          "kern_launches": 420
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<(int)128, (int)128, (int)64, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)128, (int)128, (int)64, (int)4, cutlass::half_t>>, (bool)0, (bool)0, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>(pytorch_flash::Flash_fwd_params)",
+          "gpu_ms": 330.6921,
+          "count": 35,
+          "pct": 20.22
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Params)",
+          "gpu_ms": 285.9085,
+          "count": 140,
+          "pct": 17.48
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 186.9252,
+          "count": 300,
+          "pct": 11.43
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 10)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 165.3126,
+          "count": 210,
+          "pct": 10.11
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 98.4309,
+          "count": 140,
+          "pct": 6.02
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, void at::native::<unnamed>::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase &, T2)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 95.915,
+          "count": 70,
+          "pct": 5.86
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase &, at::native::GeluType)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 93.6502,
+          "count": 35,
+          "pct": 5.73
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 74.5835,
+          "count": 350,
+          "pct": 4.56
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 73.7049,
+          "count": 70,
+          "pct": 4.51
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+          "gpu_ms": 70.8753,
+          "count": 70,
+          "pct": 4.33
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<c10::Half>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+          "gpu_ms": 70.7592,
+          "count": 70,
+          "pct": 4.33
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 49.6972,
+          "count": 70,
+          "pct": 3.04
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::neg_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 8)]::operator ()() const::[lambda(c10::Half) (instance 1)]>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 38.2753,
+          "count": 70,
+          "pct": 2.34
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.3507,
+          "count": 70,
+          "pct": 0.02
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::rsqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.1659,
+          "count": 70,
+          "pct": 0.01
+        }
+      ]
+    },
+    "K2_rj22m_H1_B1024": {
+      "outer_host_ms": 1522.408,
+      "outer_gpu_kern_ms": 1521.64,
+      "outer_gpu_kern_count": 165,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "objective_rank": {
+          "count": 15,
+          "host_ms": 1522.3105,
+          "host_pct": 99.99,
+          "gpu_kern_ms": 1521.6399,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 1521.6399,
+          "gpu_pct": 100.0,
+          "kern_launches": 165
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AbsFunctor<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 541.2701,
+          "count": 30,
+          "pct": 35.57
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+          "gpu_ms": 413.6349,
+          "count": 30,
+          "pct": 27.18
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)4, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::Half>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 299.8962,
+          "count": 15,
+          "pct": 19.71
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 266.6853,
+          "count": 30,
+          "pct": 17.53
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)128, (int)4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 0.0649,
+          "count": 15,
+          "pct": 0.0
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 0.0343,
+          "count": 15,
+          "pct": 0.0
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::neg_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.0294,
+          "count": 15,
+          "pct": 0.0
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 0.0249,
+          "count": 15,
+          "pct": 0.0
+        }
+      ]
+    },
+    "K2_ens_M4_B1024_H5": {
+      "outer_host_ms": 2.981,
+      "outer_gpu_kern_ms": 0.551,
+      "outer_gpu_kern_count": 320,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "objective_rank": {
+          "count": 40,
+          "host_ms": 2.7072,
+          "host_pct": 90.81,
+          "gpu_kern_ms": 0.5509,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.5509,
+          "gpu_pct": 100.0,
+          "kern_launches": 320
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::reduce_kernel<(int)128, (int)4, at::native::ReduceOp<float, at::native::WelfordOps<float, float, int, cuda::std::__4::pair<float, float>>, unsigned int, float, (int)2, (int)2>>(T3)",
+          "gpu_ms": 0.1428,
+          "count": 40,
+          "pct": 25.91
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)128, (int)4, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 0.0933,
+          "count": 40,
+          "pct": 16.94
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 0.0653,
+          "count": 40,
+          "pct": 11.86
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.0621,
+          "count": 40,
+          "pct": 11.28
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::sqrt_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 2)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.0497,
+          "count": 40,
+          "pct": 9.03
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>, std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 0.0493,
+          "count": 40,
+          "pct": 8.94
+        },
+        {
+          "name": "void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float>>>(at::TensorIteratorBase &, const T1 &)::[lambda(int) (instance 1)]>(int, T3)",
+          "gpu_ms": 0.0483,
+          "count": 40,
+          "pct": 8.77
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<float>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+          "gpu_ms": 0.04,
+          "count": 40,
+          "pct": 7.27
+        }
+      ]
+    },
+    "K3_uniform_S1_N1024": {
+      "outer_host_ms": 1.593,
+      "outer_gpu_kern_ms": 0.489,
+      "outer_gpu_kern_count": 80,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "seg_topk": {
+          "count": 40,
+          "host_ms": 1.3243,
+          "host_pct": 83.13,
+          "gpu_kern_ms": 0.489,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.489,
+          "gpu_pct": 100.0,
+          "kern_launches": 80
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::sbtopk::gatherTopK<float, unsigned int, (int)1, (bool)0>(at::cuda::detail::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::cuda::detail::TensorInfo<T1, T2>, T2, at::cuda::detail::TensorInfo<long, T2>, T2, T1 *)",
+          "gpu_ms": 0.3479,
+          "count": 40,
+          "pct": 71.14
+        },
+        {
+          "name": "void at::native::bitonicSortKVInPlace<(int)-2, (int)-1, (int)16, (int)16, float, long, at::native::GTOp<float, (bool)1>, unsigned int>(at::cuda::detail::TensorInfo<T5, T8>, T8, T8, T8, at::cuda::detail::TensorInfo<T6, T8>, T8, T7)",
+          "gpu_ms": 0.1412,
+          "count": 40,
+          "pct": 28.86
+        }
+      ]
+    },
+    "K3_ragged_S64_py_loop": {
+      "outer_host_ms": 32.94,
+      "outer_gpu_kern_ms": 22.196,
+      "outer_gpu_kern_count": 3840,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "seg_topk": {
+          "count": 30,
+          "host_ms": 31.8535,
+          "host_pct": 96.7,
+          "gpu_kern_ms": 22.196,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 22.196,
+          "gpu_pct": 100.0,
+          "kern_launches": 3840
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::sbtopk::gatherTopK<float, unsigned int, (int)1, (bool)0>(at::cuda::detail::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::cuda::detail::TensorInfo<T1, T2>, T2, at::cuda::detail::TensorInfo<long, T2>, T2, T1 *)",
+          "gpu_ms": 15.2412,
+          "count": 1920,
+          "pct": 68.67
+        },
+        {
+          "name": "void at::native::bitonicSortKVInPlace<(int)-2, (int)-1, (int)16, (int)16, float, long, at::native::GTOp<float, (bool)1>, unsigned int>(at::cuda::detail::TensorInfo<T5, T8>, T8, T8, T8, at::cuda::detail::TensorInfo<T6, T8>, T8, T7)",
+          "gpu_ms": 6.9548,
+          "count": 1920,
+          "pct": 31.33
+        }
+      ]
+    },
+    "K3_ragged_S64_padded_topk": {
+      "outer_host_ms": 1.49,
+      "outer_gpu_kern_ms": 0.701,
+      "outer_gpu_kern_count": 60,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "seg_topk": {
+          "count": 30,
+          "host_ms": 1.3097,
+          "host_pct": 87.92,
+          "gpu_kern_ms": 0.7012,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.7012,
+          "gpu_pct": 100.0,
+          "kern_launches": 60
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void at::native::sbtopk::gatherTopK<float, unsigned int, (int)2, (bool)0>(at::cuda::detail::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::cuda::detail::TensorInfo<T1, T2>, T2, at::cuda::detail::TensorInfo<long, T2>, T2, T1 *)",
+          "gpu_ms": 0.5913,
+          "count": 30,
+          "pct": 84.33
+        },
+        {
+          "name": "void at::native::bitonicSortKVInPlace<(int)2, (int)-1, (int)16, (int)16, float, long, at::native::GTOp<float, (bool)1>, unsigned int>(at::cuda::detail::TensorInfo<T5, T8>, T8, T8, T8, at::cuda::detail::TensorInfo<T6, T8>, T8, T7)",
+          "gpu_ms": 0.1099,
+          "count": 30,
+          "pct": 15.67
+        }
+      ]
+    },
+    "LEWM_PushT_K300_H5": {
+      "outer_host_ms": 337.552,
+      "outer_gpu_kern_ms": 312.166,
+      "outer_gpu_kern_count": 11700,
+      "outer_gpu_mem_ms": 0.0,
+      "outer_gpu_mem_mb": 0.0,
+      "stages": {
+        "attn": {
+          "count": 750,
+          "host_ms": 59.947,
+          "host_pct": 17.76,
+          "gpu_kern_ms": 226.4681,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 226.4681,
+          "gpu_pct": 72.55,
+          "kern_launches": 5550
+        },
+        "kv_update": {
+          "count": 125,
+          "host_ms": 1.6693,
+          "host_pct": 0.49,
+          "gpu_kern_ms": 0.478,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.478,
+          "gpu_pct": 0.15,
+          "kern_launches": 125
+        },
+        "mlp": {
+          "count": 750,
+          "host_ms": 49.559,
+          "host_pct": 14.68,
+          "gpu_kern_ms": 84.673,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 84.673,
+          "gpu_pct": 27.12,
+          "kern_launches": 5850
+        },
+        "objective_rank": {
+          "count": 25,
+          "host_ms": 0.8312,
+          "host_pct": 0.25,
+          "gpu_kern_ms": 0.2316,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.2316,
+          "gpu_pct": 0.07,
+          "kern_launches": 100
+        },
+        "seg_topk": {
+          "count": 25,
+          "host_ms": 0.4032,
+          "host_pct": 0.12,
+          "gpu_kern_ms": 0.2298,
+          "gpu_mem_ms": 0.0,
+          "gpu_total_ms": 0.2298,
+          "gpu_pct": 0.07,
+          "kern_launches": 50
+        }
+      },
+      "top_kernels": [
+        {
+          "name": "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<(int)64, (int)128, (int)128, (int)4, (bool)0, (bool)0, cutlass::half_t, Flash_kernel_traits<(int)64, (int)128, (int)128, (int)4, cutlass::half_t>>, (bool)0, (bool)1, (bool)0, (bool)0, (bool)0, (bool)1, (bool)0, (bool)0>(pytorch_flash::Flash_fwd_params)",
+          "gpu_ms": 184.2646,
+          "count": 750,
+          "pct": 59.03
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_wmma_tensorop_f16_s161616gemm_f16_16x16_32x1_tn_align8>(T1::Params)",
+          "gpu_ms": 38.4761,
+          "count": 750,
+          "pct": 12.33
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x256_32x3_tn_align8>(T1::Params)",
+          "gpu_ms": 19.4026,
+          "count": 750,
+          "pct": 6.22
+        },
+        {
+          "name": "void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_128x128_32x5_tn_align8>(T1::Params)",
+          "gpu_ms": 17.0644,
+          "count": 750,
+          "pct": 5.47
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::GeluCUDAKernelImpl(at::TensorIteratorBase &, at::native::GeluType)::[lambda() (instance 2)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(c10::Half) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 14.5178,
+          "count": 750,
+          "pct": 4.65
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>>(int, T2, T3)",
+          "gpu_ms": 11.9687,
+          "count": 2400,
+          "pct": 3.83
+        },
+        {
+          "name": "nvjet_sm121_hsh_mma_64x112x64_4_16x112x64_tmaAB_bz_TNNN",
+          "gpu_ms": 9.3868,
+          "count": 750,
+          "pct": 3.01
+        },
+        {
+          "name": "void at::native::<unnamed>::vectorized_layer_norm_kernel<float, float, (bool)0>(int, T2, const T1 *, const T1 *, const T1 *, T2 *, T2 *, T1 *)",
+          "gpu_ms": 8.1619,
+          "count": 1500,
+          "pct": 2.61
+        },
+        {
+          "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)",
+          "gpu_ms": 5.1596,
+          "count": 1525,
+          "pct": 1.65
+        },
+        {
+          "name": "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<c10::Half>, std::array<char *, (unsigned long)3>>(int, T2, T3)",
+          "gpu_ms": 2.7969,
+          "count": 1500,
+          "pct": 0.9
+        },
+        {
+          "name": "void at::native::<unnamed>::CatArrayBatchedCopy<at::native::<unnamed>::OpaqueType<(unsigned int)2>, unsigned int, (int)3, (int)64, (int)64>(T1 *, at::native::<unnamed>::CatArrInputTensorMetadata<T1, T2, T4, T5>, at::native::<unnamed>::TensorSizeStride<T2, (unsigned int)4>, int, T2)",
+          "gpu_ms": 0.478,
+          "count": 125,
+          "pct": 0.15
+        },
+        {
+          "name": "void at::native::sbtopk::gatherTopK<float, unsigned int, (int)1, (bool)0>(at::cuda::detail::TensorInfo<const T1, T2>, T2, T2, bool, T2, T2, at::cuda::detail::TensorInfo<T1, T2>, T2, at::cuda::detail::TensorInfo<long, T2>, T2, T1 *)",
+          "gpu_ms": 0.1388,
+          "count": 25,
+          "pct": 0.04
+        },
+        {
+          "name": "void at::native::bitonicSortKVInPlace<(int)-2, (int)-1, (int)16, (int)16, float, long, at::native::LTOp<float, (bool)1>, unsigned int>(at::cuda::detail::TensorInfo<T5, T8>, T8, T8, T8, at::cuda::detail::TensorInfo<T6, T8>, T8, T7)",
+          "gpu_ms": 0.091,
+          "count": 25,
+          "pct": 0.03
+        },
+        {
+          "name": "void at::native::<unnamed>::distribution_elementwise_grid_stride_kernel<float, (int)4, void at::native::templates::cuda::normal_and_transform<c10::Half, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 2)], void at::native::<unnamed>::distribution_nullary_kernel<c10::Half, float, float4, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_and_transform<c10::Half, float, at::CUDAGeneratorImpl *, void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T3, T4)::[lambda(curandStatePhilox4_32_10 *) (instance 2)], void at::native::templates::cuda::normal_kernel<at::CUDAGeneratorImpl *>(const at::TensorBase &, double, double, T1)::[lambda() (instance 1)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(float) (instance 1)]>(at::TensorIteratorBase &, T4, const T5 &, T6)::[lambda(int, float) (instance 1)]>(long, at::PhiloxCudaState, T3, T4)",
+          "gpu_ms": 0.0855,
+          "count": 25,
+          "pct": 0.03
+        },
+        {
+          "name": "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator ()(at::TensorIterator &)::[lambda(float, float) (instance 1)]>, unsigned int, float, (int)4, (int)4>>(T3)",
+          "gpu_ms": 0.065,
+          "count": 25,
+          "pct": 0.02
+        }
+      ]
+    }
+  }
+}

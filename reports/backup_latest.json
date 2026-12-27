@@ -1,0 +1,8 @@
+{
+  "zip": "D:\\Backups\\branchrt-compile-validated-20261226T224340Z.zip",
+  "bytes": 59377916,
+  "sha256": "f8204d439442a156ddaeba5d957f7a78bac6280a0c25a675986dcb892b5eb654",
+  "file_count": 1306,
+  "created_utc": "20261226T224340Z",
+  "includes": "optimized K1 quant, torch.compile comparison, full sanitizer evidence, updated writeup/reports"
+}

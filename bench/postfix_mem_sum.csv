@@ -1,0 +1,12 @@
+
+NOTICE: Existing SQLite export found: postfix_gb10.sqlite
+        It is assumed file was previously exported from: postfix_gb10.nsys-rep
+        Consider using --force-export=true if needed.
+
+Processing [postfix_gb10.sqlite] with [/opt/nvidia/nsight-systems/2025.3.2/host-linux-armv8/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+71.0,6704096,1220,5495.2,1024.0,832,96448,18370.4,[CUDA memcpy Device-to-Device]
+25.6,2420448,148,16354.4,896.0,224,97952,24790.1,[CUDA memcpy Host-to-Device]
+2.4,225920,168,1344.8,1584.0,608,7104,852.9,[CUDA memset]
+1.0,91168,35,2604.8,1024.0,608,17696,3254.3,[CUDA memcpy Device-to-Host]
+

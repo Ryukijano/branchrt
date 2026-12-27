@@ -1,0 +1,49 @@
+{
+  "adapter": "lewm_pusht",
+  "version": "0.1.0",
+  "research_repo": "world_models_interpra/isambard/lewm (read-only; do not edit)",
+  "wrapped_target": {
+    "checkpoint_dir": "data_pusht/checkpoints/pusht/lewm/",
+    "weights": "weights.pt",
+    "config": "config.json",
+    "loader": "pusht_dg/pusht_common.py::load_pretrained_lewm (hydra instantiate of config.json)"
+  },
+  "identity_guard": {
+    "must_match": {
+      "_target_": "stable_worldmodel.wm.lewm.LeWM",
+      "action_encoder._target_": "stable_worldmodel.wm.lewm.module.Embedder",
+      "action_encoder.input_dim": 10,
+      "predictor.num_frames": 3,
+      "predictor.input_dim": 192,
+      "weights.pt": "must exist"
+    },
+    "known_mismatch": {
+      "path": "runs/checkpoints/lewm/config.json",
+      "reason": "DROID config (action_encoder.input_dim=35, unversioned Embedder target); adapter refuses to load it as PushT"
+    }
+  },
+  "state": {
+    "kind": "lewm_embedding",
+    "layout": "[B, T, 192]",
+    "encoding": "uint8 HWC frames -> ImageNet-norm 224x224 -> model.encode -> emb[:,0]"
+  },
+  "action": {
+    "spec": "PushT 2D displacement, blocked 5x2 per step",
+    "dim_per_step": 10,
+    "layout": "[B, T, 10] normalized by saved action scaler (mean/scale from bank)",
+    "raw_layout": "[B, T, 5, 2]"
+  },
+  "dtypes": {
+    "encode": "float32",
+    "predict_actions": "float32"
+  },
+  "snapshot_mode": "frozen_weights; eval() + requires_grad_(False) + interpolate_pos_encoding=True; legacy HF ViT key remap on load failure",
+  "host_sync": {
+    "expectation": "per_batch_cpu_transfer_of_emb_only",
+    "detail": "encode_frames returns numpy; rollout latents stay on device until scoring"
+  },
+  "verification": {
+    "synthetic": "config-identity unit checks run on spark (no GPU needed for guard path)",
+    "real_checkpoint": "runs/checkpoints path currently holds DROID config only; PushT ckpt lives at data_pusht/checkpoints/pusht/lewm/"
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "kv-gather-rs"
+version = "0.1.0"
+edition = "2024"
+
+# Standalone crate: intentionally decoupled from D:\Projects\branchrt\Cargo.toml
+[workspace]
+
+[dependencies]
+cuda-device = { git = "https://github.com/NVlabs/cuda-oxide.git", rev = "55fa80345539beebb59a657c2c4498cb591bf224" }
+cuda-host = { git = "https://github.com/NVlabs/cuda-oxide.git", rev = "55fa80345539beebb59a657c2c4498cb591bf224" }
+cuda-core = "0.3.1"

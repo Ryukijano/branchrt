@@ -1,0 +1,32 @@
+{
+  "adapter": "geosurg",
+  "version": "0.1.0",
+  "research_repo": "geosurg_miccai2027 (read-only; do not edit)",
+  "wrapped_target": {
+    "status": "no_runnable_workload_artifact",
+    "note": "Repo contains plans/docs only (PLAN.md, RUNBOOK, design notes). No checkpoint, no env, no eval entry point. Therefore only the synthetic contract below exists."
+  },
+  "state": {
+    "kind": "synthetic_prefix_replay",
+    "layout": "[B, T, D] deterministic latent replayed from a fixed prefix then extended by a seeded linear map",
+    "synthetic_only": true
+  },
+  "action": {
+    "spec": "synthetic action vector",
+    "dim": 7,
+    "layout": "[B, T, 7] seeded by episode index; values in [-1,1]"
+  },
+  "dtypes": {
+    "latent": "float32",
+    "action": "float32"
+  },
+  "snapshot_mode": "no weights; deterministic generator seeded per (prefix_seed, episode)",
+  "host_sync": {
+    "expectation": "cpu_only",
+    "detail": "numpy/torch-CPU contract; a GPU is permitted but never required. Runs anywhere including spark smoke checks."
+  },
+  "verification": {
+    "synthetic": "integrations/geosurg/prefix_replay_fallback.py --self-check",
+    "real_checkpoint": "none_exists"
+  }
+}

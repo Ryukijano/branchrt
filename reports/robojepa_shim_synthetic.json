@@ -1,0 +1,13 @@
+{
+  "synthetic_only": true,
+  "real_checkpoint_status": "blocked_on_isambard_clifton_auth",
+  "pose_max_abs_diff": 2.384185791015625e-07,
+  "rotate_cached_max_abs_diff": 0.0,
+  "rope4d_fp16_table_max_abs_diff_q": 0.0,
+  "rope4d_fp16_table_max_abs_diff_k": 0.0,
+  "top1_flips_20_states": 0,
+  "elite20_overlap_min": 20,
+  "elite20_overlap_mean": 20.0,
+  "max_score_delta": 0.0,
+  "pass": true
+}

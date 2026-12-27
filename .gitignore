@@ -1,0 +1,29 @@
+# Rust build artifacts
+target/
+target-sched/
+**/target/
+crates/branchrt-py/python/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# Large profiler traces (kept locally + in backup archives)
+bench/postfix_gb10.nsys-rep
+bench/postfix_gb10.sqlite
+*.nsys-rep
+*.sqlite
+
+# Kernel build outputs
+*.so
+*.o
+*.cubin
+crates/branchrt-kernels/build/
+crates/branchrt-kernels/axial-rope-kv-rs/build/
+crates/branchrt-kernels/traj-risk-rs/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db

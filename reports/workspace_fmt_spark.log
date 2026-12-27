@@ -1,0 +1,956 @@
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/arena.rs:99:
+         self.ledger.check_admission(&buckets, None, None)?;
+         let buffer = self.backend.alloc_device(bytes)?;
+         let slab_id = self.slabs.next_slab_id();
+-        let reservation =
+-            self.ledger
+-                .reserve(exec_id, Some(slab_id), buckets, None, None)?;
++        let reservation = self
++            .ledger
++            .reserve(exec_id, Some(slab_id), buckets, None, None)?;
+         Ok(self.slabs.insert(Slab {
+             id: slab_id,
+             role,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/arena.rs:135:
+     }
+ 
+     /// Records `stream` consumption of `slab`; returns the recorded event.
+-    pub fn record_use(&mut self, slab: ArenaHandle, stream: StreamId) -> Result<EventId, BranchError> {
++    pub fn record_use(
++        &mut self,
++        slab: ArenaHandle,
++        stream: StreamId,
++    ) -> Result<EventId, BranchError> {
+         let ev = self.events.record(stream);
+         self.slabs.get_mut(slab)?.record_use(stream, ev);
+         Ok(ev)
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/arena.rs:143:
+ 
+     /// Begins deferred release: reservation moves to `PendingRelease` behind a
+     /// fresh event recorded on `stream` (C3/M4).
+-    pub fn release_slab(&mut self, slab: ArenaHandle, stream: StreamId) -> Result<EventId, BranchError> {
++    pub fn release_slab(
++        &mut self,
++        slab: ArenaHandle,
++        stream: StreamId,
++    ) -> Result<EventId, BranchError> {
+         let gate = self.events.record(stream);
+         self.slabs.begin_release(slab, gate, &mut self.ledger)?;
+         Ok(gate)
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/arena.rs:212:
+         Ok(self.slabs.get(slab)?.buffer.as_slice())
+     }
+ }
+-
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/backend.rs:109:
+ 
+     fn alloc_host_pinned(&mut self, bytes: usize) -> Result<Buffer, BranchError> {
+         let data = vec![0_u8; bytes];
+-        self.host_outstanding = self
+-            .host_outstanding
+-            .checked_add(bytes as u64)
+-            .ok_or_else(|| BranchError::InvalidConfig {
+-                detail: "cpu backend host byte counter overflow".into(),
+-            })?;
++        self.host_outstanding =
++            self.host_outstanding
++                .checked_add(bytes as u64)
++                .ok_or_else(|| BranchError::InvalidConfig {
++                    detail: "cpu backend host byte counter overflow".into(),
++                })?;
+         Ok(Buffer {
+             kind: DeviceKind::HostPinned,
+             bytes,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/backend.rs:127:
+             DeviceKind::Device => &mut self.device_outstanding,
+             DeviceKind::HostPinned => &mut self.host_outstanding,
+         };
+-        *counter = counter
+-            .checked_sub(buffer.bytes as u64)
+-            .ok_or_else(|| BranchError::InvalidConfig {
+-                detail: format!("double free of {}-byte {:?} buffer", buffer.bytes, buffer.kind),
+-            })?;
++        *counter =
++            counter
++                .checked_sub(buffer.bytes as u64)
++                .ok_or_else(|| BranchError::InvalidConfig {
++                    detail: format!(
++                        "double free of {}-byte {:?} buffer",
++                        buffer.bytes, buffer.kind
++                    ),
++                })?;
+         Ok(())
+     }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/dlpack.rs:75:
+ impl DlTensorSpec {
+     /// Builds a contiguous spec for `shape`.
+     #[must_use]
+-    pub fn contiguous(
+-        device: DlDeviceType,
+-        device_id: i32,
+-        dtype: DType,
+-        shape: Vec<i64>,
+-    ) -> Self {
++    pub fn contiguous(device: DlDeviceType, device_id: i32, dtype: DType, shape: Vec<i64>) -> Self {
+         Self {
+             device,
+             device_id,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/prefix.rs:64:
+             ),
+         });
+     }
+-    dst.buffer.as_mut_slice().copy_from_slice(src.buffer.as_slice());
++    dst.buffer
++        .as_mut_slice()
++        .copy_from_slice(src.buffer.as_slice());
+     Ok(())
+ }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/src/staging.rs:107:
+         backend: &mut B,
+         lease: StagingLease,
+     ) -> Result<(), BranchError> {
+-        self.used_bytes = self
+-            .used_bytes
+-            .checked_sub(lease.bytes)
+-            .ok_or_else(|| BranchError::InvalidConfig {
+-                detail: "staging pool byte accounting underflow".into(),
+-            })?;
++        self.used_bytes =
++            self.used_bytes
++                .checked_sub(lease.bytes)
++                .ok_or_else(|| BranchError::InvalidConfig {
++                    detail: "staging pool byte accounting underflow".into(),
++                })?;
+         self.live_leases = self.live_leases.saturating_sub(1);
+         backend.free(lease.buffer)
+     }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:3:
+ //! reclamation, zero-leak accounting, and DLPack validation.
+ 
+ use branchrt_arena::{
+-    Arena, ArenaConfig, ArenaHandle, BlockKey, CpuBackend, CowBlockTable, DlDeviceType,
++    Arena, ArenaConfig, ArenaHandle, BlockKey, CowBlockTable, CpuBackend, DlDeviceType,
+     DlTensorSpec, HandleKind, HandleTable, MockEventBackend, RingBuffer, SlabRole,
+     DLPACK_FLAG_BITMASK_READ_ONLY,
+ };
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:10:
+ use branchrt_core::{
+-    BranchError, DeviceArch, DType, ErrorCode, ExecId, MemoryBuckets, MemoryLedgerConfig,
+-    StreamId, TransferPolicy,
++    BranchError, DType, DeviceArch, ErrorCode, ExecId, MemoryBuckets, MemoryLedgerConfig, StreamId,
++    TransferPolicy,
+ };
+ 
+ fn config(budget: u64, staging_cap: usize) -> ArenaConfig {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:20:
+ }
+ 
+ fn arena(budget: u64) -> Arena<CpuBackend, MockEventBackend> {
+-    Arena::new(CpuBackend::new(), MockEventBackend::new(), config(budget, 1 << 20))
++    Arena::new(
++        CpuBackend::new(),
++        MockEventBackend::new(),
++        config(budget, 1 << 20),
++    )
+ }
+ 
+ // --- generational handles (C1) ------------------------------------------------
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:67:
+     let mut a = arena(1 << 20);
+     let exec = ExecId::new(1);
+     let slab = a.alloc_slab(exec, SlabRole::ImmutablePrefix, 256).unwrap();
+-    a.slab_bytes_mut(slab).unwrap().copy_from_slice(&[7_u8; 256]);
++    a.slab_bytes_mut(slab)
++        .unwrap()
++        .copy_from_slice(&[7_u8; 256]);
+ 
+     let prefix = a.freeze_prefix(slab).unwrap();
+     assert_eq!(prefix.read(a.slabs()).unwrap(), &[7_u8; 256]);
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:168:
+     let mut a = arena(1024);
+     let exec = ExecId::new(1);
+     a.alloc_slab(exec, SlabRole::CowMutable, 600).unwrap();
+-    let err = a
+-        .alloc_slab(exec, SlabRole::CowMutable, 600)
+-        .unwrap_err();
++    let err = a.alloc_slab(exec, SlabRole::CowMutable, 600).unwrap_err();
+     assert_eq!(err.code(), ErrorCode::InsufficientMemoryBudget);
+     match err {
+         BranchError::InsufficientMemoryBudget {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:215:
+ 
+     // Within policy: lease accounted in HostPinnedStaging bucket.
+     let lease = a.lease_staging(&policy, "dtoh", exec, 16).unwrap();
+-    assert_eq!(
+-        a.ledger().active_buckets().host_pinned_staging_bytes,
+-        16
+-    );
++    assert_eq!(a.ledger().active_buckets().host_pinned_staging_bytes, 16);
+     a.release_staging(stream, lease).unwrap();
+     assert_eq!(a.ledger().active_buckets().host_pinned_staging_bytes, 0);
+     assert!(a.staging().is_drained());
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-arena/tests/arena_tests.rs:238:
+ 
+     let gate = a.release_slab(slab, stream).unwrap();
+     // Bytes moved to pending_release — still charged.
+-    assert_eq!(
+-        a.ledger().pending_release_buckets().cow_mutable_bytes,
+-        512
+-    );
++    assert_eq!(a.ledger().pending_release_buckets().cow_mutable_bytes, 512);
+ 
+     // Gate pending → no reclaim; complete gate but use event pending → still none.
+     assert!(!a.reclaim_ready(slab).unwrap());
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/dtype.rs:64:
+     pub const fn is_floating(self) -> bool {
+         matches!(
+             self,
+-            Self::F64 | Self::F32 | Self::Tf32 | Self::Bf16 | Self::F16 | Self::Fp8E4M3 | Self::Fp8E5M2
++            Self::F64
++                | Self::F32
++                | Self::Tf32
++                | Self::Bf16
++                | Self::F16
++                | Self::Fp8E4M3
++                | Self::Fp8E5M2
+         )
+     }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/dtype.rs:101:
+         Ok(())
+     } else {
+         Err(BranchError::ShapeOrStrideMismatch {
+-            detail: format!("dtype mismatch: expected {expected}, found {actual} (implicit cast forbidden)"),
++            detail: format!(
++                "dtype mismatch: expected {expected}, found {actual} (implicit cast forbidden)"
++            ),
+         })
+     }
+ }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/error.rs:196:
+             Self::ShapeOrStrideMismatch { .. } => {
+                 "Match declared TensorSpec dtype/shape/stride without implicit casts"
+             }
+-            Self::BudgetExceeded { .. } => {
+-                "Increase caller budget or reduce candidates/horizon"
+-            }
++            Self::BudgetExceeded { .. } => "Increase caller budget or reduce candidates/horizon",
+             Self::DeterminismCheckFailed { .. } => {
+                 "Quarantine candidate backend and export trace diff"
+             }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/error.rs:205:
+             Self::HandleExpired { .. } => "Recreate the state/fork handle and retry",
+-            Self::Cancelled { .. } => "Confirm pending bytes are reclaimed before starting new work",
++            Self::Cancelled { .. } => {
++                "Confirm pending bytes are reclaimed before starting new work"
++            }
+             Self::BackendUnavailable { .. } => {
+                 "Fall back to a listed supported backend from discover_capabilities"
+             }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/ledger.rs:440:
+         reservation_id: ReservationId,
+         event_id: EventId,
+     ) -> Result<(), BranchError> {
+-        let resv = self
+-            .reservations
+-            .get_mut(&reservation_id)
+-            .ok_or(BranchError::HandleExpired {
+-                kind: "reservation",
+-                id: reservation_id.get(),
+-                expected_gen: 1,
+-                actual_gen: None,
+-            })?;
++        let resv =
++            self.reservations
++                .get_mut(&reservation_id)
++                .ok_or(BranchError::HandleExpired {
++                    kind: "reservation",
++                    id: reservation_id.get(),
++                    expected_gen: 1,
++                    actual_gen: None,
++                })?;
+ 
+         if resv.state != ReservationState::Active {
+             return Err(BranchError::InvalidConfig {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/src/ledger.rs:538:
+ 
+ fn primary_rejection_bucket(request: &MemoryBuckets, unified_memory: bool) -> MemoryBucket {
+     let mut candidates = [
+-        (request.transient_workspace_bytes, MemoryBucket::TransientWorkspace),
++        (
++            request.transient_workspace_bytes,
++            MemoryBucket::TransientWorkspace,
++        ),
+         (request.cow_mutable_bytes, MemoryBucket::CowMutable),
+-        (request.immutable_prefix_bytes, MemoryBucket::ImmutablePrefix),
++        (
++            request.immutable_prefix_bytes,
++            MemoryBucket::ImmutablePrefix,
++        ),
+         (request.weights_bytes, MemoryBucket::Weights),
+     ];
+     if unified_memory {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-core/tests/core_contracts.rs:88:
+     let policy = TransferPolicy::default();
+     assert_eq!(policy, TransferPolicy::DeviceOnly);
+ 
+-    let err = policy.check_host_copy("features.cpu()", 255 * MIB).unwrap_err();
++    let err = policy
++        .check_host_copy("features.cpu()", 255 * MIB)
++        .unwrap_err();
+     assert_eq!(err.code(), ErrorCode::UnexpectedHostCopy);
+     assert!(!err.is_retryable());
+     assert!(matches!(
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/src/service.rs:9:
+ use crate::error::ApiError;
+ use crate::tools::{
+     CancelExecutionRequest, CancelExecutionResponse, CompareBackendsRequest,
+-    CompareBackendsResponse, CreateStateRequest, CreateStateResponse,
+-    DiscoverCapabilitiesRequest, DiscoverCapabilitiesResponse, EstimateResourcesRequest,
+-    EstimateResourcesResponse, ExecuteRolloutsRequest, ExecuteRolloutsResponse, ExportTraceRequest,
+-    ExportTraceResponse, ForkStateRequest, ForkStateResponse, ProfileExecutionRequest,
+-    ProfileExecutionResponse, RankTrajectoriesRequest, RankTrajectoriesResponse,
++    CompareBackendsResponse, CreateStateRequest, CreateStateResponse, DiscoverCapabilitiesRequest,
++    DiscoverCapabilitiesResponse, EstimateResourcesRequest, EstimateResourcesResponse,
++    ExecuteRolloutsRequest, ExecuteRolloutsResponse, ExportTraceRequest, ExportTraceResponse,
++    ForkStateRequest, ForkStateResponse, ProfileExecutionRequest, ProfileExecutionResponse,
++    RankTrajectoriesRequest, RankTrajectoriesResponse,
+ };
+ 
+ /// The single typed control-plane contract. All 10 tools are infallible at the
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/src/service.rs:198:
+     // Lexical normalization is sufficient here: the export layer creates the
+     // file inside the root; symlink escape is a deployment concern documented
+     // in §4.3 (loopback binds only).
+-    let root_norm = trace_root.canonicalize().unwrap_or_else(|_| trace_root.to_path_buf());
++    let root_norm = trace_root
++        .canonicalize()
++        .unwrap_or_else(|_| trace_root.to_path_buf());
+     let joined_norm = normalize_lexically(&joined);
+     if !joined_norm.starts_with(&root_norm) && !joined_norm.starts_with(trace_root) {
+         return Err(ApiError::invalid_input(
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:5:
+ use branchrt_mcp::tools::*;
+ use branchrt_mcp::{
+     ApiError, Budget, ExecutionService, MemoryPolicy, MockExecutionService, Precision, Retention,
+-    TransportEnvelope, TransportKind, TransferPolicySpec,
++    TransferPolicySpec, TransportEnvelope, TransportKind,
+ };
+ use serde_json::{json, Value};
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:295:
+     ];
+     let mut pos = 0usize;
+     for f in fields {
+-        let i = s[pos..].find(f).unwrap_or_else(|| panic!("missing {f} in {s}"));
++        let i = s[pos..]
++            .find(f)
++            .unwrap_or_else(|| panic!("missing {f} in {s}"));
+         pos += i + f.len();
+     }
+     let v: Value = serde_json::to_value(&resp).unwrap();
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:363:
+     // Neither ref set.
+     req.observation_ref = None;
+     req.latent_ref = None;
+-    assert_eq!(svc.create_state(req.clone()).unwrap_err().code, "invalid_input");
++    assert_eq!(
++        svc.create_state(req.clone()).unwrap_err().code,
++        "invalid_input"
++    );
+     // Empty model id.
+     req.latent_ref = Some("l".into());
+     req.model_id = "  ".into();
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:370:
+-    assert_eq!(
+-        svc.create_state(req).unwrap_err().code,
+-        "invalid_config"
+-    );
++    assert_eq!(svc.create_state(req).unwrap_err().code, "invalid_config");
+ 
+     // execute_rollouts: both state sources set.
+     let mut ereq = sample_exec_req();
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:377:
+     ereq.branch_group_id = Some("bg-1".into());
+-    assert_eq!(svc.execute_rollouts(ereq).unwrap_err().code, "invalid_input");
++    assert_eq!(
++        svc.execute_rollouts(ereq).unwrap_err().code,
++        "invalid_input"
++    );
+     // Both action sources set.
+     let mut ereq = sample_exec_req();
+     ereq.action_spec_ref = Some("a".into());
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:382:
+-    assert_eq!(svc.execute_rollouts(ereq).unwrap_err().code, "invalid_input");
++    assert_eq!(
++        svc.execute_rollouts(ereq).unwrap_err().code,
++        "invalid_input"
++    );
+     // Zero horizon.
+     let mut ereq = sample_exec_req();
+     ereq.horizon = 0;
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:386:
+-    assert_eq!(svc.execute_rollouts(ereq).unwrap_err().code, "invalid_input");
++    assert_eq!(
++        svc.execute_rollouts(ereq).unwrap_err().code,
++        "invalid_input"
++    );
+ }
+ 
+ // ---------------------------------------------------------------------------
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-mcp/tests/schema_tests.rs:471:
+         include_env_manifest: false,
+         out_path: None,
+     };
+-    assert_eq!(svc.export_trace(bad.clone()).unwrap_err().code, "invalid_input");
++    assert_eq!(
++        svc.export_trace(bad.clone()).unwrap_err().code,
++        "invalid_input"
++    );
+     bad.exec_id = None;
+     bad.trace_id = None;
+     assert_eq!(svc.export_trace(bad).unwrap_err().code, "invalid_input");
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/dlpack.rs:100:
+         (2, 64) => DType::F64, // kDLFloat
+         (2, 32) => DType::F32,
+         (2, 16) => DType::F16,
+-        (4, 16) => DType::Bf16,  // kDLBfloat
+-        (0, 64) => DType::I64,   // kDLInt
++        (4, 16) => DType::Bf16, // kDLBfloat
++        (0, 64) => DType::I64,  // kDLInt
+         (0, 32) => DType::I32,
+         (0, 16) => DType::I16,
+         (0, 8) => DType::I8,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/dlpack.rs:108:
+-        (1, 8) => DType::U8,     // kDLUInt
++        (1, 8) => DType::U8,            // kDLUInt
+         (6, 1) | (6, 8) => DType::Bool, // kDLBool (bits=1 in spec, 8 tolerated)
+         _ => {
+             return Err(BranchError::ShapeOrStrideMismatch {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/engine.rs:128:
+         let ctx = StepContext {
+             exec_id: ExecId::new(0),
+             stream_id: branchrt_core::StreamId::new(0),
+-            precision: branchrt_core::PrecisionPolicy::with_fp32_accum(
+-                branchrt_core::DType::F32,
+-            ),
++            precision: branchrt_core::PrecisionPolicy::with_fp32_accum(branchrt_core::DType::F32),
+             transfer_policy: branchrt_core::TransferPolicy::DeviceOnly,
+             seed: 0,
+             cancelled: false,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/handles.rs:60:
+         // A fresh slot always starts at generation 1 in this registry; slot
+         // reuse bumps via `release` + `insert` only when ids wrap (never in
+         // practice) — generation checking still enforced on lookup.
+-        self.slots.insert(id, Slot {
+-            generation: 1,
+-            value,
+-        });
++        self.slots.insert(
++            id,
++            Slot {
++                generation: 1,
++                value,
++            },
++        );
+         StateHandle::new(StateId::new(id), 1)
+     }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:39:
+     // Attach structured fields; ignore attribute-set failures (never mask
+     // the original error).
+     let _ = err.value(py).setattr("code", s.code);
+-    let _ = err.value(py).setattr("suggested_action", s.suggested_action);
++    let _ = err
++        .value(py)
++        .setattr("suggested_action", s.suggested_action);
+     let _ = err.value(py).setattr("retryable", s.retryable);
+     err
+ }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:255:
+         // Lock *inside* the Ungil closure: `MutexGuard` is !Send and cannot
+         // be held across `allow_threads`.
+         let inner = &self.inner;
+-        let h = py.allow_threads(move || {
+-            inner.lock().expect("engine mutex").create_state(&specs)
+-        });
++        let h = py.allow_threads(move || inner.lock().expect("engine mutex").create_state(&specs));
+         py_err(py, h).map(PyStateHandle::from_core)
+     }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:271:
+         let h = parent.to_core();
+         let inner = &self.inner;
+         let out = py.allow_threads(move || {
+-            inner.lock().expect("engine mutex").fork_state(&h, n_branches)
++            inner
++                .lock()
++                .expect("engine mutex")
++                .fork_state(&h, n_branches)
+         });
+         py_err(py, out).map(|v| v.into_iter().map(PyStateHandle::from_core).collect())
+     }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:283:
+         let inner = &self.inner;
+         py_err(
+             py,
+-            py.allow_threads(move || {
+-                inner.lock().expect("engine mutex").release_state(&h)
+-            }),
++            py.allow_threads(move || inner.lock().expect("engine mutex").release_state(&h)),
+         )
+     }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:336:
+         let req = build_request(request)?;
+         let tok = token.map(|t| t.token.clone()).unwrap_or_default();
+         let inner = &self.inner;
+-        let res = py.allow_threads(move || {
+-            inner.lock().expect("engine mutex").execute(&req, &tok)
+-        });
++        let res = py.allow_threads(move || inner.lock().expect("engine mutex").execute(&req, &tok));
+         match res {
+             Ok(r) => Ok(PyRolloutResult {
+                 exec_id: r.exec_id.get(),
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:411:
+         .map(|v| v.extract::<String>())
+         .transpose()?
+         .unwrap_or_else(|| "f32".to_string());
+-    let max_step_calls: Option<u64> =
+-        get("max_step_calls")?.map(|v| v.extract()).transpose()?;
++    let max_step_calls: Option<u64> = get("max_step_calls")?.map(|v| v.extract()).transpose()?;
+     let policy = match get("transfer_policy")? {
+         Some(v) => parse_transfer_policy(Some(v.downcast::<PyDict>().map_err(|_| {
+             PyErr::new::<pyo3::exceptions::PyValueError, _>("transfer_policy must be a dict")
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:475:
+         device_id: i64v(desc, "device_id")? as i32,
+         dtype: py_err(
+             py,
+-            parse_dtype(i64v(desc, "dtype_code")? as i32, i64v(desc, "dtype_bits")? as u16),
++            parse_dtype(
++                i64v(desc, "dtype_code")? as i32,
++                i64v(desc, "dtype_bits")? as u16,
++            ),
+         )?,
+         shape: desc
+             .get_item("shape")?
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/src/python.rs:510:
+         device_id: i64v(expect, "device_id")? as i32,
+         dtype: py_err(
+             py,
+-            parse_dtype(i64v(expect, "dtype_code")? as i32, i64v(expect, "dtype_bits")? as u16),
++            parse_dtype(
++                i64v(expect, "dtype_code")? as i32,
++                i64v(expect, "dtype_bits")? as u16,
++            ),
+         )?,
+         min_alignment: expect
+             .get_item("min_alignment")?
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/tests/contract_tests.rs:93:
+             "unexpected_host_copy",
+         ),
+         (
+-            BranchError::ShapeOrStrideMismatch {
+-                detail: "x".into(),
+-            },
++            BranchError::ShapeOrStrideMismatch { detail: "x".into() },
+             "shape_or_stride_mismatch",
+         ),
+         (
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/tests/contract_tests.rs:102:
+-            BranchError::InvalidConfig {
+-                detail: "x".into(),
+-            },
++            BranchError::InvalidConfig { detail: "x".into() },
+             "invalid_config",
+         ),
+     ];
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/tests/contract_tests.rs:264:
+     let mut adapter = MockAdapter::new(1 << 10, 1 << 10);
+     adapter.capabilities.host_sync_ops_per_step = 1;
+     let mut eng = EngineInner::new(adapter, ledger());
+-    let err = eng
+-        .execute(&request(4, 2), &eng.new_token())
+-        .unwrap_err();
++    let err = eng.execute(&request(4, 2), &eng.new_token()).unwrap_err();
+     assert_eq!(err.code().as_str(), "unexpected_host_copy");
+ 
+     // Budget too small → admission rejection, not a mid-run failure.
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-py/tests/contract_tests.rs:278:
+     .build("mock-v0")
+     .unwrap();
+     let mut eng = EngineInner::new(adapter, tight);
+-    let err = eng
+-        .execute(&request(4, 2), &eng.new_token())
+-        .unwrap_err();
++    let err = eng.execute(&request(4, 2), &eng.new_token()).unwrap_err();
+     assert_eq!(err.code().as_str(), "insufficient_memory_budget");
+     assert!(err.is_retryable());
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/executor.rs:245:
+ 
+     /// Moves every reservation of `exec_id` to `PendingRelease`, then reclaims
+     /// those whose guarding event reports completion via `reclaim`.
+-    fn release_exec(&mut self, exec_id: ExecId, reclaim: &mut dyn ReclaimHook) -> Result<(), BranchError> {
++    fn release_exec(
++        &mut self,
++        exec_id: ExecId,
++        reclaim: &mut dyn ReclaimHook,
++    ) -> Result<(), BranchError> {
+         let ids: Vec<ReservationId> = self
+             .ledger
+             .reservations_for_exec(exec_id)
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/executor.rs:434:
+ 
+         // Encode root state.
+         let (_root_ref, root_meta) = self.adapter.encode(&req.obs_specs, ctx)?;
+-        self.emit(exec_id, Some(seed), TraceEventKind::StateCreated, 0, 0, 0, "root state encoded");
++        self.emit(
++            exec_id,
++            Some(seed),
++            TraceEventKind::StateCreated,
++            0,
++            0,
++            0,
++            "root state encoded",
++        );
+ 
+         // Fork one meta per candidate (index-keyed, chunk-order independent).
+         let all = self.adapter.fork_meta(&root_meta, req.num_candidates)?;
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/executor.rs:471:
+                     host_copy_bytes,
+                     host_sync_ops,
+                     duration_ns,
+-                    format!("cancelled at chunk boundary {} ({})", c, token.mode().as_str()),
++                    format!(
++                        "cancelled at chunk boundary {} ({})",
++                        c,
++                        token.mode().as_str()
++                    ),
+                 );
+                 break 'chunks;
+             }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/executor.rs:523:
+ 
+                 let in_slice: Vec<A::StateMeta> = metas[lo..hi]
+                     .iter()
+-                    .map(|m| {
+-                        m.clone().expect("metas initialized for all candidates")
+-                    })
++                    .map(|m| m.clone().expect("metas initialized for all candidates"))
+                     .collect();
+                 let (out, metrics) = self.adapter.step_batch(&in_slice, &action_spec, ctx)?;
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/mock.rs:90:
+ 
+     fn estimate_footprint(&self, req: &RolloutShape) -> FootprintEstimate {
+         let mut warnings = Vec::new();
+-        if req.transfer_policy
+-            == branchrt_core::policy::TransferPolicy::DeviceOnly
++        if req.transfer_policy == branchrt_core::policy::TransferPolicy::DeviceOnly
+             && self.capabilities.host_sync_ops_per_step > 0
+         {
+             warnings.push("host sync ops present under DeviceOnly policy".to_string());
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/mock.rs:166:
+         let out = state_in
+             .iter()
+             .map(|m| {
+-                let step_seed = candidate_seed(
+-                    ctx.seed,
+-                    m.steps,
+-                    m.candidate_index as u64,
+-                );
++                let step_seed = candidate_seed(ctx.seed, m.steps, m.candidate_index as u64);
+                 MockMeta {
+                     candidate_index: m.candidate_index,
+                     steps: m.steps + 1,
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/planner.rs:5:
+ //! feasible chunk size — including the transient workspace spike (e.g. the
+ //! `+1x KV` cache-fill copy) in the per-candidate marginal cost.
+ 
++use branchrt_core::{suggest_chunk_size, BranchError};
+ use branchrt_core::{
+     FootprintEstimate, MemoryBuckets, MemoryLedger, RolloutShape, WorldModelAdapter,
+ };
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/planner.rs:11:
+-use branchrt_core::{suggest_chunk_size, BranchError};
+ 
+ /// Dry-run resource estimate for a rollout shape (the future
+ /// `estimate_resources` typed operation).
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/planner.rs:147:
+ 
+     let mut warnings = footprint.warnings.clone();
+     if footprint.includes_transient_spike {
+-        warnings.push(
+-            "per_candidate_bytes includes transient cache-fill spike".to_string(),
+-        );
++        warnings.push("per_candidate_bytes includes transient cache-fill spike".to_string());
+     }
+     if adapter.capabilities().host_sync_ops_per_step > 0 {
+         warnings.push(format!(
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/planner.rs:198:
+     use branchrt_core::{DeviceArch, MemoryLedgerConfig, PrecisionPolicy, TransferPolicy};
+ 
+     fn ledger(budget: u64) -> MemoryLedger {
+-        MemoryLedger::new(
+-            MemoryLedgerConfig::new(DeviceArch::H200Sm90, budget, 0, None).unwrap(),
+-        )
++        MemoryLedger::new(MemoryLedgerConfig::new(DeviceArch::H200Sm90, budget, 0, None).unwrap())
+     }
+ 
+     fn shape(n: usize) -> RolloutShape {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/planner.rs:248:
+     fn zero_headroom_is_typed_error() {
+         let adapter = MockAdapter::new(1_000, 100);
+         let err = plan_chunks(&adapter, &ledger(500), &shape(8)).unwrap_err();
+-        assert_eq!(err.code(), branchrt_core::ErrorCode::InsufficientMemoryBudget);
++        assert_eq!(
++            err.code(),
++            branchrt_core::ErrorCode::InsufficientMemoryBudget
++        );
+     }
+ 
+     #[test]
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/rank.rs:99:
+ 
+     #[test]
+     fn descending_order_with_indices() {
+-        let (top, tied) = rank_top_k(&[0.5, 0.9, 0.1], None, 3, TieBreakPolicy::LowestIndex).unwrap();
++        let (top, tied) =
++            rank_top_k(&[0.5, 0.9, 0.1], None, 3, TieBreakPolicy::LowestIndex).unwrap();
+         let idx: Vec<usize> = top.iter().map(|r| r.candidate_index).collect();
+         assert_eq!(idx, vec![1, 0, 2]);
+         assert_eq!(tied, 1);
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/rank.rs:125:
+ 
+     #[test]
+     fn mismatched_uncertainty_len_rejected() {
+-        let err = rank_top_k(&[0.1, 0.2], Some(&[0.0]), 1, TieBreakPolicy::LowestIndex)
+-            .unwrap_err();
++        let err =
++            rank_top_k(&[0.1, 0.2], Some(&[0.0]), 1, TieBreakPolicy::LowestIndex).unwrap_err();
+         assert_eq!(err.code(), branchrt_core::ErrorCode::ShapeOrStrideMismatch);
+     }
+ }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/rng.rs:81:
+     fn seed_is_index_keyed_not_order_keyed() {
+         // The same (base, step, index) triple must always produce the same
+         // seed — there is no chunk-position input by construction.
+-        assert_eq!(
+-            candidate_seed(7, 3, 41),
+-            candidate_seed(7, 3, 41)
+-        );
++        assert_eq!(candidate_seed(7, 3, 41), candidate_seed(7, 3, 41));
+         assert_ne!(candidate_seed(7, 3, 41), candidate_seed(7, 3, 42));
+         assert_ne!(candidate_seed(7, 3, 41), candidate_seed(7, 4, 41));
+         assert_ne!(candidate_seed(7, 3, 41), candidate_seed(8, 3, 41));
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/trace.rs:4:
+ //! [`LogicalClock`] (a monotonic counter) so emitted traces are byte-for-byte
+ //! reproducible; production hosts may inject a wall-clock implementation.
+ 
+-use branchrt_core::{
+-    DeviceArch, ExecId, ModelId, TraceEvent, TraceEventKind,
+-};
++use branchrt_core::{DeviceArch, ExecId, ModelId, TraceEvent, TraceEventKind};
+ 
+ /// Source of timestamps for emitted trace events.
+ pub trait Clock: Send + Sync {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/trace.rs:41:
+ 
+ impl Clock for LogicalClock {
+     fn now_unix_ms(&self) -> u64 {
+-        self.next
+-            .fetch_add(1, std::sync::atomic::Ordering::SeqCst)
++        self.next.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
+     }
+ }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/src/trace.rs:162:
+     fn per_exec_export_filters() {
+         let mut log = TraceLog::new();
+         let clk = LogicalClock::new(0);
+-        log.emit(&clk, ExecId::new(1), None, None, None, TraceEventKind::RolloutStarted, 0, 0, 0, 0, "a");
+-        log.emit(&clk, ExecId::new(2), None, None, None, TraceEventKind::RolloutStarted, 0, 0, 0, 0, "b");
++        log.emit(
++            &clk,
++            ExecId::new(1),
++            None,
++            None,
++            None,
++            TraceEventKind::RolloutStarted,
++            0,
++            0,
++            0,
++            0,
++            "a",
++        );
++        log.emit(
++            &clk,
++            ExecId::new(2),
++            None,
++            None,
++            None,
++            TraceEventKind::RolloutStarted,
++            0,
++            0,
++            0,
++            0,
++            "b",
++        );
+         let one = log.to_jsonl_for(ExecId::new(1));
+         assert!(one.contains("\"exec_id\":\"exec-1\""));
+         assert!(!one.contains("exec-2"));
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:52:
+     // auto-chunk to (500-128)/10 = 37 per chunk rather than reject.
+     let mut e = engine(500, 10);
+     let res = e
+-        .execute(&request(64, None, None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(64, None, None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap();
+     assert_eq!(res.status, ExecutionStatus::Completed);
+     assert_eq!(res.chunk_size, 37);
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:65:
+     // fixed=128 + 10/cand vs budget 130: even a single candidate is over.
+     let mut e = engine(130, 10);
+     let err = e
+-        .execute(&request(64, None, None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(64, None, None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap_err();
+     assert_eq!(err.code(), ErrorCode::InsufficientMemoryBudget);
+     match err {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:88:
+     assert_eq!(est.estimated_step_calls, 320);
+ 
+     let res = e
+-        .execute(&request(64, None, None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(64, None, None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap();
+     assert_eq!(res.status, ExecutionStatus::Completed);
+     assert_eq!(res.chunk_size, 26);
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:101:
+     // Same exec, chunk 64 vs chunk 13: identical scores and final metas.
+     let run = |chunk: Option<usize>| {
+         let mut e = engine(1 << 30, 8);
+-        e.execute(&request(64, chunk, None), &CancellationToken::new(), &mut EventReadyNow)
+-            .unwrap()
++        e.execute(
++            &request(64, chunk, None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
++        .unwrap()
+     };
+     let big = run(None);
+     let small = run(Some(13));
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:110:
+     assert_eq!(big.scores, small.scores);
+     assert_eq!(big.scores, odd.scores);
+     let meta_val = |r: &branchrt_sched::ExecutionResult<branchrt_sched::mock::MockMeta>| {
+-        r.final_metas.iter().map(|m| (m.candidate_index, m.accum)).collect::<Vec<_>>()
++        r.final_metas
++            .iter()
++            .map(|m| (m.candidate_index, m.accum))
++            .collect::<Vec<_>>()
+     };
+     assert_eq!(meta_val(&big), meta_val(&small));
+     assert_eq!(meta_val(&big), meta_val(&odd));
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:156:
+ fn pending_release_counts_until_event_completes() {
+     let mut e = engine(1 << 30, 8);
+     let res = e
+-        .execute(&request(8, Some(4), None), &CancellationToken::new(), &mut EventNeverReady)
++        .execute(
++            &request(8, Some(4), None),
++            &CancellationToken::new(),
++            &mut EventNeverReady,
++        )
+         .unwrap();
+     assert_eq!(res.status, ExecutionStatus::Completed);
+-    assert!(!res.zero_leak, "bytes must remain pending until event completes");
++    assert!(
++        !res.zero_leak,
++        "bytes must remain pending until event completes"
++    );
+     assert!(e.ledger().pending_release_buckets().cow_mutable_bytes > 0);
+ }
+ 
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:169:
+     adapter.capabilities.host_sync_ops_per_step = 2;
+     let mut e = Engine::new(adapter, config(1 << 30), Box::new(LogicalClock::new(0)));
+     let err = e
+-        .execute(&request(4, Some(2), None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(4, Some(2), None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap_err();
+     assert_eq!(err.code(), ErrorCode::UnexpectedHostCopy);
+ }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:180:
+     adapter.host_copy_bytes_per_step = 4096; // adapter lies about clean path
+     let mut e = Engine::new(adapter, config(1 << 30), Box::new(LogicalClock::new(0)));
+     let err = e
+-        .execute(&request(4, Some(2), None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(4, Some(2), None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap_err();
+     assert_eq!(err.code(), ErrorCode::UnexpectedHostCopy);
+     // Ledger still drained after the hard failure.
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:206:
+     let mut e = engine(1 << 30, 8);
+     // 8 candidates, horizon 5 -> 40 step calls; cap at 20 -> BudgetExceeded.
+     let err = e
+-        .execute(&request(8, Some(4), Some(20)), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(8, Some(4), Some(20)),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap_err();
+     assert_eq!(err.code(), ErrorCode::BudgetExceeded);
+ }
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:215:
+ fn trace_is_serialized_and_scoped() {
+     let mut e = engine(1 << 30, 8);
+     let res = e
+-        .execute(&request(8, Some(4), None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(8, Some(4), None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap();
+     let jsonl = e.trace().to_jsonl_for(res.exec_id);
+     for line in jsonl.lines() {
+Diff in /home/aimsgroupuol/projects/branchrt/crates/branchrt-sched/tests/deterministic.rs:236:
+     // Unknown exec id -> false, no panic.
+     assert!(!e.cancel_execution(branchrt_core::ExecId::new(999), CancelMode::AbortStep));
+     let res = e
+-        .execute(&request(4, Some(2), None), &CancellationToken::new(), &mut EventReadyNow)
++        .execute(
++            &request(4, Some(2), None),
++            &CancellationToken::new(),
++            &mut EventReadyNow,
++        )
+         .unwrap();
+     assert_eq!(res.status, ExecutionStatus::Completed);
+ }

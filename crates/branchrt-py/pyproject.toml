@@ -1,0 +1,23 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "branchrt"
+description = "BranchRT Python bindings: state-forking rollout engine over a frozen world-model latent"
+version = "0.1.0"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0 OR MIT" }
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+]
+
+[tool.maturin]
+# Extension lands inside the `branchrt` package as `branchrt._native`.
+module-name = "branchrt._native"
+python-source = "python"
+features = ["python", "extension-module"]
+# abi3 is enforced by the pyo3 `abi3-py39` feature; keep this for clarity.
+bindings = "pyo3"

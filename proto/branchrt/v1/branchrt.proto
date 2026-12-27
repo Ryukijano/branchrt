@@ -1,0 +1,424 @@
+// BranchRT typed agent-native control plane — gRPC mirror of the
+// branchrt-mcp ExecutionService schema (Blueprint §4.1).
+//
+// This file is the schema of record for the Tonic frontend. Field names and
+// enum tags are identical (snake_case) to the MCP/CLI JSON wire format; parity
+// is enforced by tests in crates/branchrt-mcp. Compilation is optional
+// (`--features grpc`) — no network build is required for this slice.
+syntax = "proto3";
+
+package branchrt.v1;
+
+// ---------------------------------------------------------------------------
+// Service — one typed contract for all three transports.
+// ---------------------------------------------------------------------------
+service ExecutionService {
+  rpc DiscoverCapabilities(DiscoverCapabilitiesRequest) returns (DiscoverCapabilitiesResponse);
+  rpc EstimateResources(EstimateResourcesRequest) returns (EstimateResourcesResponse);
+  rpc CreateState(CreateStateRequest) returns (CreateStateResponse);
+  rpc ForkState(ForkStateRequest) returns (ForkStateResponse);
+  rpc ExecuteRollouts(ExecuteRolloutsRequest) returns (ExecuteRolloutsResponse);
+  rpc RankTrajectories(RankTrajectoriesRequest) returns (RankTrajectoriesResponse);
+  rpc ProfileExecution(ProfileExecutionRequest) returns (ProfileExecutionResponse);
+  rpc CompareBackends(CompareBackendsRequest) returns (CompareBackendsResponse);
+  rpc ExportTrace(ExportTraceRequest) returns (ExportTraceResponse);
+  rpc CancelExecution(CancelExecutionRequest) returns (CancelExecutionResponse);
+}
+
+// ---------------------------------------------------------------------------
+// Shared enums — tags match wire enum serde names exactly.
+// ---------------------------------------------------------------------------
+enum Precision {
+  PRECISION_UNSPECIFIED = 0;
+  FP16_ACCUM_FP32 = 1; // wire: "fp16_accum_fp32"
+  BF16_ACCUM_FP32 = 2; // wire: "bf16_accum_fp32"
+  FP32 = 3;            // wire: "fp32"
+  FP64 = 4;            // wire: "fp64"
+}
+
+enum MemoryPolicy {
+  MEMORY_POLICY_UNSPECIFIED = 0;
+  ZERO_COPY_SLAB = 1;         // wire: "zero_copy_slab"
+  FULL_CLONE = 2;             // wire: "full_clone"
+  PREFIX_REPLAY_FALLBACK = 3; // wire: "prefix_replay_fallback"
+}
+
+enum TransferMode {
+  TRANSFER_MODE_UNSPECIFIED = 0;
+  DEVICE_ONLY = 1;         // wire: {"mode":"device_only"}
+  ALLOW_STAGED_COPY = 2;   // wire: {"mode":"allow_staged_copy"}
+}
+
+enum Retention {
+  RETENTION_UNSPECIFIED = 0;
+  FINAL_ONLY = 1;      // wire: "final_only"
+  SUMMARY_STATS = 2;   // wire: "summary_stats"
+  FULL_TRAJECTORY = 3; // wire: "full_trajectory"
+}
+
+enum ExecStatus {
+  EXEC_STATUS_UNSPECIFIED = 0;
+  QUEUED = 1;    // wire: "queued"
+  RUNNING = 2;   // wire: "running"
+  COMPLETED = 3; // wire: "completed"
+  CANCELLED = 4; // wire: "cancelled"
+  FAILED = 5;    // wire: "failed"
+}
+
+enum ProfileMode {
+  PROFILE_MODE_UNSPECIFIED = 0;
+  LIGHTWEIGHT_NVTX = 1; // wire: "lightweight_nvtx"
+  CUPTI = 2;            // wire: "cupti"
+  NSYS_CMD = 3;         // wire: "nsys_cmd"
+  NCU_CMD = 4;          // wire: "ncu_cmd"
+}
+
+enum TraceFormat {
+  TRACE_FORMAT_UNSPECIFIED = 0;
+  JSONL = 1;           // wire: "jsonl"
+  CHROME_TRACE = 2;    // wire: "chrome_trace"
+  PARQUET = 3;         // wire: "parquet"
+  GATEKEEPER_JSON = 4; // wire: "gatekeeper_json"
+}
+
+enum CancelMode {
+  CANCEL_MODE_UNSPECIFIED = 0;
+  GRACEFUL_CHUNK = 1; // wire: "graceful_chunk"
+  ABORT_STREAM = 2;   // wire: "abort_stream"
+}
+
+enum CancelOutcome {
+  CANCEL_OUTCOME_UNSPECIFIED = 0;
+  CANCELLED = 1;    // wire: "cancelled"
+  ALREADY_DONE = 2; // wire: "already_done"
+  NOT_FOUND = 3;    // wire: "not_found"
+}
+
+enum TieBreak {
+  TIE_BREAK_UNSPECIFIED = 0;
+  LOWEST_INDEX = 1; // wire: "lowest_index" (only deterministic mode)
+}
+
+// ---------------------------------------------------------------------------
+// Shared messages
+// ---------------------------------------------------------------------------
+
+// Structured, agent-recoverable error envelope (Blueprint §4.2). Transports
+// embed this in status details so all three frontends see identical errors.
+message ApiError {
+  string code = 1;              // snake_case ErrorCode or "invalid_input"
+  bool retryable = 2;
+  string suggested_action = 3;
+  string details_json = 4;      // structured details as JSON object
+}
+
+message TransferPolicySpec {
+  TransferMode mode = 1;
+  uint64 max_bytes = 2;         // only meaningful for ALLOW_STAGED_COPY
+}
+
+message Budget {
+  uint64 max_vram_bytes = 1;
+  uint64 max_wall_s = 2;
+  uint64 max_step_calls = 3;
+}
+
+message Provenance {
+  string git_rev = 1;
+  string toolchain = 2;
+  optional string cuda_ver = 3;
+  string arch = 4;
+  uint64 seed = 5;
+  string model_id = 6;
+}
+
+// ---------------------------------------------------------------------------
+// discover_capabilities
+// ---------------------------------------------------------------------------
+message DiscoverCapabilitiesRequest {
+  optional string device_filter = 1;
+  bool include_kernels = 2;
+  bool include_models = 3;
+}
+
+message DeviceInfo {
+  uint32 id = 1;
+  string arch = 2;
+  string sm = 3;
+  uint64 vram_bytes = 4;
+  bool unified_mem = 5;
+  optional double nominal_bw_gbs = 6;
+}
+
+message ModelInfo {
+  string id = 1;
+  string state_kind = 2;
+  string snapshot_mode = 3;
+  bool supports_prefix_share = 4;
+  bool supports_cuda_graph = 5;
+  bool supports_uncertainty = 6;
+  uint32 host_sync_ops_per_step = 7;
+  uint32 action_dim = 8;
+  string action_layout = 9;
+  repeated string dtypes = 10;
+}
+
+message KernelInfo {
+  string name = 1;
+  string track = 2;
+  repeated string archs = 3;
+  string version = 4;
+  optional string fallback = 5;
+}
+
+message RuntimeLimits {
+  uint32 max_concurrent_execs = 1;
+  bool allow_host_copy = 2;
+}
+
+message DiscoverCapabilitiesResponse {
+  repeated DeviceInfo devices = 1;
+  repeated ModelInfo models = 2;
+  repeated KernelInfo kernels = 3;
+  RuntimeLimits limits = 4;
+}
+
+// ---------------------------------------------------------------------------
+// estimate_resources
+// ---------------------------------------------------------------------------
+message EstimateResourcesRequest {
+  string model_id = 1;
+  optional string state_id = 2;
+  uint32 num_candidates = 3;
+  uint32 horizon = 4;
+  uint32 action_repeat = 5;
+  Precision precision = 6;
+  MemoryPolicy memory_policy = 7;
+  optional uint32 chunk_size = 8;
+}
+
+message ByteBreakdown {
+  uint64 weights = 1;
+  uint64 prefix = 2;
+  uint64 cow = 3;
+  uint64 transient_peak = 4;
+  uint64 host_pinned = 5;
+}
+
+message EstimateResourcesResponse {
+  bool feasible = 1;
+  ByteBreakdown bytes = 2;
+  uint32 recommended_chunk = 3;
+  uint64 est_step_calls = 4;
+  repeated double est_wall_s_range = 5; // exactly [low, high] when present
+  string roofline_class = 6;
+  repeated string warnings = 7;
+}
+
+// ---------------------------------------------------------------------------
+// create_state
+// ---------------------------------------------------------------------------
+message CreateStateRequest {
+  string model_id = 1;
+  optional string observation_ref = 2; // exclusive with latent_ref
+  optional string latent_ref = 3;
+  string metadata_json = 4;            // free-form metadata as JSON
+  TransferPolicySpec transfer_policy = 5;
+  optional uint64 ttl_s = 6;
+  optional string idempotency_key = 7;
+}
+
+message CreateStateResponse {
+  string state_id = 1;
+  uint64 generation = 2;
+  string model_id = 3;
+  string snapshot_mode = 4;
+  uint64 bytes_reserved = 5;
+  uint32 device = 6;
+  bool frozen = 7;
+}
+
+// ---------------------------------------------------------------------------
+// fork_state
+// ---------------------------------------------------------------------------
+message ForkStateRequest {
+  string parent_state_id = 1;
+  uint32 num_branches = 2;
+  MemoryPolicy memory_policy = 3;
+  repeated string labels = 4;
+  optional string idempotency_key = 5;
+}
+
+message BranchRef {
+  string id = 1;
+  uint64 generation = 2;
+}
+
+message ForkStateResponse {
+  string branch_group_id = 1;
+  repeated BranchRef branch_ids = 2;
+  uint64 bytes_delta = 3;
+  string mode_used = 4;
+  uint64 copy_bytes = 5;
+}
+
+// ---------------------------------------------------------------------------
+// execute_rollouts
+// ---------------------------------------------------------------------------
+message ExecuteRolloutsRequest {
+  optional string state_id = 1;        // exclusive with branch_group_id
+  optional string branch_group_id = 2;
+  optional string action_spec_ref = 3; // exclusive with inline_actions
+  repeated float inline_actions = 4;
+  uint32 horizon = 5;
+  uint32 action_repeat = 6;
+  optional uint32 chunk_size = 7;
+  Precision precision = 8;
+  Budget budget = 9;
+  TransferPolicySpec transfer_policy = 10;
+  uint64 seed = 11;
+  Retention retention_policy = 12;
+  optional string pruning_policy_json = 13;
+  bool async_mode = 14;
+}
+
+message ExecuteRolloutsResponse {
+  string exec_id = 1;
+  ExecStatus status = 2;
+  uint32 completed_candidates = 3;
+  uint32 pruned_candidates = 4;
+  uint64 peak_bytes = 5;
+  uint64 host_copy_bytes = 6;
+  double wall_s = 7;
+  string result_handle = 8;
+  string trace_id = 9;
+  uint64 seed_used = 10;
+}
+
+// ---------------------------------------------------------------------------
+// rank_trajectories
+// ---------------------------------------------------------------------------
+message RankTrajectoriesRequest {
+  string result_handle = 1;
+  string goal_ref = 2;
+  string objective = 3;
+  float uncertainty_penalty = 4;
+  uint32 top_k = 5;
+  TieBreak tie_break = 6;
+  bool return_actions = 7;
+  bool return_scores = 8;
+}
+
+message RankedCandidate {
+  uint32 candidate_idx = 1;
+  float score_fp32 = 2;
+  optional float uncertainty = 3;
+  repeated float view_scores = 4;
+  optional string action_seq_ref = 5;
+}
+
+message RankTrajectoriesResponse {
+  repeated RankedCandidate ranked = 1;
+  string score_dtype = 2; // always "fp32"
+  uint32 num_evaluated = 3;
+  uint32 num_tied_at_cutoff = 4;
+}
+
+// ---------------------------------------------------------------------------
+// profile_execution
+// ---------------------------------------------------------------------------
+message ProfileExecutionRequest {
+  optional string exec_id = 1;      // exclusive with target_spec_json
+  optional string target_spec_json = 2;
+  ProfileMode mode = 3;
+  uint32 repeat_warmup = 4;
+  uint32 repeat_measure = 5;
+}
+
+message ProfileBreakdown {
+  double dtoh_s = 1;
+  double htod_s = 2;
+  double d2d_s = 3;
+  double kernel_s = 4;
+  double alloc_s = 5;
+  double host_sync_s = 6;
+}
+
+message ProfileExecutionResponse {
+  ProfileBreakdown breakdown = 1;
+  uint64 peak_alloc_bytes = 2;
+  uint64 peak_resv_bytes = 3;
+  uint32 host_sync_ops = 4;
+  optional double achieved_bw_gbs = 5;
+  optional string roofline_bound = 6;
+  repeated string artifact_refs = 7;
+}
+
+// ---------------------------------------------------------------------------
+// compare_backends
+// ---------------------------------------------------------------------------
+message Tolerance {
+  double max_abs_err = 1;
+  double max_rel_err = 2;
+  bool require_top1_match = 3;
+  optional uint32 elite_k = 4;
+}
+
+message CompareBackendsRequest {
+  string workload_ref = 1;
+  string baseline_backend = 2;
+  string candidate_backend = 3;
+  Tolerance tolerance = 4;
+  uint64 seed = 5;
+  optional uint32 device_id = 6;
+}
+
+message CompareBackendsResponse {
+  bool passed = 1;
+  double speedup_median = 2;
+  double speedup_p95 = 3;
+  int64 vram_delta_bytes = 4;
+  double max_abs_diff = 5;
+  double max_rel_diff = 6;
+  uint32 top1_flips = 7;
+  optional uint32 elite_overlap = 8;
+  optional string sanitizer_status = 9;
+  string evidence_ref = 10;
+}
+
+// ---------------------------------------------------------------------------
+// export_trace
+// ---------------------------------------------------------------------------
+message ExportTraceRequest {
+  optional string exec_id = 1;  // exclusive with trace_id
+  optional string trace_id = 2;
+  TraceFormat format = 3;
+  bool include_env_manifest = 4;
+  optional string out_path = 5; // must stay inside the trace root
+}
+
+message ExportTraceResponse {
+  string artifact_uri = 1;
+  string sha256 = 2;
+  uint64 bytes = 3;
+  string schema_version = 4;
+  Provenance provenance = 5;
+}
+
+// ---------------------------------------------------------------------------
+// cancel_execution
+// ---------------------------------------------------------------------------
+message CancelExecutionRequest {
+  string exec_id = 1;
+  optional CancelMode mode = 2;
+  bool release_state_handles = 3;
+}
+
+message CancelExecutionResponse {
+  string exec_id = 1;
+  ExecStatus prior_status = 2;
+  CancelOutcome final_status = 3;
+  uint64 freed_bytes_pending = 4;
+  uint64 freed_bytes_reclaimed = 5;
+  double wall_s_elapsed = 6;
+}

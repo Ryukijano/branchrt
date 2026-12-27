@@ -1,0 +1,20 @@
+{
+  "kernel": "axial-rope-kv-rs",
+  "track": "cuda-cxx-fallback",
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)",
+  "bench": {
+    "L": 7,
+    "B": 128,
+    "Hq": 4,
+    "Hkv": 4,
+    "N": 602,
+    "D": 128,
+    "dtype": "float16",
+    "median_ms": 15.414496421813965,
+    "min_ms": 15.290399551391602,
+    "max_ms": 15.973600387573242,
+    "rw_gb": 2.76168704,
+    "eff_gbps": 179.16167771084454,
+    "mem_available_gib": 104.97
+  }
+}

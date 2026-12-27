@@ -1,0 +1,44 @@
+{
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)",
+  "checks": [
+    {
+      "name": "ptr_table_float32_biasFalse",
+      "pass": true,
+      "detail": "max_abs=4.768e-07"
+    },
+    {
+      "name": "ptr_table_float32_biasTrue",
+      "pass": true,
+      "detail": "max_abs=9.537e-07"
+    },
+    {
+      "name": "ptr_table_float16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_float16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=3.815e-06"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ring_pos_sentinel_skip",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130"
+}

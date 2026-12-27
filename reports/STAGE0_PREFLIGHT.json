@@ -1,0 +1,48 @@
+{
+  "generated_utc": "2026-12-26T09:34:00Z",
+  "local_backup": {
+    "path": "D:\\Backups\\branchrt-pre-exec-20261226T093257Z.zip",
+    "files": 46,
+    "bytes": 8447629,
+    "sha256": "1fa2ed12fa062f1cec19d4255bc251eb779de336816128215d5e6d96a0cb2843"
+  },
+  "spark_backup": {
+    "path": "/home/aimsgroupuol/backups/branchrt-pre-exec-20261226T093306Z.tar.gz",
+    "bytes": 89128960,
+    "sha256": "cff51f10b8ce963249f0945669abc5ce42dd797e5436882052c3ec1939430dc6"
+  },
+  "skills": {
+    "global_installed": 21,
+    "project_local_installed": 3,
+    "verified_against_manifest": true,
+    "report": "D:\\Projects\\branchrt\\reports\\SKILLS_TRANSFER.md"
+  },
+  "spark": {
+    "hostname": "spark-1240",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+    "cargo_oxide": "cargo-oxide 0.2.1",
+    "cuda_compiler": "cuda_13.0.r13.0/compiler.36424714_0",
+    "torch": "2.11.0+cu130",
+    "gpu": "NVIDIA GB10 (12, 1)",
+    "mem_available": "104Gi",
+    "disk_free_root": "535G",
+    "hf_cli": "absent",
+    "nix": "absent",
+    "kernel_builder": "absent",
+    "sudo_noninteractive": "denied (password required)"
+  },
+  "local_tools": {
+    "hf_cli": "2.4.0",
+    "hf_auth": "not logged in",
+    "git": "2.56.0.windows.4",
+    "cargo": "1.100.1",
+    "rustc": "1.100.1",
+    "python": "3.13.16"
+  },
+  "human_gates": [
+    "Install Determinate Nix + kernel-builder on Spark with a privileged terminal: curl -fsSL https://raw.githubusercontent.com/huggingface/kernels/main/install.sh | bash",
+    "Authenticate HF CLI on Windows/Spark via hf auth login (no tokens in chat/files)",
+    "Calder/Aire Duo login and Isambard Clifton refresh before cross-arch/real-checkpoint runs"
+  ]
+}

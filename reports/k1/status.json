@@ -1,0 +1,81 @@
+{
+  "kernel": "kv-gather-rs",
+  "version": "0.1.1-dev",
+  "date_utc": "2026-12-25",
+  "host": "spark-1240-tailscale",
+  "gpu": "NVIDIA GB10 (sm_121a)",
+  "toolchain": {
+    "cargo_oxide": "0.2.1",
+    "cuda_oxide_rev": "55fa80345539beebb59a657c2c4498cb591bf224",
+    "cuda_core": "0.3.1",
+    "rustc": "1.100.0-nightly (e457a7b0d 2026-08-27)",
+    "llvm": "23.1.0",
+    "cuda_toolkit": "13.0.88",
+    "build_cmd": "cargo oxide build --arch sm_121a --lineinfo",
+    "build_time_s": 3.32,
+    "ptx_target": "sm_121a",
+    "ptx_isa": "8.8",
+    "kernel_entries": 10
+  },
+  "files_changed": [
+    "crates/branchrt-kernels/kv-gather-rs/src/lib.rs",
+    "crates/branchrt-kernels/kv-gather-rs/src/main.rs",
+    "crates/branchrt-kernels/kv-gather-rs/build.toml",
+    "crates/branchrt-kernels/kv-gather-rs/flake.nix",
+    "crates/branchrt-kernels/kv-gather-rs/CARD.md",
+    "crates/branchrt-kernels/kv-gather-rs/tests/test_kv_gather_scatter.py",
+    "crates/branchrt-kernels/kv-gather-rs/benchmark/bench.py",
+    "crates/branchrt-kernels/kv-gather-rs/kv_gather_rs.ptx",
+    "reports/k1/STATUS.md",
+    "reports/k1/status.json"
+  ],
+  "kernels": {
+    "kv_identity_u32": "existing, PASS",
+    "kv_identity_u16": "existing, PASS",
+    "kv_identity_vec16": "existing, PASS",
+    "kv_identity_vec16_ptrs": "new, pointer-table multi-layer, PASS (bitwise vs separate DeviceBuffers)",
+    "kv_quant_i8_sym_u16_warp": "extended with strict_finite + err_flag, PASS",
+    "kv_quant_i8_sym_u16_small_group": "new, G<32 thread-per-group, PASS vs host model",
+    "kv_dequant_i8_sym_u16": "new scalar i8->fp16/bf16, PASS",
+    "kv_dequant_i8_sym_f32": "new scalar i8->fp32, PASS",
+    "kv_dequant_i8_sym_u16_vec16": "new vectorized 16xi8->16xfp16/bf16, PASS",
+    "kv_validate_indices": "new device validator, per-op flags, PASS vs host validator (flags=0x1e: NEG|OOB|DUP|ALIAS)"
+  },
+  "selftest": {
+    "status": "PASS",
+    "id_u32_err": 0,
+    "id_vec16_err": 0,
+    "id_u16_err": 0,
+    "ptr_id_err": 0,
+    "quant_bf16_max_err": 0.005598,
+    "small_group_err": 0,
+    "validator_flags": 30,
+    "dequant_err": 0
+  },
+  "sanitizers": {
+    "memcheck": "ERROR SUMMARY: 0 errors",
+    "racecheck": "0 hazards displayed (0 errors, 0 warnings)",
+    "synccheck": "ERROR SUMMARY: 0 errors",
+    "initcheck": "ERROR SUMMARY: 0 errors"
+  },
+  "benchmarks_gb10": {
+    "identity_vec16_40L_B8_H4_S602_D128_fp16": {"avg_ms": 2.0776, "gbps": 189.90, "rw_gb": 0.394527},
+    "dequant_i8_sym_u16_vec16_same_shape": {"avg_ms": 1.7509, "gbps": 170.76},
+    "cu_reference_dequant_vec16_gbps": 238.0,
+    "parity_with_cu_benchmarks": false
+  },
+  "gaps": [
+    "no pytest parity run vs reference/test_kv_gather_scatter_ref.py for Rust kernels",
+    "dequant vec16 170.8 GB/s vs .cu 238 GB/s (~28% slower, untuned)",
+    "pointer-table variant only for identity vec16",
+    "no int32 indices, no kv_ring_slot_append, no fp32-input quant warp path",
+    "tvm-ffi exports not wired (missing on Spark); build.toml targets .cu ABI",
+    "backward: host-side deterministic fp64 scatter-add only; device forward-only",
+    "packaging scaffold unevaluated (no Nix/kernel-builder on Spark; hf not logged in)"
+  ],
+  "blockers": [
+    "tvm-ffi/Nix/hf-kernel-builder absent on spark-1240-tailscale",
+    "cuda-oxide pinned rev lacks atomic intrinsics (validator uses per-op flags)"
+  ],
+  "claims_parity": false
+}

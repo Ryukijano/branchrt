@@ -1,0 +1,26 @@
+[package]
+name = "branchrt-arena"
+description = "Hard-capped state arena: generational handles, immutable prefix slabs, CoW block tables, ring buffers, pinned staging, event-ordered reclamation, DLPack descriptors"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+rust-version = "1.89"
+
+# Standalone workspace root: the parent workspace does not yet list this crate
+# as a member, and root Cargo.toml is not editable from this slice.
+
+[dependencies]
+branchrt-core = { path = "../branchrt-core" }
+
+[features]
+default = []
+# Real CUDA driver wiring lands with v0.2; the `cuda` feature exposes only the
+# backend selector stubs so builds never require a CUDA toolchain.
+cuda = []
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = "warn"

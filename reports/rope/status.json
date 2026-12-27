@@ -1,0 +1,49 @@
+{
+  "package": "axial-rope-kv-rs",
+  "date": "2026-12-26",
+  "host": {
+    "name": "spark-1240-tailscale",
+    "gpu": "NVIDIA GB10",
+    "sm": "sm_121a",
+    "cuda": "13.0.88",
+    "torch": "2.11.0+cu130",
+    "python": "~/aimsenv/bin/python (3.12.3)"
+  },
+  "cuda_cxx_fallback": {
+    "parity": {"passed": 7, "total": 7, "json": "crates/branchrt-kernels/axial-rope-kv-rs/reports/axial_rope_gb10.json"},
+    "bench": {
+      "shape": {"L": 7, "B": 128, "Hq": 4, "Hkv": 4, "N": 602, "D": 128, "T": 8, "S": 602, "dtype": "float16"},
+      "this_session": {"median_ms": 15.414496421813965, "eff_gbps": 179.16167771084454, "json": "reports/bench_gb10.json"},
+      "prior_session": {"median_ms": 13.255, "eff_gbps": 208.4},
+      "note": "run-to-run clock variance; identical code path"
+    },
+    "sanitizers": {"memcheck": 0, "racecheck": 0, "initcheck": 0, "synccheck": 0, "rerun_after_change": false},
+    "nvcc_warnings": 0,
+    "warning_fix": "DTYPE_BF16 marked [[maybe_unused]]; zero behavior change"
+  },
+  "cuda_oxide_track": {
+    "built": true,
+    "build": "cargo oxide build -- --release (nightly-2026-08-28, cuda-oxide 55fa8034, cuda-core 0.3.1)",
+    "selftest": {
+      "passed": 8, "total": 8,
+      "f32": "bitwise exact (max_abs=0.0) incl. ring_pos=-1 sentinel",
+      "fp16_bf16": "0 bit mismatches vs host fp32-math + RNE emulation",
+      "note": "host ref uses mul_add to match device FMA contraction"
+    },
+    "abi_difference": "stacked per-layer blocks instead of device pointer table",
+    "benchmarked": false,
+    "sanitized": false
+  },
+  "hf_scaffolding": {
+    "build_toml": true, "flake_nix": true, "card_md": true,
+    "tests": "tests/test_axial_rope_kv.py",
+    "benchmarks": "benchmarks/benchmark.py",
+    "published": false,
+    "publish_ready": false,
+    "blockers": ["nix absent", "hf-kernel-builder/kernel-builder absent", "tvm-ffi absent", "HF auth absent"]
+  },
+  "checksums_sha256": {
+    "cuda/axial_rope_kv.cu": "627f65280ea5263d12f201553e77d4aa58edc0bd8cca6a0b7cc8072364df7095",
+    "src/main.rs": "586a0e0574ab53b723ef953edff31dbad4e0dfc72949d98b466720af3472d922"
+  }
+}

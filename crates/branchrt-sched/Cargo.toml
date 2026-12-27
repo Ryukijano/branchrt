@@ -1,0 +1,15 @@
+[package]
+name = "branchrt-sched"
+description = "Deterministic chunked rollout planner, executor, ranking, cancellation, and trace export for BranchRT"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+rust-version = "1.89"
+
+# This crate is intentionally NOT a member of the root workspace (the root
+# Cargo.toml only lists crates/branchrt-core). Declaring an empty workspace
+# table makes this crate its own workspace root so it compiles standalone
+# on any host (Windows dev box, DGX Spark, Calder/Aire) via a path dep.
+
+[dependencies]
+branchrt-core = { path = "../branchrt-core" }

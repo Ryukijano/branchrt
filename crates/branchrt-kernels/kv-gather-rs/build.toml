@@ -1,0 +1,27 @@
+# HF Kernel Hub `kernel-builder` manifest (scaffold — NOT yet built with
+# hf-kernel-builder; Nix/kernel-builder are not installed on Spark).
+# Mirrors conventions of kernels-community-rs packages.
+[general]
+name = "branchrt-kv-gather-rs"
+version = "0.1.1"
+description = "Single-launch multi-layer KV slot gather/scatter with optional int8 symmetric quant (cuda-oxide Rust SIMT)"
+license = "Apache-2.0"
+tags = ["kv-cache", "gather-scatter", "int8-quant", "cuda-oxide", "sm_121a"]
+
+[kernel]
+# The CUDA C++ fallback exposes the tvm-ffi-compatible C ABI used for hub
+# builds (identical symbol signatures across both tracks).
+backend = "cuda"
+entry-point = "kv_slot_gather_scatter_6d"
+shared-lib = "libkv_gather_scatter.so"
+sources = ["../cuda/kv_gather_scatter.cu"]
+
+[toolchain]
+cuda = "13.0.88"
+# Rust track pins (informational; kernel-builder consumes the .cu fallback):
+rust-toolchain = "nightly-2026-08-28"
+cuda-oxide-rev = "55fa80345539beebb59a657c2c4498cb591bf224"
+cuda-core = "0.3.1"
+
+[architectures]
+sm = ["sm_121a", "sm_90", "sm_89"]

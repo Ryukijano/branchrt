@@ -1,0 +1,39 @@
+{
+  "version": "branchrt-k2-fallback 0.1.0 (cuda-13.0)",
+  "checks": [
+    {
+      "name": "l1_float32",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=0.000e+00"
+    },
+    {
+      "name": "cosine_float32",
+      "pass": true,
+      "detail": "score_max=1.490e-08 step_max=1.490e-08"
+    },
+    {
+      "name": "l1_float16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.192e-07"
+    },
+    {
+      "name": "cosine_float16",
+      "pass": true,
+      "detail": "score_max=3.725e-09 step_max=7.451e-09"
+    },
+    {
+      "name": "masked_nan_ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid_nan_propagates",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "gpu": "NVIDIA L40S",
+  "torch": "2.11.0+cu126"
+}

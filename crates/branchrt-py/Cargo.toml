@@ -1,0 +1,42 @@
+[package]
+name = "branchrt-py"
+description = "PyO3 + Maturin Python bindings for BranchRT: Engine/ModelHandle/StateHandle/RolloutResult, GIL-free execution, callback adapter seam, DLPack validation"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+rust-version = "1.89"
+
+# Standalone workspace root: the parent workspace does not list this crate as a
+# member and root Cargo.toml is not editable from this slice (same convention
+# as branchrt-sched / branchrt-arena / branchrt-mcp).
+
+[lib]
+# `rlib` so Rust integration tests link without the python feature;
+# `cdylib` so maturin produces the `_native` extension module.
+name = "branchrt_py"
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+branchrt-core = { path = "../branchrt-core" }
+branchrt-sched = { path = "../branchrt-sched" }
+branchrt-arena = { path = "../branchrt-arena" }
+# PyO3 is OPTIONAL and OFF by default: the pure-Rust contract (handles,
+# structured errors, DLPack validation, mock engine path) compiles and tests
+# with `cargo test --offline` on hosts without a crates.io cache. Maturin
+# builds pass `--features python` (see pyproject.toml). abi3-py39 keeps one
+# wheel valid across Python 3.9+.
+pyo3 = { version = "0.23", optional = true, default-features = false, features = ["abi3-py39", "macros"] }
+
+[features]
+default = []
+# Enables the #[pymodule] `_native` extension and the Python callback adapter.
+python = ["dep:pyo3"]
+# Maturin-only: links as a Python extension module (no libpython dependency).
+# Kept separate from `python` so `cargo test --features python` still links.
+extension-module = ["python", "pyo3/extension-module"]
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = "warn"

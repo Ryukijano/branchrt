@@ -1,0 +1,65 @@
+{
+  "slice": "branchrt-mcp control-plane schema",
+  "date": "2026-12-25",
+  "scope_dirs": [
+    "crates/branchrt-mcp",
+    "proto/branchrt/v1",
+    "reports/mcp"
+  ],
+  "files": [
+    "crates/branchrt-mcp/Cargo.toml",
+    "crates/branchrt-mcp/src/lib.rs",
+    "crates/branchrt-mcp/src/error.rs",
+    "crates/branchrt-mcp/src/wire.rs",
+    "crates/branchrt-mcp/src/tools.rs",
+    "crates/branchrt-mcp/src/service.rs",
+    "crates/branchrt-mcp/src/transport.rs",
+    "crates/branchrt-mcp/src/mock.rs",
+    "crates/branchrt-mcp/tests/schema_tests.rs",
+    "proto/branchrt/v1/branchrt.proto",
+    "reports/mcp/STATUS.md",
+    "reports/mcp/status.json"
+  ],
+  "tools": [
+    "discover_capabilities",
+    "estimate_resources",
+    "create_state",
+    "fork_state",
+    "execute_rollouts",
+    "rank_trajectories",
+    "profile_execution",
+    "compare_backends",
+    "export_trace",
+    "cancel_execution"
+  ],
+  "test_host": "spark-1240 (spark-1240-tailscale), ~/projects/branchrt/crates/branchrt-mcp",
+  "target_dir": "~/projects/branchrt/target-mcp",
+  "results": {
+    "cargo_test": "10 passed; 0 failed",
+    "cargo_check_all_features": "clean, zero warnings",
+    "network_deps": "crates.io reachable from Spark; serde/serde_json locked"
+  },
+  "tests": [
+    "serde_round_trip_all_tools",
+    "deterministic_json_field_names",
+    "unknown_fields_rejected",
+    "invalid_enum_tag_rejected",
+    "service_validation_rejects_bad_requests",
+    "cancellation_is_idempotent",
+    "export_trace_rejects_path_traversal",
+    "api_error_envelope_shape",
+    "transport_tool_names_complete",
+    "proto_rpc_parity"
+  ],
+  "blockers": [],
+  "not_done": [
+    "No networked MCP/CLI/gRPC servers (schema + seams only, per slice spec)",
+    "No tonic/prost codegen (proto is schema-of-record text; grpc feature is a marker)",
+    "Crate is not a workspace member — root Cargo.toml is out of scope; standalone [workspace] table used instead"
+  ],
+  "next_actions": [
+    "Add crates/branchrt-mcp to root members when shared file edits are allowed",
+    "Implement ExecutionService over branchrt-arena/sched in v0.3",
+    "Enable prost codegen under grpc feature when networking lands"
+  ]
+}

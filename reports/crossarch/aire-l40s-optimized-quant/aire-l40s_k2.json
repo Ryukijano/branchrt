@@ -1,0 +1,81 @@
+{
+  "version": "branchrt-k2-fallback 0.1.0 (cuda-13.0)",
+  "checks": [
+    {
+      "name": "l1_float32",
+      "pass": true,
+      "detail": "score_max=1.192e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float32",
+      "pass": true,
+      "detail": "score_max=4.768e-07 step_max=4.768e-07"
+    },
+    {
+      "name": "cosine_float32",
+      "pass": true,
+      "detail": "score_max=2.980e-08 step_max=2.980e-08"
+    },
+    {
+      "name": "l1_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_float16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=7.451e-09"
+    },
+    {
+      "name": "l1_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_bfloat16",
+      "pass": true,
+      "detail": "score_max=4.768e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.490e-08"
+    },
+    {
+      "name": "masked_nan_ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid_nan_propagates",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "gpu": "NVIDIA L40S",
+  "torch": "2.11.0+cu126",
+  "bench": {
+    "B": 256,
+    "T": 5,
+    "V": 2,
+    "P": 300,
+    "D": 1664,
+    "dtype": "float16",
+    "median_ms": 3.7898240089416504,
+    "min_ms": 3.7765119075775146,
+    "max_ms": 3.851263999938965,
+    "eager_median_ms": 38.41948699951172,
+    "speedup": 10.13753855294214,
+    "torchcompile_median_ms": 6.808608055114746,
+    "speedup_vs_torch_compile": 1.7965499292449003,
+    "rw_gb": 2.555904,
+    "eff_gbps": 674.4123194031281
+  }
+}
