@@ -1,3 +1,8 @@
+# NOTE: This file is the legacy `cuda-oxide` Rust scaffold manifest.
+# For the canonical Hugging Face `kernel-builder` edition-6 CUDA C++ package
+# (ATen bindings, dynamic namespace registration, metadata schema, sync CI),
+# see: integrations/hf_kernels/branchrt_kv_gather/build.toml
+#
 # HF Kernel Hub `kernel-builder` manifest (scaffold — NOT yet built with
 # hf-kernel-builder; Nix/kernel-builder are not installed on Spark).
 # Mirrors conventions of kernels-community-rs packages.

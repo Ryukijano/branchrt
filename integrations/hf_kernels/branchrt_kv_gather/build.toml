@@ -1,0 +1,33 @@
+# Hugging Face kernel-builder edition 6 manifest for BranchRT K1.
+# Status: packaged and statically validated; Nix/kernel-builder build not yet
+# executed (see integrations/hf_kernels/README.md).
+#
+# Single source of truth for CUDA source:
+#   crates/branchrt-kernels/cuda/kv_gather_scatter.cu
+# Synced into csrc/kv_gather_scatter.cu via:
+#   python scripts/sync_sources.py        (or --check in CI)
+
+[general]
+name = "branchrt_kv_gather"
+version = 1
+edition = 6
+license = "Apache-2.0 OR MIT"
+backends = ["cuda"]
+
+[general.hub]
+repo-id = "Ryukijano/branchrt-kv-gather"
+
+[torch]
+src = [
+  "torch-ext/registration.h",
+  "torch-ext/torch_binding.h",
+  "torch-ext/torch_binding.cpp",
+]
+
+[kernel.branchrt_kv_gather]
+language = "cpp-cuda"
+depends = ["torch"]
+cuda-capabilities = ["8.0", "8.6", "8.9", "9.0", "12.0", "12.1"]
+src = [
+  "csrc/kv_gather_scatter.cu",
+]

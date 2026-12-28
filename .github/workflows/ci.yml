@@ -1,0 +1,99 @@
+name: BranchRT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-workspace:
+    name: Rust workspace (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test workspace
+        run: cargo test --workspace
+      - name: Check branchrt-cuda-sys (no-CUDA host)
+        working-directory: crates/branchrt-cuda-sys
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+  python-and-hf-kernels:
+    name: Python & HF Kernels (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile-check Python harnesses
+        run: |
+          python -m py_compile \
+            crates/branchrt-kernels/verify_k1_spark.py \
+            crates/branchrt-kernels/traj-risk-rs/verify_spark.py \
+            crates/branchrt-kernels/axial-rope-kv-rs/verify_spark.py \
+            integrations/hf_kernels/branchrt_kv_gather/scripts/sync_sources.py \
+            integrations/hf_kernels/branchrt_kv_gather/scripts/generate_metadata.py
+      - name: Verify HF Kernels source sync
+        run: python integrations/hf_kernels/branchrt_kv_gather/scripts/sync_sources.py --check
+      - name: Run HF Kernels packaging tests
+        run: python -m pytest integrations/hf_kernels/tests -q
+      - name: Run branchrt-py pure-Python tests
+        env:
+          PYTHONPATH: crates/branchrt-py/python
+        run: python -m pytest crates/branchrt-py/tests_py/test_api_layers.py crates/branchrt-py/tests_py/test_bindings.py -q
+      - name: Run kernel reference & harness self-tests
+        run: |
+          python crates/branchrt-kernels/traj-risk-rs/verify_spark.py --self-test
+          python crates/branchrt-kernels/axial-rope-kv-rs/verify_spark.py --self-test
+          python -m pytest crates/branchrt-kernels/traj-risk-rs/reference crates/branchrt-kernels/axial-rope-kv-rs/reference -q
+
+  build-wheels:
+    name: Maturin wheel (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    needs: [rust-workspace, python-and-hf-kernels]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: PyO3/maturin-action@v1
+        with:
+          working-directory: crates/branchrt-py
+          args: --release --out dist --target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: branchrt-wheel-${{ matrix.target }}
+          path: crates/branchrt-py/dist/*.whl
