@@ -144,17 +144,82 @@ impl MemoryBackend for CpuBackend {
     }
 }
 
-/// Stub returned when CUDA buffers are requested without a CUDA backend.
+/// Hardware allocation policy selector for CUDA backends.
+///
+/// Mirrors `branchrt_cuda_sys::AllocationStrategy` so `branchrt-arena` can
+/// describe device dispatch while keeping `unsafe_code = "forbid"` and zero
+/// mandatory CUDA dependencies.
+#[cfg(feature = "cuda")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum CudaAllocationPolicy {
+    /// Query `cudaDevAttrIntegrated`: discrete GPUs use VMM (`cuMemCreate`),
+    /// integrated GPUs (e.g., GB10) use `cudaMallocManaged`.
+    #[default]
+    AutoHardwareDispatch,
+    /// Force discrete virtual memory management (`cuMemAddressReserve` / `cuMemCreate`).
+    ForceDiscreteVmm,
+    /// Force unified managed memory (`cudaMallocManaged` + optional read-mostly advice).
+    ForceIntegratedManaged,
+}
+
+/// Configuration for a CUDA-backed arena backend.
+#[cfg(feature = "cuda")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CudaBackendConfig {
+    /// CUDA device ordinal.
+    pub device_id: i32,
+    /// Hard byte cap enforced before issuing any driver/runtime allocation.
+    pub budget_bytes: u64,
+    /// Hardware allocation path selector.
+    pub policy: CudaAllocationPolicy,
+    /// Apply `cudaMemAdviseSetReadMostly` to immutable prefix slabs on integrated GPUs.
+    pub advise_prefix_read_mostly: bool,
+}
+
+#[cfg(feature = "cuda")]
+impl Default for CudaBackendConfig {
+    fn default() -> Self {
+        Self {
+            device_id: 0,
+            budget_bytes: 0,
+            policy: CudaAllocationPolicy::AutoHardwareDispatch,
+            advise_prefix_read_mostly: true,
+        }
+    }
+}
+
+/// Stub returned when CUDA buffers are requested without wiring the optional
+/// `branchrt-cuda-sys` dependency in `Cargo.toml`.
+///
+/// To enable real GB10/discrete CUDA execution while preserving
+/// `unsafe_code = "forbid"` in `branchrt-arena`, wire
+/// `cuda = ["dep:branchrt-cuda-sys"]` in `branchrt-arena/Cargo.toml` and add
+/// `crates/branchrt-cuda-sys` to the root workspace (see
+/// `reports/gate1a/STATUS.md`).
 #[cfg(feature = "cuda")]
 #[derive(Debug, Default)]
-pub struct CudaBackend;
+pub struct CudaBackend {
+    config: CudaBackendConfig,
+}
 
 #[cfg(feature = "cuda")]
 impl CudaBackend {
-    /// Creates the stub; real `cuMemCreate` wiring lands with v0.2 hardware work.
+    /// Creates the default stub backend.
     #[must_use]
     pub fn new() -> Self {
-        Self
+        Self::default()
+    }
+
+    /// Creates a stub backend retaining the requested [`CudaBackendConfig`].
+    #[must_use]
+    pub fn with_config(config: CudaBackendConfig) -> Self {
+        Self { config }
+    }
+
+    /// Returns the configured CUDA backend options.
+    #[must_use]
+    pub const fn config(&self) -> CudaBackendConfig {
+        self.config
     }
 }
 

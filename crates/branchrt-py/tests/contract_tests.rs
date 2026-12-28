@@ -14,7 +14,7 @@ use branchrt_sched::executor::{ExecutionRequest, ExecutionStatus};
 use branchrt_sched::mock::MockAdapter;
 use branchrt_sched::CancelMode;
 
-use branchrt_py::dlpack::{parse_dtype, DlpackImport, ImportExpectation};
+use branchrt_py::dlpack::{dtype_code, parse_dtype, DlpackImport, ImportExpectation};
 use branchrt_py::engine::{AdapterFactory, EngineInner, MockAdapterFactory};
 use branchrt_py::errors::StructuredError;
 use branchrt_py::handles::HandleRegistry;
@@ -191,6 +191,9 @@ fn dlpack_dtype_codes_round_trip() {
     assert_eq!(parse_dtype(2, 16).unwrap(), DType::F16);
     assert_eq!(parse_dtype(4, 16).unwrap(), DType::Bf16);
     assert_eq!(parse_dtype(0, 64).unwrap(), DType::I64);
+    assert_eq!(parse_dtype(6, 8).unwrap(), DType::Bool);
+    assert_eq!(dtype_code(DType::Bool), Some((6, 8)));
+    assert!(parse_dtype(6, 1).is_err());
     assert!(parse_dtype(7, 128).is_err());
 }
 

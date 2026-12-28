@@ -102,11 +102,13 @@ fn cow_shared_blocks_copy_only_on_write() {
         kind: HandleKind::Slab,
     };
     let key = BlockKey("kv.layer0.k".into());
-    table.insert_private(key.clone(), fake_slab, DType::F16, 128);
+    table
+        .insert_private(key.clone(), fake_slab, DType::F16, 128)
+        .unwrap();
     table.mark_frozen(&key).unwrap();
 
     let mut child = table.fork_shared();
-    assert_eq!(table.get(&key).unwrap().refcount, 2);
+    assert_eq!(table.get(&key).unwrap().refcount(), 2);
     assert!(table.needs_cow(&key).unwrap());
     assert!(child.needs_cow(&key).unwrap());
 
@@ -124,16 +126,17 @@ fn cow_shared_blocks_copy_only_on_write() {
         ErrorCode::ShapeOrStrideMismatch
     );
 
-    let old = child.cow_rebind(&key, new_slab, DType::F16).unwrap();
-    assert_eq!(old, fake_slab);
+    let outcome = child.cow_rebind(&key, new_slab, DType::F16).unwrap();
+    assert_eq!(outcome.old_slab, fake_slab);
+    assert_eq!(outcome.release, None);
     assert!(!child.needs_cow(&key).unwrap());
-    assert_eq!(child.get(&key).unwrap().refcount, 1);
+    assert_eq!(child.get(&key).unwrap().refcount(), 1);
 
     // Rebinding an already-private block is rejected (caller must write in place).
     assert!(child.cow_rebind(&key, fake_slab, DType::F16).is_err());
 
-    // Refcount drain returns the slab exactly once.
-    assert_eq!(table.release_ref(&key).unwrap(), None);
+    // The child detached one reference during rebind, so releasing the parent
+    // is already the final reference to the original slab.
     assert_eq!(table.release_ref(&key).unwrap(), Some(fake_slab));
     assert!(table.release_ref(&key).is_err());
 }

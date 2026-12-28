@@ -12,6 +12,7 @@ pub mod ids;
 pub mod ledger;
 pub mod manifest;
 pub mod policy;
+pub mod schema;
 
 pub use adapter::{
     ActionSpec, AdapterCapabilities, FootprintEstimate, GoalSpec, ObjectiveSpec, OpaqueStateRef,
@@ -32,5 +33,14 @@ pub use manifest::{
     SCHEMA_VERSION,
 };
 pub use policy::{
-    PrecisionPolicy, RetentionPolicy, SnapshotMode, StateKind, TieBreakPolicy, TransferPolicy,
+    ForkSemantics, OptimizationLayer, PrecisionPolicy, PrefixInvariance, RetentionPolicy,
+    SnapshotMode, StateComponentKind, StateKind, TieBreakPolicy, TransferPolicy,
+};
+pub use schema::{
+    checked_align_up, next_aligned_tokens, vjepa2_ac_tokens_per_unit, BranchSlot,
+    CompiledStateLayout, ComponentSlot, StateComponentSpec, StateSchema, LEWM_PUSHT_ACTION_DIM,
+    LEWM_PUSHT_HISTORY_SIZE, LEWM_PUSHT_LATENT_DIM, LEWM_PUSHT_TOKENS_PER_FRAME,
+    ROBOJEPA_22M_KV_PAGE_TOKENS, ROBOJEPA_22M_PADDED_STRIDE, ROBOJEPA_22M_TOKENS_PER_FRAME,
+    VJEPA2_AC_KV_PAGE_TOKENS, VJEPA2_AC_TOKENS_NO_EXTRINSICS, VJEPA2_AC_TOKENS_WITH_EXTRINSICS,
+    VJEPA2_AC_VISUAL_PATCHES,
 };

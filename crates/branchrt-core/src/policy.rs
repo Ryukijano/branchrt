@@ -145,3 +145,176 @@ pub enum RetentionPolicy {
     /// Retain full intermediate trajectory states.
     FullTrajectory,
 }
+
+/// Prefix-invariance contract for a state component across rollout steps and forks.
+///
+/// Governs whether previously written state tokens/units remain valid and immutable
+/// when branches diverge or append new units.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum PrefixInvariance {
+    /// Every prior token is strictly causal and immutable (e.g., encode-once text KV).
+    ExactCausal,
+    /// Units of `tokens_per_unit` tokens are causal across committed boundaries,
+    /// while tokens inside an uncommitted active unit may attend non-causally.
+    BlockCausalCommitted {
+        /// Number of logical tokens per committed frame or chunk unit.
+        tokens_per_unit: u32,
+    },
+    /// State mutates globally across steps or mid-chunk and cannot be prefix-shared.
+    NonShareable,
+}
+
+impl PrefixInvariance {
+    /// Canonical snake_case label for manifests and logs.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::ExactCausal => "exact_causal",
+            Self::BlockCausalCommitted { .. } => "block_causal_committed",
+            Self::NonShareable => "non_shareable",
+        }
+    }
+
+    /// Returns `true` when committed prefix state may be shared read-only across forks.
+    #[must_use]
+    pub const fn is_shareable(self) -> bool {
+        !matches!(self, Self::NonShareable)
+    }
+
+    /// Returns the logical tokens per committed unit, when block-causal.
+    #[must_use]
+    pub const fn tokens_per_unit(self) -> Option<u32> {
+        match self {
+            Self::BlockCausalCommitted { tokens_per_unit } => Some(tokens_per_unit),
+            Self::ExactCausal | Self::NonShareable => None,
+        }
+    }
+}
+
+/// Physical strategy used to fork or maintain a state component per branch.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum ForkSemantics {
+    /// Shared immutable prefix pages with copy-on-write append pages of `page_tokens`.
+    SharePlusAppendPaged {
+        /// Number of tokens per physical KV/state page.
+        page_tokens: u32,
+    },
+    /// Fixed-capacity rolling ring buffer indexed by unit indirection.
+    RollingWindowIndirection {
+        /// Maximum number of units retained in the sliding window.
+        window_units: u32,
+    },
+    /// Explicit per-branch dense snapshot or private scratch allocation.
+    DenseSnapshot {
+        /// Materialized byte size reserved per branch.
+        bytes_per_branch: u64,
+    },
+}
+
+impl ForkSemantics {
+    /// Canonical snake_case label for manifests and logs.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::SharePlusAppendPaged { .. } => "share_plus_append_paged",
+            Self::RollingWindowIndirection { .. } => "rolling_window_indirection",
+            Self::DenseSnapshot { .. } => "dense_snapshot",
+        }
+    }
+
+    /// Returns `true` when this strategy shares immutable prefix state across forks.
+    #[must_use]
+    pub const fn shares_prefix(self) -> bool {
+        matches!(self, Self::SharePlusAppendPaged { .. })
+    }
+
+    /// Returns the physical page width in tokens, when paged.
+    #[must_use]
+    pub const fn page_tokens(self) -> Option<u32> {
+        match self {
+            Self::SharePlusAppendPaged { page_tokens } => Some(page_tokens),
+            Self::RollingWindowIndirection { .. } | Self::DenseSnapshot { .. } => None,
+        }
+    }
+}
+
+/// Independent optimization layers supported by BranchRT.
+///
+/// Each layer is usable on its own without requiring higher layers (e.g., Layer 1
+/// single-model acceleration does not require persistent arenas or branching).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum OptimizationLayer {
+    /// Layer 1: single-model acceleration (fusion, compilation, precision, kernels).
+    #[default]
+    ModelAcceleration,
+    /// Layer 2: persistent state layout, static allocation, and reusable step execution.
+    PersistentExecution,
+    /// Layer 3: prefix-shared forking, parallel rollouts, ranking, and conformal pruning.
+    BranchedPlanning,
+}
+
+impl OptimizationLayer {
+    /// Canonical snake_case label for manifests and Python API parity.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::ModelAcceleration => "model_acceleration",
+            Self::PersistentExecution => "persistent_execution",
+            Self::BranchedPlanning => "branched_planning",
+        }
+    }
+
+    /// Returns `true` only for Layer 3 branched planning.
+    #[must_use]
+    pub const fn requires_branching(self) -> bool {
+        matches!(self, Self::BranchedPlanning)
+    }
+}
+
+/// Semantic category for an individual component in a model's state schema.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum StateComponentKind {
+    /// Attention key/value cache for committed context or generation units.
+    KvCache,
+    /// Fixed-length sliding-window latent ring buffer (e.g., LeWorldModel PushT).
+    LatentRing,
+    /// Robot/camera pose, action history, or extrinsics state.
+    PoseActionState,
+    /// Encode-once immutable text/conditioning KV cache (e.g., Cosmos3-Nano UND).
+    TextConditioningKv,
+    /// In-flight uncommitted noisy chunk scratch buffer during AR video denoising.
+    ActiveNoisyChunk,
+    /// Deterministic PRNG state (e.g., Philox seed and counter offset).
+    RngState,
+    /// Diffusion/ODE scheduler step index, sigma, or timestep state.
+    SchedulerStep,
+    /// Causal convolution cache for video VAEs (e.g., `AutoencoderKLWan`).
+    VaeConvState,
+    /// Adapter-defined custom state component.
+    Custom,
+}
+
+impl StateComponentKind {
+    /// Canonical snake_case label for manifests and diagnostics.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::KvCache => "kv_cache",
+            Self::LatentRing => "latent_ring",
+            Self::PoseActionState => "pose_action_state",
+            Self::TextConditioningKv => "text_conditioning_kv",
+            Self::ActiveNoisyChunk => "active_noisy_chunk",
+            Self::RngState => "rng_state",
+            Self::SchedulerStep => "scheduler_step",
+            Self::VaeConvState => "vae_conv_state",
+            Self::Custom => "custom",
+        }
+    }
+
+    /// Returns `true` when this component kind is scratch state that must never
+    /// be marked prefix-shareable mid-chunk.
+    #[must_use]
+    pub const fn forbids_prefix_share(self) -> bool {
+        matches!(self, Self::ActiveNoisyChunk)
+    }
+}

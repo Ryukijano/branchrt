@@ -105,8 +105,8 @@ pub fn parse_dtype(code: i32, bits: u16) -> Result<DType, BranchError> {
         (0, 32) => DType::I32,
         (0, 16) => DType::I16,
         (0, 8) => DType::I8,
-        (1, 8) => DType::U8,            // kDLUInt
-        (6, 1) | (6, 8) => DType::Bool, // kDLBool (bits=1 in spec, 8 tolerated)
+        (1, 8) => DType::U8,   // kDLUInt
+        (6, 8) => DType::Bool, // kDLBool (canonical 8-bit storage per dlpack.h)
         _ => {
             return Err(BranchError::ShapeOrStrideMismatch {
                 detail: format!("unsupported dlpack dtype (code={code}, bits={bits})"),
@@ -129,7 +129,7 @@ pub fn dtype_code(dtype: DType) -> Option<(i32, u16)> {
         DType::I16 => (0, 16),
         DType::I8 => (0, 8),
         DType::U8 => (1, 8),
-        DType::Bool => (6, 1),
+        DType::Bool => (6, 8),
         // FP8 has DLPack codes (kDLFloat8_e4m3fn=8 etc.) but is not yet
         // admitted at the Python boundary.
         DType::Fp8E4M3 | DType::Fp8E5M2 => return None,

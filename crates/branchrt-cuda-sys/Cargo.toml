@@ -1,0 +1,24 @@
+[package]
+name = "branchrt-cuda-sys"
+description = "Zero-external-dependency CUDA driver/runtime FFI leaf crate with VMM/managed dispatch, stream-ordered retirement, and DLPack 1.x versioned tensor export"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+rust-version = "1.89"
+links = "branchrt_cuda_shim"
+
+# Standalone leaf crate so root Cargo.toml stays untouched until coordinator integration.
+[workspace]
+
+[features]
+default = []
+# Enables compiling the tiny C shim against installed CUDA headers (`<cuda.h>`,
+# `<cuda_runtime.h>`) and linking `libcuda`/`libcudart`. Gracefully compiles an
+# unavailable stub if CUDA is absent on the host.
+cuda = []
+
+[lints.rust]
+missing_docs = "warn"
+
+[lints.clippy]
+all = "warn"

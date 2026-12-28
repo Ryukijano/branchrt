@@ -4,11 +4,11 @@ description = "PyO3 + Maturin Python bindings for BranchRT: Engine/ModelHandle/S
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0 OR MIT"
+repository = "https://github.com/Ryukijano/branchrt"
 rust-version = "1.89"
 
-# Standalone workspace root: the parent workspace does not list this crate as a
-# member and root Cargo.toml is not editable from this slice (same convention
-# as branchrt-sched / branchrt-arena / branchrt-mcp).
+# This crate is a member of the parent workspace. Workspace and Maturin builds
+# use the repository-root Cargo.lock for dependency resolution.
 
 [lib]
 # `rlib` so Rust integration tests link without the python feature;
@@ -17,9 +17,9 @@ name = "branchrt_py"
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-branchrt-core = { path = "../branchrt-core" }
-branchrt-sched = { path = "../branchrt-sched" }
-branchrt-arena = { path = "../branchrt-arena" }
+branchrt-core = { version = "0.1.0", path = "../branchrt-core" }
+branchrt-sched = { version = "0.1.0", path = "../branchrt-sched" }
+branchrt-arena = { version = "0.1.0", path = "../branchrt-arena" }
 # PyO3 is OPTIONAL and OFF by default: the pure-Rust contract (handles,
 # structured errors, DLPack validation, mock engine path) compiles and tests
 # with `cargo test --offline` on hosts without a crates.io cache. Maturin

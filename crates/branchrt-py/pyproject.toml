@@ -1,5 +1,7 @@
 [build-system]
-requires = ["maturin>=1.7,<2.0"]
+# 1.17.1 is the version already verified on Spark; 1.17+ also carries the
+# workspace-aware locked/sdist fixes needed by this repository layout.
+requires = ["maturin>=1.17.1,<2.0"]
 build-backend = "maturin"
 
 [project]
@@ -14,10 +16,15 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 
+[project.urls]
+Repository = "https://github.com/Ryukijano/branchrt"
+
 [tool.maturin]
 # Extension lands inside the `branchrt` package as `branchrt._native`.
 module-name = "branchrt._native"
 python-source = "python"
 features = ["python", "extension-module"]
+# Release builds must resolve against the checked-in workspace Cargo.lock.
+locked = true
 # abi3 is enforced by the pyo3 `abi3-py39` feature; keep this for clarity.
 bindings = "pyo3"

@@ -39,10 +39,15 @@ def make_request(n=8, h=3, **kw):
 
 
 def test_descriptor_builders_pure_python():
+    assert branchrt.DLPACK_FLAG_BITMASK_READ_ONLY == 0x01
+    assert branchrt.DLPACK_FLAG_BITMASK_IS_COPIED == 0x02
     d = branchrt.dlpack_desc(dtype="f16", shape=[4, 8])
     assert d["dtype_code"] == branchrt.DL_FLOAT
     assert d["dtype_bits"] == 16
     assert d["strides"] is None
+    b = branchrt.dlpack_desc(dtype="bool", shape=[4])
+    assert b["dtype_code"] == branchrt.DL_BOOL
+    assert b["dtype_bits"] == 8
     e = branchrt.dlpack_expect(dtype="bf16", min_alignment=16)
     assert e["dtype_code"] == branchrt.DL_BFLOAT
 

@@ -2,13 +2,19 @@
 target/
 target-sched/
 **/target/
-crates/branchrt-py/python/
 
 # Python
 __pycache__/
 *.pyc
 *.egg-info/
+.pytest_cache/
 .venv/
+
+# Python packaging artifacts (generated; never source)
+*.pyd
+*.whl
+crates/branchrt-py/build/
+crates/branchrt-py/dist/
 
 # Large profiler traces (kept locally + in backup archives)
 bench/postfix_gb10.nsys-rep
