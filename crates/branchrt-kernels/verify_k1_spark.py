@@ -510,11 +510,10 @@ def run_parity_suite(lib: ctypes.CDLL, sanitizer_compact: bool = False) -> dict:
 
 
 def _time_torch_compile(fn, warmup: int = 5, iters: int = 20):
-    try:
-        compiled = torch.compile(fn, fullgraph=True)
-        return _time_cuda_events(compiled, warmup=warmup, iters=iters), None
-    except Exception as exc:
-        return None, f"{type(exc).__name__}: {exc}"
+    # Propagate compile errors so benchmark jobs exit nonzero instead of
+    # recording a deceptive success JSON with missing compile baselines.
+    compiled = torch.compile(fn, fullgraph=True)
+    return _time_cuda_events(compiled, warmup=warmup, iters=iters), None
 
 
 def _time_cuda_events(fn, warmup: int = 8, iters: int = 30) -> dict:
@@ -603,16 +602,12 @@ def run_benchmarks(lib: ctypes.CDLL) -> dict:
             q = torch.clamp(torch.round(xf / sc), -127, 127).to(torch.int8)
             qout.copy_(q)
             scout.copy_(sc)
-        try:
-            quant_copy_compiled = torch.compile(quant_copy_impl, fullgraph=True)
-            def fn_tc_q_ptrs():
-                for l in range(L):
-                    quant_copy_compiled(kv_new[l], q_arenas[l], sc_arenas[l])
-            st_tcp = _time_cuda_events(fn_tc_q_ptrs, warmup=3, iters=10)
-            add_case("1B_40L_B32_T1_torchcompile_loop_quant_i8", q_ptrs_rw, st_tcp)
-        except Exception as exc:
-            st_tcp = None
-            benches["cases"]["1B_40L_B32_T1_torchcompile_loop_quant_i8"] = {"error": f"{type(exc).__name__}: {exc}"}
+        quant_copy_compiled = torch.compile(quant_copy_impl, fullgraph=True)
+        def fn_tc_q_ptrs():
+            for l in range(L):
+                quant_copy_compiled(kv_new[l], q_arenas[l], sc_arenas[l])
+        st_tcp = _time_cuda_events(fn_tc_q_ptrs, warmup=3, iters=10)
+        add_case("1B_40L_B32_T1_torchcompile_loop_quant_i8", q_ptrs_rw, st_tcp)
 
         def fn_k1_q_ptrs():
             rc = run_cuda_ptrs(

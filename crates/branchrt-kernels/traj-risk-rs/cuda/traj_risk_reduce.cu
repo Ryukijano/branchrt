@@ -9,8 +9,8 @@
 
 namespace {
 constexpr int BLOCK = 256;
-constexpr int DTYPE_FP32 = 0, DTYPE_FP16 = 1, DTYPE_BF16 = 2;
-constexpr int METRIC_L1 = 0, METRIC_L2 = 1, METRIC_COS = 2;
+constexpr int DTYPE_FP32 = 0, DTYPE_FP16 = 1;
+constexpr int METRIC_L1 = 0, METRIC_COS = 2;
 
 __device__ __forceinline__ float load_f32(const void* base, int dtype, int64_t off) {
     if (dtype == DTYPE_FP32) return static_cast<const float*>(base)[off];
@@ -82,36 +82,20 @@ __global__ void k_latent_goal_partial(
         }
         return;
     }
-    float acc0 = 0.0f, acc1 = 0.0f, acc2 = 0.0f;
+    float acc0 = 0.0f;
     const int64_t n = P * D;
     for (int64_t i = threadIdx.x; i < n; i += BLOCK) {
         const float x = load_f32(z, dtype, z_base + i);
         const float g = load_f32(goal, dtype, g_base + i);
         if (metric == METRIC_L1) {
             acc0 += fabsf(x - g);
-        } else if (metric == METRIC_L2) {
+        } else {
             const float d = x - g;
             acc0 += d * d;
-        } else {
-            acc0 += x * g;
-            acc1 += x * x;
-            acc2 += g * g;
         }
     }
-    if (metric == METRIC_COS) {
-        const float dot = block_sum(acc0);
-        const float nx = block_sum(acc1);
-        const float ng = block_sum(acc2);
-        if (threadIdx.x == 0) {
-            // Cosine is averaged per token p, not over P*D elements. Recompute row-wise only
-            // when P and D fit; for v0.1 fallback we approximate with flattened cosine and
-            // document the difference. Use exact per-token cosine below in the reference.
-            partial[btv] = dot / fmaxf(sqrtf(nx) * sqrtf(ng), eps);
-        }
-    } else {
-        const float s = block_sum(acc0);
-        if (threadIdx.x == 0) partial[btv] = -s / static_cast<float>(n);
-    }
+    const float s = block_sum(acc0);
+    if (threadIdx.x == 0) partial[btv] = -s / static_cast<float>(n);
 }
 
 __global__ void k_combine(
