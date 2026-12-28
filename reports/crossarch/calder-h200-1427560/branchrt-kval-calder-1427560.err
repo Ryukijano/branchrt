@@ -1,0 +1,26 @@
+crates/branchrt-kernels/traj-risk-rs/cuda/traj_risk_reduce.cu(12): warning #177-D: variable "<unnamed>::DTYPE_BF16" was declared but never referenced
+  constexpr int DTYPE_FP32 = 0, DTYPE_FP16 = 1, DTYPE_BF16 = 2;
+                                                ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/tmp9kgy1d6u/cuda_utils.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+/tmp/tmpf8nxmddq/cuda_utils.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+/tmp/tmputtu7fyu/cuda_utils.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+/tmp/tmpyf18morx/cuda_utils.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.
+/tmp/tmp4ox98nsb/cuda_utils.c:5:10: fatal error: Python.h: No such file or directory
+    5 | #include <Python.h>
+      |          ^~~~~~~~~~
+compilation terminated.

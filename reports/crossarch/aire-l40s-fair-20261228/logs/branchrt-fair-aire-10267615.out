@@ -1,0 +1,55 @@
+== environment ==
+gpu025.aire.lee.alces.network
+2026-12-28T13:38:21Z
+NVIDIA L40S, 8.9, 46068 MiB
+Built on Thu_Sep_12_02:18:05_PDT_2024
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+python 3.11.15 torch 2.11.0+cu126 cuda 12.6
+device NVIDIA L40S cap (8, 9)
+== rebuild sm_89 libraries ==
+== harness self-tests ==
+self-test PASS: CPU pointer-table/reference checks + static benchmark hoisting checks
+self-test PASS: CPU baseline semantics + static benchmark fairness checks
+== hoisted-pointer RoPE parity + benchmark ==
+Loaded: branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)
+  [PASS] ptr_table_float32_biasFalse max_abs=4.768e-07
+  [PASS] ptr_table_float32_biasTrue max_abs=9.537e-07
+  [PASS] ptr_table_float16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_float16_biasTrue max_abs=3.815e-06
+  [PASS] ptr_table_bfloat16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_bfloat16_biasTrue max_abs=0.000e+00
+  [PASS] ring_pos_sentinel_skip 
+Parity 7/7 -> results/aire-l40s-fair-20261228/aire-l40s_rope_fair.json
+== fair fp16 K2 parity + benchmark (fail nonzero on torch.compile error) ==
+Loaded: branchrt-k2-fallback 0.1.0 (cuda-13.0)
+  [PASS] l1_float32 score_max=1.192e-07 step_max=1.192e-07
+  [PASS] l2_float32 score_max=4.768e-07 step_max=4.768e-07
+  [PASS] cosine_float32 score_max=2.980e-08 step_max=2.980e-08
+  [PASS] l1_float16 score_max=2.384e-07 step_max=1.192e-07
+  [PASS] l2_float16 score_max=2.384e-07 step_max=2.384e-07
+  [PASS] cosine_float16 score_max=0.000e+00 step_max=7.451e-09
+  [PASS] l1_bfloat16 score_max=0.000e+00 step_max=1.192e-07
+  [PASS] l2_bfloat16 score_max=4.768e-07 step_max=2.384e-07
+  [PASS] cosine_bfloat16 score_max=0.000e+00 step_max=1.490e-08
+  [PASS] masked_nan_ignored 
+  [PASS] valid_nan_propagates 
+Parity 11/11 -> results/aire-l40s-fair-20261228/aire-l40s_k2_fair.json
+== 4-tool sanitizers: RoPE and K2 ==
+-- rope memcheck --
+PASS rope memcheck
+-- k2 memcheck --
+PASS k2 memcheck
+-- rope racecheck --
+PASS rope racecheck
+-- k2 racecheck --
+PASS k2 racecheck
+-- rope initcheck --
+PASS rope initcheck
+-- k2 initcheck --
+PASS k2 initcheck
+-- rope synccheck --
+PASS rope synccheck
+-- k2 synccheck --
+PASS k2 synccheck
+== fair re-benchmark complete ==

@@ -1,0 +1,4516 @@
+{
+  "snapshot_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2",
+  "configs": {
+    "model_index": {
+      "_class_name": "Cosmos3OmniDiffusersPipeline",
+      "_diffusers_version": "0.37.1",
+      "scheduler": [
+        "diffusers",
+        "UniPCMultistepScheduler"
+      ],
+      "text_tokenizer": [
+        "transformers",
+        "Qwen2TokenizerFast"
+      ],
+      "transformer": [
+        "diffusers",
+        "Cosmos3OmniTransformer"
+      ],
+      "vae": [
+        "diffusers",
+        "AutoencoderKLWan"
+      ],
+      "vision_encoder": [
+        "transformers",
+        "Qwen3VLVisionModel"
+      ],
+      "sound_tokenizer": [
+        "diffusers",
+        "Cosmos3AVAEAudioTokenizer"
+      ]
+    },
+    "transformer": {
+      "_class_name": "Cosmos3OmniTransformer",
+      "_diffusers_version": "0.37.1",
+      "action_dim": 64,
+      "action_gen": true,
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "base_fps": 24,
+      "dtype": "bfloat16",
+      "enable_fps_modulation": true,
+      "freeze_und": false,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "joint_attn_implementation": "two_way",
+      "latent_channel": 48,
+      "latent_patch_size": 2,
+      "max_action_dim": 64,
+      "max_position_embeddings": 262144,
+      "model_type": "qwen3_vl_text",
+      "num_attention_heads": 32,
+      "num_embodiment_domains": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "patch_latent_dim": 192,
+      "position_embedding_type": "unified_3d_mrope",
+      "qk_norm": false,
+      "qk_norm_for_diffusion": true,
+      "qk_norm_for_text": true,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": {
+        "mrope_interleaved": true,
+        "mrope_section": [
+          24,
+          20,
+          20
+        ],
+        "rope_type": "default"
+      },
+      "rope_theta": 5000000,
+      "sound_dim": 64,
+      "sound_gen": true,
+      "sound_latent_fps": 25,
+      "temporal_compression_factor_sound": 1,
+      "timestep_scale": 0.001,
+      "unified_3d_mrope_reset_spatial_ids": true,
+      "unified_3d_mrope_temporal_modality_margin": 15000,
+      "use_cache": true,
+      "use_moe": true,
+      "video_temporal_causal": false,
+      "vocab_size": 151936
+    },
+    "vae": {
+      "_class_name": "AutoencoderKLWan",
+      "_diffusers_version": "0.37.1",
+      "_name_or_path": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "attn_scales": [],
+      "base_dim": 160,
+      "clip_output": false,
+      "decoder_base_dim": 256,
+      "dim_mult": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "dropout": 0.0,
+      "in_channels": 12,
+      "is_residual": true,
+      "latents_mean": [
+        -0.2289,
+        -0.0052,
+        -0.1323,
+        -0.2339,
+        -0.2799,
+        0.0174,
+        0.1838,
+        0.1557,
+        -0.1382,
+        0.0542,
+        0.2813,
+        0.0891,
+        0.157,
+        -0.0098,
+        0.0375,
+        -0.1825,
+        -0.2246,
+        -0.1207,
+        -0.0698,
+        0.5109,
+        0.2665,
+        -0.2108,
+        -0.2158,
+        0.2502,
+        -0.2055,
+        -0.0322,
+        0.1109,
+        0.1567,
+        -0.0729,
+        0.0899,
+        -0.2799,
+        -0.123,
+        -0.0313,
+        -0.1649,
+        0.0117,
+        0.0723,
+        -0.2839,
+        -0.2083,
+        -0.052,
+        0.3748,
+        0.0152,
+        0.1957,
+        0.1433,
+        -0.2944,
+        0.3573,
+        -0.0548,
+        -0.1681,
+        -0.0667
+      ],
+      "latents_std": [
+        0.4765,
+        1.0364,
+        0.4514,
+        1.1677,
+        0.5313,
+        0.499,
+        0.4818,
+        0.5013,
+        0.8158,
+        1.0344,
+        0.5894,
+        1.0901,
+        0.6885,
+        0.6165,
+        0.8454,
+        0.4978,
+        0.5759,
+        0.3523,
+        0.7135,
+        0.6804,
+        0.5833,
+        1.4146,
+        0.8986,
+        0.5659,
+        0.7069,
+        0.5338,
+        0.4889,
+        0.4917,
+        0.4069,
+        0.4999,
+        0.6866,
+        0.4093,
+        0.5709,
+        0.6065,
+        0.6415,
+        0.4944,
+        0.5726,
+        1.2042,
+        0.5458,
+        1.6887,
+        0.3971,
+        1.06,
+        0.3943,
+        0.5537,
+        0.5444,
+        0.4089,
+        0.7468,
+        0.7744
+      ],
+      "num_res_blocks": 2,
+      "out_channels": 12,
+      "patch_size": 2,
+      "scale_factor_spatial": 16,
+      "scale_factor_temporal": 4,
+      "temperal_downsample": [
+        false,
+        true,
+        true
+      ],
+      "z_dim": 48
+    },
+    "scheduler": {
+      "_class_name": "UniPCMultistepScheduler",
+      "_diffusers_version": "0.37.1",
+      "beta_end": 0.02,
+      "beta_schedule": "linear",
+      "beta_start": 0.0001,
+      "disable_corrector": [],
+      "dynamic_thresholding_ratio": 0.995,
+      "final_sigmas_type": "zero",
+      "flow_shift": 1.0,
+      "lower_order_final": true,
+      "num_train_timesteps": 1000,
+      "predict_x0": true,
+      "prediction_type": "flow_prediction",
+      "rescale_betas_zero_snr": false,
+      "sample_max_value": 1.0,
+      "shift_terminal": null,
+      "sigma_max": 200.0,
+      "sigma_min": 0.147,
+      "solver_order": 2,
+      "solver_p": null,
+      "solver_type": "bh2",
+      "steps_offset": 0,
+      "thresholding": false,
+      "time_shift_type": "exponential",
+      "timestep_spacing": "linspace",
+      "trained_betas": null,
+      "use_beta_sigmas": false,
+      "use_dynamic_shifting": false,
+      "use_exponential_sigmas": false,
+      "use_flow_sigmas": true,
+      "use_karras_sigmas": true
+    },
+    "vision_encoder": {
+      "architectures": [
+        "Qwen3VLVisionModel"
+      ],
+      "deepstack_visual_indexes": [
+        8,
+        16,
+        24
+      ],
+      "depth": 27,
+      "dtype": "bfloat16",
+      "hidden_act": "gelu_pytorch_tanh",
+      "hidden_size": 1152,
+      "in_channels": 3,
+      "initializer_range": 0.02,
+      "intermediate_size": 4304,
+      "model_type": "qwen3_vl",
+      "num_heads": 16,
+      "num_position_embeddings": 2304,
+      "out_hidden_size": 4096,
+      "patch_size": 16,
+      "spatial_merge_size": 2,
+      "temporal_patch_size": 2,
+      "transformers_version": "4.57.6"
+    },
+    "sound_tokenizer": {
+      "model_type": "autoencoder_v2",
+      "sampling_rate": 48000,
+      "stereo": true,
+      "use_wav_as_input": true,
+      "normalize_volume": true,
+      "hop_size": 1920,
+      "input_channels": 1,
+      "enc_type": "spec_convnext",
+      "enc_dim": 192,
+      "enc_intermediate_dim": 768,
+      "enc_num_layers": 12,
+      "enc_num_blocks": 2,
+      "enc_n_fft": 64,
+      "enc_hop_length": 16,
+      "enc_latent_dim": 128,
+      "enc_c_mults": [
+        1,
+        2,
+        4
+      ],
+      "enc_strides": [
+        4,
+        5,
+        6
+      ],
+      "enc_identity_init": false,
+      "enc_use_snake": true,
+      "dec_type": "oobleck",
+      "dec_dim": 320,
+      "dec_c_mults": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "dec_strides": [
+        2,
+        4,
+        5,
+        6,
+        8
+      ],
+      "dec_use_snake": true,
+      "dec_final_tanh": false,
+      "dec_out_channels": 2,
+      "dec_anti_aliasing": false,
+      "dec_use_nearest_upsample": false,
+      "dec_use_tanh_at_final": false,
+      "bottleneck_type": "vae",
+      "bottleneck": {
+        "type": "vae"
+      },
+      "activation": "snakebeta",
+      "snake_logscale": true,
+      "anti_aliasing": false,
+      "use_cuda_kernel": false,
+      "causal": false,
+      "padding_mode": "zeros",
+      "vocoder_input_dim": 64,
+      "latent_mean": null,
+      "latent_std": null
+    }
+  },
+  "safetensors_headers": {
+    "transformer": {
+      "present": true,
+      "dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2/transformer",
+      "shards": 7,
+      "num_tensors": 814,
+      "total_params": 15173669120,
+      "total_params_billions": 15.1737,
+      "total_tensor_bytes": 30347338240,
+      "total_tensor_gib": 28.2632,
+      "total_file_bytes": 30347429288,
+      "total_file_gib": 28.2632,
+      "dtype_counts": {
+        "BF16": 814
+      },
+      "dtype_bytes": {
+        "BF16": 30347338240
+      },
+      "shard_summaries": [
+        {
+          "name": "diffusion_pytorch_model-00001-of-00007.safetensors",
+          "file_bytes": 4902257280,
+          "file_gib": 4.5656,
+          "num_tensors": 107,
+          "tensor_bytes": 4902245376,
+          "params": 2451122688
+        },
+        {
+          "name": "diffusion_pytorch_model-00002-of-00007.safetensors",
+          "file_bytes": 4999863656,
+          "file_gib": 4.6565,
+          "num_tensors": 150,
+          "tensor_bytes": 4999846912,
+          "params": 2499923456
+        },
+        {
+          "name": "diffusion_pytorch_model-00003-of-00007.safetensors",
+          "file_bytes": 4932719448,
+          "file_gib": 4.594,
+          "num_tensors": 135,
+          "tensor_bytes": 4932704256,
+          "params": 2466352128
+        },
+        {
+          "name": "diffusion_pytorch_model-00004-of-00007.safetensors",
+          "file_bytes": 4983084656,
+          "file_gib": 4.6409,
+          "num_tensors": 142,
+          "tensor_bytes": 4983068672,
+          "params": 2491534336
+        },
+        {
+          "name": "diffusion_pytorch_model-00005-of-00007.safetensors",
+          "file_bytes": 4949498576,
+          "file_gib": 4.6096,
+          "num_tensors": 143,
+          "tensor_bytes": 4949482496,
+          "params": 2474741248
+        },
+        {
+          "name": "diffusion_pytorch_model-00006-of-00007.safetensors",
+          "file_bytes": 4261644464,
+          "file_gib": 3.969,
+          "num_tensors": 120,
+          "tensor_bytes": 4261630976,
+          "params": 2130815488
+        },
+        {
+          "name": "diffusion_pytorch_model-00007-of-00007.safetensors",
+          "file_bytes": 1318361208,
+          "file_gib": 1.2278,
+          "num_tensors": 17,
+          "tensor_bytes": 1318359552,
+          "params": 659179776
+        }
+      ],
+      "group_stats": {
+        "action_modality_embed": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "action_proj_in.bias": {
+          "count": 1,
+          "params": 131072,
+          "bytes": 262144
+        },
+        "action_proj_in.fc": {
+          "count": 1,
+          "params": 8388608,
+          "bytes": 16777216
+        },
+        "action_proj_out.bias": {
+          "count": 1,
+          "params": 2048,
+          "bytes": 4096
+        },
+        "action_proj_out.fc": {
+          "count": 1,
+          "params": 8388608,
+          "bytes": 16777216
+        },
+        "audio_modality_embed": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "audio_proj_in.bias": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "audio_proj_in.weight": {
+          "count": 1,
+          "params": 262144,
+          "bytes": 524288
+        },
+        "audio_proj_out.bias": {
+          "count": 1,
+          "params": 64,
+          "bytes": 128
+        },
+        "audio_proj_out.weight": {
+          "count": 1,
+          "params": 262144,
+          "bytes": 524288
+        },
+        "embed_tokens.weight": {
+          "count": 1,
+          "params": 622329856,
+          "bytes": 1244659712
+        },
+        "layers.*.input_layernorm.weight": {
+          "count": 36,
+          "params": 147456,
+          "bytes": 294912
+        },
+        "layers.*.input_layernorm_moe_gen.weight": {
+          "count": 36,
+          "params": 147456,
+          "bytes": 294912
+        },
+        "layers.*.mlp.down_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.mlp.gate_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.mlp.up_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.mlp_moe_gen.down_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.mlp_moe_gen.gate_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.mlp_moe_gen.up_proj": {
+          "count": 36,
+          "params": 1811939328,
+          "bytes": 3623878656
+        },
+        "layers.*.post_attention_layernorm.weight": {
+          "count": 36,
+          "params": 147456,
+          "bytes": 294912
+        },
+        "layers.*.post_attention_layernorm_moe_gen.weight": {
+          "count": 36,
+          "params": 147456,
+          "bytes": 294912
+        },
+        "layers.*.self_attn.add_k_proj": {
+          "count": 36,
+          "params": 150994944,
+          "bytes": 301989888
+        },
+        "layers.*.self_attn.add_q_proj": {
+          "count": 36,
+          "params": 603979776,
+          "bytes": 1207959552
+        },
+        "layers.*.self_attn.add_v_proj": {
+          "count": 36,
+          "params": 150994944,
+          "bytes": 301989888
+        },
+        "layers.*.self_attn.norm_added_k": {
+          "count": 36,
+          "params": 4608,
+          "bytes": 9216
+        },
+        "layers.*.self_attn.norm_added_q": {
+          "count": 36,
+          "params": 4608,
+          "bytes": 9216
+        },
+        "layers.*.self_attn.norm_k": {
+          "count": 36,
+          "params": 4608,
+          "bytes": 9216
+        },
+        "layers.*.self_attn.norm_q": {
+          "count": 36,
+          "params": 4608,
+          "bytes": 9216
+        },
+        "layers.*.self_attn.to_add_out": {
+          "count": 36,
+          "params": 603979776,
+          "bytes": 1207959552
+        },
+        "layers.*.self_attn.to_k": {
+          "count": 36,
+          "params": 150994944,
+          "bytes": 301989888
+        },
+        "layers.*.self_attn.to_out": {
+          "count": 36,
+          "params": 603979776,
+          "bytes": 1207959552
+        },
+        "layers.*.self_attn.to_q": {
+          "count": 36,
+          "params": 603979776,
+          "bytes": 1207959552
+        },
+        "layers.*.self_attn.to_v": {
+          "count": 36,
+          "params": 150994944,
+          "bytes": 301989888
+        },
+        "lm_head.weight": {
+          "count": 1,
+          "params": 622329856,
+          "bytes": 1244659712
+        },
+        "norm.weight": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "norm_moe_gen.weight": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "proj_in.bias": {
+          "count": 1,
+          "params": 4096,
+          "bytes": 8192
+        },
+        "proj_in.weight": {
+          "count": 1,
+          "params": 786432,
+          "bytes": 1572864
+        },
+        "proj_out.bias": {
+          "count": 1,
+          "params": 192,
+          "bytes": 384
+        },
+        "proj_out.weight": {
+          "count": 1,
+          "params": 786432,
+          "bytes": 1572864
+        },
+        "time_embedder.linear_1": {
+          "count": 2,
+          "params": 1052672,
+          "bytes": 2105344
+        },
+        "time_embedder.linear_2": {
+          "count": 2,
+          "params": 16781312,
+          "bytes": 33562624
+        }
+      },
+      "sample_layer_tensors": [
+        {
+          "key": "layers.0.input_layernorm.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.input_layernorm_moe_gen.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp.down_proj.weight",
+          "shape": [
+            4096,
+            12288
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp.gate_proj.weight",
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp.up_proj.weight",
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp_moe_gen.down_proj.weight",
+          "shape": [
+            4096,
+            12288
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp_moe_gen.gate_proj.weight",
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.mlp_moe_gen.up_proj.weight",
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 50331648,
+          "bytes": 100663296,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.post_attention_layernorm.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.post_attention_layernorm_moe_gen.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.add_k_proj.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4194304,
+          "bytes": 8388608,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.add_q_proj.weight",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 16777216,
+          "bytes": 33554432,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.add_v_proj.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4194304,
+          "bytes": 8388608,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.norm_added_k.weight",
+          "shape": [
+            128
+          ],
+          "dtype": "BF16",
+          "numel": 128,
+          "bytes": 256,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.norm_added_q.weight",
+          "shape": [
+            128
+          ],
+          "dtype": "BF16",
+          "numel": 128,
+          "bytes": 256,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.norm_k.weight",
+          "shape": [
+            128
+          ],
+          "dtype": "BF16",
+          "numel": 128,
+          "bytes": 256,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.norm_q.weight",
+          "shape": [
+            128
+          ],
+          "dtype": "BF16",
+          "numel": 128,
+          "bytes": 256,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.to_add_out.weight",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 16777216,
+          "bytes": 33554432,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.to_k.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4194304,
+          "bytes": 8388608,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.to_out.weight",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 16777216,
+          "bytes": 33554432,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.to_q.weight",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 16777216,
+          "bytes": 33554432,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "layers.0.self_attn.to_v.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4194304,
+          "bytes": 8388608,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        }
+      ],
+      "non_layer_tensors": [
+        {
+          "key": "action_modality_embed",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "audio_modality_embed",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "embed_tokens.weight",
+          "shape": [
+            151936,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 622329856,
+          "bytes": 1244659712,
+          "shard": "diffusion_pytorch_model-00001-of-00007.safetensors"
+        },
+        {
+          "key": "norm.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00006-of-00007.safetensors"
+        },
+        {
+          "key": "norm_moe_gen.weight",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00006-of-00007.safetensors"
+        },
+        {
+          "key": "action_proj_in.bias.weight",
+          "shape": [
+            32,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 131072,
+          "bytes": 262144,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "action_proj_in.fc.weight",
+          "shape": [
+            32,
+            262144
+          ],
+          "dtype": "BF16",
+          "numel": 8388608,
+          "bytes": 16777216,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "action_proj_out.bias.weight",
+          "shape": [
+            32,
+            64
+          ],
+          "dtype": "BF16",
+          "numel": 2048,
+          "bytes": 4096,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "action_proj_out.fc.weight",
+          "shape": [
+            32,
+            262144
+          ],
+          "dtype": "BF16",
+          "numel": 8388608,
+          "bytes": 16777216,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "audio_proj_in.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "audio_proj_in.weight",
+          "shape": [
+            4096,
+            64
+          ],
+          "dtype": "BF16",
+          "numel": 262144,
+          "bytes": 524288,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "audio_proj_out.bias",
+          "shape": [
+            64
+          ],
+          "dtype": "BF16",
+          "numel": 64,
+          "bytes": 128,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "audio_proj_out.weight",
+          "shape": [
+            64,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 262144,
+          "bytes": 524288,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "lm_head.weight",
+          "shape": [
+            151936,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 622329856,
+          "bytes": 1244659712,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "proj_in.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "proj_in.weight",
+          "shape": [
+            4096,
+            192
+          ],
+          "dtype": "BF16",
+          "numel": 786432,
+          "bytes": 1572864,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "proj_out.bias",
+          "shape": [
+            192
+          ],
+          "dtype": "BF16",
+          "numel": 192,
+          "bytes": 384,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "proj_out.weight",
+          "shape": [
+            192,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 786432,
+          "bytes": 1572864,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "time_embedder.linear_1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "time_embedder.linear_1.weight",
+          "shape": [
+            4096,
+            256
+          ],
+          "dtype": "BF16",
+          "numel": 1048576,
+          "bytes": 2097152,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "time_embedder.linear_2.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 4096,
+          "bytes": 8192,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        },
+        {
+          "key": "time_embedder.linear_2.weight",
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "BF16",
+          "numel": 16777216,
+          "bytes": 33554432,
+          "shard": "diffusion_pytorch_model-00007-of-00007.safetensors"
+        }
+      ]
+    },
+    "vae": {
+      "present": true,
+      "dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2/vae",
+      "shards": 1,
+      "num_tensors": 196,
+      "total_params": 704688668,
+      "total_params_billions": 0.7047,
+      "total_tensor_bytes": 1409377336,
+      "total_tensor_gib": 1.3126,
+      "total_file_bytes": 1409400600,
+      "total_file_gib": 1.3126,
+      "dtype_counts": {
+        "BF16": 196
+      },
+      "dtype_bytes": {
+        "BF16": 1409377336
+      },
+      "shard_summaries": [
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "file_bytes": 1409400600,
+          "file_gib": 1.3126,
+          "num_tensors": 196,
+          "tensor_bytes": 1409377336,
+          "params": 704688668
+        }
+      ],
+      "group_stats": {
+        "decoder.conv_in": {
+          "count": 2,
+          "params": 1328128,
+          "bytes": 2656256
+        },
+        "decoder.conv_out": {
+          "count": 2,
+          "params": 82956,
+          "bytes": 165912
+        },
+        "decoder.mid_block": {
+          "count": 17,
+          "params": 117453824,
+          "bytes": 234907648
+        },
+        "decoder.norm_out": {
+          "count": 1,
+          "params": 256,
+          "bytes": 512
+        },
+        "decoder.up_blocks": {
+          "count": 86,
+          "params": 436184064,
+          "bytes": 872368128
+        },
+        "encoder.conv_in": {
+          "count": 2,
+          "params": 52000,
+          "bytes": 104000
+        },
+        "encoder.conv_out": {
+          "count": 2,
+          "params": 1658976,
+          "bytes": 3317952
+        },
+        "encoder.down_blocks": {
+          "count": 62,
+          "params": 102032640,
+          "bytes": 204065280
+        },
+        "encoder.mid_block": {
+          "count": 17,
+          "params": 45883520,
+          "bytes": 91767040
+        },
+        "encoder.norm_out": {
+          "count": 1,
+          "params": 640,
+          "bytes": 1280
+        },
+        "post_quant_conv.bias": {
+          "count": 1,
+          "params": 48,
+          "bytes": 96
+        },
+        "post_quant_conv.weight": {
+          "count": 1,
+          "params": 2304,
+          "bytes": 4608
+        },
+        "quant_conv.bias": {
+          "count": 1,
+          "params": 96,
+          "bytes": 192
+        },
+        "quant_conv.weight": {
+          "count": 1,
+          "params": 9216,
+          "bytes": 18432
+        }
+      },
+      "sample_layer_tensors": [],
+      "non_layer_tensors": [
+        {
+          "key": "decoder.conv_in.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.conv_in.weight",
+          "shape": [
+            1024,
+            48,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.conv_out.bias",
+          "shape": [
+            12
+          ],
+          "dtype": "BF16",
+          "numel": 12,
+          "bytes": 24,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.conv_out.weight",
+          "shape": [
+            12,
+            256,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 82944,
+          "bytes": 165888,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.attentions.0.norm.gamma",
+          "shape": [
+            1024,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.attentions.0.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.attentions.0.proj.weight",
+          "shape": [
+            1024,
+            1024,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1048576,
+          "bytes": 2097152,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.attentions.0.to_qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "BF16",
+          "numel": 3072,
+          "bytes": 6144,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.attentions.0.to_qkv.weight",
+          "shape": [
+            3072,
+            1024,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 3145728,
+          "bytes": 6291456,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.0.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.mid_block.resnets.1.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.norm_out.gamma",
+          "shape": [
+            256,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 256,
+          "bytes": 512,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.0.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.1.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.resnets.2.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.upsampler.resample.1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.upsampler.resample.1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 9437184,
+          "bytes": 18874368,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.upsampler.time_conv.bias",
+          "shape": [
+            2048
+          ],
+          "dtype": "BF16",
+          "numel": 2048,
+          "bytes": 4096,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.0.upsampler.time_conv.weight",
+          "shape": [
+            2048,
+            1024,
+            3,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 6291456,
+          "bytes": 12582912,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.0.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.1.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.conv1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.conv1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.conv2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.conv2.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 28311552,
+          "bytes": 56623104,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.resnets.2.norm2.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.upsampler.resample.1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.upsampler.resample.1.weight",
+          "shape": [
+            1024,
+            1024,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 9437184,
+          "bytes": 18874368,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.upsampler.time_conv.bias",
+          "shape": [
+            2048
+          ],
+          "dtype": "BF16",
+          "numel": 2048,
+          "bytes": 4096,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.1.upsampler.time_conv.weight",
+          "shape": [
+            2048,
+            1024,
+            3,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 6291456,
+          "bytes": 12582912,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv1.bias",
+          "shape": [
+            512
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv1.weight",
+          "shape": [
+            512,
+            1024,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 14155776,
+          "bytes": 28311552,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv2.bias",
+          "shape": [
+            512
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv2.weight",
+          "shape": [
+            512,
+            512,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 7077888,
+          "bytes": 14155776,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv_shortcut.bias",
+          "shape": [
+            512
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.conv_shortcut.weight",
+          "shape": [
+            512,
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 524288,
+          "bytes": 1048576,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.norm1.gamma",
+          "shape": [
+            1024,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 1024,
+          "bytes": 2048,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.0.norm2.gamma",
+          "shape": [
+            512,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.conv1.bias",
+          "shape": [
+            512
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.conv1.weight",
+          "shape": [
+            512,
+            512,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 7077888,
+          "bytes": 14155776,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.conv2.bias",
+          "shape": [
+            512
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.conv2.weight",
+          "shape": [
+            512,
+            512,
+            3,
+            3,
+            3
+          ],
+          "dtype": "BF16",
+          "numel": 7077888,
+          "bytes": 14155776,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.norm1.gamma",
+          "shape": [
+            512,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.up_blocks.2.resnets.1.norm2.gamma",
+          "shape": [
+            512,
+            1,
+            1,
+            1
+          ],
+          "dtype": "BF16",
+          "numel": 512,
+          "bytes": 1024,
+          "shard": "diffusion_pytorch_model.safetensors"
+        }
+      ]
+    },
+    "vision_encoder": {
+      "present": true,
+      "dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2/vision_encoder",
+      "shards": 1,
+      "num_tensors": 351,
+      "total_params": 576388336,
+      "total_params_billions": 0.5764,
+      "total_tensor_bytes": 1152776672,
+      "total_tensor_gib": 1.0736,
+      "total_file_bytes": 1152811416,
+      "total_file_gib": 1.0736,
+      "dtype_counts": {
+        "BF16": 351
+      },
+      "dtype_bytes": {
+        "BF16": 1152776672
+      },
+      "shard_summaries": [
+        {
+          "name": "model.safetensors",
+          "file_bytes": 1152811416,
+          "file_gib": 1.0736,
+          "num_tensors": 351,
+          "tensor_bytes": 1152776672,
+          "params": 576388336
+        }
+      ],
+      "group_stats": {
+        "blocks.0": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.1": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.10": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.11": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.12": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.13": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.14": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.15": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.16": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.17": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.18": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.19": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.2": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.20": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.21": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.22": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.23": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.24": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.25": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.26": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.3": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.4": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.5": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.6": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.7": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.8": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "blocks.9": {
+          "count": 12,
+          "params": 15239504,
+          "bytes": 30479008
+        },
+        "deepstack_merger_list.0": {
+          "count": 6,
+          "params": 40125952,
+          "bytes": 80251904
+        },
+        "deepstack_merger_list.1": {
+          "count": 6,
+          "params": 40125952,
+          "bytes": 80251904
+        },
+        "deepstack_merger_list.2": {
+          "count": 6,
+          "params": 40125952,
+          "bytes": 80251904
+        },
+        "merger.linear_fc1": {
+          "count": 2,
+          "params": 21238272,
+          "bytes": 42476544
+        },
+        "merger.linear_fc2": {
+          "count": 2,
+          "params": 18878464,
+          "bytes": 37756928
+        },
+        "merger.norm": {
+          "count": 2,
+          "params": 2304,
+          "bytes": 4608
+        },
+        "patch_embed.proj": {
+          "count": 2,
+          "params": 1770624,
+          "bytes": 3541248
+        },
+        "pos_embed.weight": {
+          "count": 1,
+          "params": 2654208,
+          "bytes": 5308416
+        }
+      },
+      "sample_layer_tensors": [
+        {
+          "key": "blocks.0.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        }
+      ],
+      "non_layer_tensors": [
+        {
+          "key": "blocks.0.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.0.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.1.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.10.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.11.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.12.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.norm1.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.norm1.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.norm2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.13.norm2.weight",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.attn.proj.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.attn.proj.weight",
+          "shape": [
+            1152,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1327104,
+          "bytes": 2654208,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.attn.qkv.bias",
+          "shape": [
+            3456
+          ],
+          "dtype": "BF16",
+          "numel": 3456,
+          "bytes": 6912,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.attn.qkv.weight",
+          "shape": [
+            3456,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 3981312,
+          "bytes": 7962624,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.mlp.linear_fc1.bias",
+          "shape": [
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4304,
+          "bytes": 8608,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.mlp.linear_fc1.weight",
+          "shape": [
+            4304,
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.mlp.linear_fc2.bias",
+          "shape": [
+            1152
+          ],
+          "dtype": "BF16",
+          "numel": 1152,
+          "bytes": 2304,
+          "shard": "model.safetensors"
+        },
+        {
+          "key": "blocks.14.mlp.linear_fc2.weight",
+          "shape": [
+            1152,
+            4304
+          ],
+          "dtype": "BF16",
+          "numel": 4958208,
+          "bytes": 9916416,
+          "shard": "model.safetensors"
+        }
+      ]
+    },
+    "sound_tokenizer": {
+      "present": true,
+      "dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2/sound_tokenizer",
+      "shards": 1,
+      "num_tensors": 249,
+      "total_params": 496287362,
+      "total_params_billions": 0.4963,
+      "total_tensor_bytes": 1985149448,
+      "total_tensor_gib": 1.8488,
+      "total_file_bytes": 1985176840,
+      "total_file_gib": 1.8488,
+      "dtype_counts": {
+        "F32": 249
+      },
+      "dtype_bytes": {
+        "F32": 1985149448
+      },
+      "shard_summaries": [
+        {
+          "name": "diffusion_pytorch_model.safetensors",
+          "file_bytes": 1985176840,
+          "file_gib": 1.8488,
+          "num_tensors": 249,
+          "tensor_bytes": 1985149448,
+          "params": 496287362
+        }
+      ],
+      "group_stats": {
+        "decoder.block": {
+          "count": 175,
+          "params": 470788160,
+          "bytes": 1883152640
+        },
+        "decoder.conv1": {
+          "count": 3,
+          "params": 2304000,
+          "bytes": 9216000
+        },
+        "decoder.conv2": {
+          "count": 2,
+          "params": 4482,
+          "bytes": 17928
+        },
+        "decoder.snake1": {
+          "count": 2,
+          "params": 640,
+          "bytes": 2560
+        },
+        "encoder.layers": {
+          "count": 67,
+          "params": 23190080,
+          "bytes": 92760320
+        }
+      },
+      "sample_layer_tensors": [],
+      "non_layer_tensors": [
+        {
+          "key": "decoder.block.0.conv_t1.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.conv_t1.weight_g",
+          "shape": [
+            5120,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 5120,
+          "bytes": 20480,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.conv_t1.weight_v",
+          "shape": [
+            5120,
+            2560,
+            16
+          ],
+          "dtype": "F32",
+          "numel": 209715200,
+          "bytes": 838860800,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv1.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv1.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv1.weight_v",
+          "shape": [
+            2560,
+            2560,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 45875200,
+          "bytes": 183500800,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv2.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv2.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.conv2.weight_v",
+          "shape": [
+            2560,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 6553600,
+          "bytes": 26214400,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.snake1.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.snake1.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.snake2.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit1.snake2.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv1.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv1.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv1.weight_v",
+          "shape": [
+            2560,
+            2560,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 45875200,
+          "bytes": 183500800,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv2.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv2.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.conv2.weight_v",
+          "shape": [
+            2560,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 6553600,
+          "bytes": 26214400,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.snake1.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.snake1.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.snake2.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit2.snake2.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv1.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv1.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv1.weight_v",
+          "shape": [
+            2560,
+            2560,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 45875200,
+          "bytes": 183500800,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv2.bias",
+          "shape": [
+            2560
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv2.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.conv2.weight_v",
+          "shape": [
+            2560,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 6553600,
+          "bytes": 26214400,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.snake1.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.snake1.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.snake2.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.res_unit3.snake2.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.snake1.alpha",
+          "shape": [
+            1,
+            5120,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 5120,
+          "bytes": 20480,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.0.snake1.beta",
+          "shape": [
+            1,
+            5120,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 5120,
+          "bytes": 20480,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.conv_t1.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.conv_t1.weight_g",
+          "shape": [
+            2560,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.conv_t1.weight_v",
+          "shape": [
+            2560,
+            1280,
+            12
+          ],
+          "dtype": "F32",
+          "numel": 39321600,
+          "bytes": 157286400,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv1.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv1.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv1.weight_v",
+          "shape": [
+            1280,
+            1280,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 11468800,
+          "bytes": 45875200,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv2.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv2.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.conv2.weight_v",
+          "shape": [
+            1280,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1638400,
+          "bytes": 6553600,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.snake1.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.snake1.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.snake2.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit1.snake2.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv1.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv1.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv1.weight_v",
+          "shape": [
+            1280,
+            1280,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 11468800,
+          "bytes": 45875200,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv2.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv2.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.conv2.weight_v",
+          "shape": [
+            1280,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1638400,
+          "bytes": 6553600,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.snake1.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.snake1.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.snake2.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit2.snake2.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv1.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv1.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv1.weight_v",
+          "shape": [
+            1280,
+            1280,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 11468800,
+          "bytes": 45875200,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv2.bias",
+          "shape": [
+            1280
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv2.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.conv2.weight_v",
+          "shape": [
+            1280,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1638400,
+          "bytes": 6553600,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.snake1.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.snake1.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.snake2.alpha",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.res_unit3.snake2.beta",
+          "shape": [
+            1,
+            1280,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.snake1.alpha",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.1.snake1.beta",
+          "shape": [
+            1,
+            2560,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 2560,
+          "bytes": 10240,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.conv_t1.bias",
+          "shape": [
+            640
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.conv_t1.weight_g",
+          "shape": [
+            1280,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 1280,
+          "bytes": 5120,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.conv_t1.weight_v",
+          "shape": [
+            1280,
+            640,
+            10
+          ],
+          "dtype": "F32",
+          "numel": 8192000,
+          "bytes": 32768000,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv1.bias",
+          "shape": [
+            640
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv1.weight_g",
+          "shape": [
+            640,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv1.weight_v",
+          "shape": [
+            640,
+            640,
+            7
+          ],
+          "dtype": "F32",
+          "numel": 2867200,
+          "bytes": 11468800,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv2.bias",
+          "shape": [
+            640
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv2.weight_g",
+          "shape": [
+            640,
+            1,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.conv2.weight_v",
+          "shape": [
+            640,
+            640,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 409600,
+          "bytes": 1638400,
+          "shard": "diffusion_pytorch_model.safetensors"
+        },
+        {
+          "key": "decoder.block.2.res_unit1.snake1.alpha",
+          "shape": [
+            1,
+            640,
+            1
+          ],
+          "dtype": "F32",
+          "numel": 640,
+          "bytes": 2560,
+          "shard": "diffusion_pytorch_model.safetensors"
+        }
+      ]
+    }
+  },
+  "kv_cache_budget": {
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "gqa_ratio": 4,
+    "dtype": "bfloat16",
+    "bytes_per_element": 2,
+    "kv_bytes_per_token_per_layer": 4096,
+    "kv_bytes_per_token_all_layers": 147456,
+    "kv_kib_per_token_all_layers": 144.0,
+    "kv_bytes_per_1k_tokens_all_layers": 150994944,
+    "kv_mib_per_1k_tokens_all_layers": 144.0,
+    "kv_mib_by_resolution_and_latent_frames": {
+      "256x256_grid_8x8_64tok_per_lat_frame": {
+        "tokens_per_latent_frame": 64,
+        "1_lat_frame_mib": 9.0,
+        "4_lat_frames_13px_mib": 36.0,
+        "9_lat_frames_33px_mib": 81.0
+      },
+      "480x832_grid_15x26_390tok_per_lat_frame": {
+        "tokens_per_latent_frame": 390,
+        "1_lat_frame_mib": 54.844,
+        "4_lat_frames_13px_mib": 219.375,
+        "9_lat_frames_33px_mib": 493.594,
+        "24_lat_frames_93px_mib": 1316.25
+      },
+      "704x1280_grid_22x40_880tok_per_lat_frame": {
+        "tokens_per_latent_frame": 880,
+        "1_lat_frame_mib": 123.75,
+        "4_lat_frames_13px_mib": 495.0,
+        "9_lat_frames_33px_mib": 1113.75,
+        "24_lat_frames_93px_mib": 2970.0
+      }
+    },
+    "note": "Applies identically to UND KV cache (to_k/to_v, causal, encode-once per prompt) and hypothetical committed-clean GEN KV cache (add_k_proj/add_v_proj). Note: Cosmos3-Nano base config has video_temporal_causal=false and diffusers 0.39.0 Cosmos3OmniTransformer.forward() does NOT accept past_key_values."
+  },
+  "component_weight_totals_gib": {
+    "transformer": 28.2632,
+    "vae": 1.3126,
+    "vision_encoder": 1.0736,
+    "sound_tokenizer": 1.8488,
+    "sum_safetensors_gib": 32.4982
+  },
+  "sibling_cosmos_caches": {
+    "models--nvidia--Cosmos3-Edge-Policy-DROID": {
+      "present": true,
+      "snapshots": [
+        "a7c7288f9b6ac1684e993007b0f9703dd26e58ef"
+      ],
+      "file_count": 34,
+      "total_bytes": 9171981424,
+      "total_gib": 8.5421,
+      "key_files": [
+        {
+          "path": "config.json",
+          "bytes": 7527
+        },
+        {
+          "path": "generation_config.json",
+          "bytes": 159
+        },
+        {
+          "path": "model_index.json",
+          "bytes": 555
+        },
+        {
+          "path": "modular_model_index.json",
+          "bytes": 1335
+        },
+        {
+          "path": "preprocessor_config.json",
+          "bytes": 334
+        },
+        {
+          "path": "processor_config.json",
+          "bytes": 781
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 17077500
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 177253
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "bytes": 367
+        },
+        {
+          "path": "scheduler/scheduler_config.json",
+          "bytes": 888
+        },
+        {
+          "path": "vision_encoder/model.safetensors",
+          "bytes": 978739880
+        },
+        {
+          "path": "transformer/config.json",
+          "bytes": 1079
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+          "bytes": 5000041944
+        },
+        {
+          "path": "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+          "bytes": 1748779008
+        },
+        {
+          "path": "vae/config.json",
+          "bytes": 1755
+        },
+        {
+          "path": "vae/diffusion_pytorch_model.safetensors",
+          "bytes": 1409400600
+        },
+        {
+          "path": "text_tokenizer/tokenizer.json",
+          "bytes": 17077500
+        },
+        {
+          "path": "text_tokenizer/tokenizer_config.json",
+          "bytes": 177253
+        }
+      ],
+      "transformer_config_summary": {
+        "_class_name": "Cosmos3OmniTransformer",
+        "num_hidden_layers": 28,
+        "hidden_size": 2048,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "action_dim": 64,
+        "action_gen": true,
+        "enable_fps_modulation": true,
+        "num_embodiment_domains": 32
+      }
+    },
+    "models--nvidia--Cosmos-Predict2.5-2B": {
+      "present": true,
+      "snapshots": [
+        "85f8ae7bfe8f5525c8d103429524dcf12f98bf7b"
+      ],
+      "file_count": 2,
+      "total_bytes": 610372185,
+      "total_gib": 0.5685,
+      "key_files": [
+        {
+          "path": "tokenizer.pth",
+          "bytes": 507609880
+        },
+        {
+          "path": "robot/action-cond/cr1_empty_string_text_embeddings.pt",
+          "bytes": 102762305
+        }
+      ]
+    },
+    "models--nvidia--Cosmos-Policy-ALOHA-Predict2-2B": {
+      "present": true,
+      "snapshots": [
+        "68e3f927e98e464a954cc157fd0b37e65e185b45"
+      ],
+      "file_count": 1,
+      "total_bytes": 3913017345,
+      "total_gib": 3.6443,
+      "key_files": [
+        {
+          "path": "Cosmos-Policy-ALOHA-Predict2-2B.pt",
+          "bytes": 3913017345
+        }
+      ]
+    },
+    "models--nvidia--Cosmos-Policy-LIBERO-Predict2-2B": {
+      "present": false
+    },
+    "models--Wan-AI--Wan2.2-TI2V-5B": {
+      "present": true,
+      "snapshots": [
+        "921dbaf3f1674a56f47e83fb80a34bac8a8f203e"
+      ],
+      "file_count": 1,
+      "total_bytes": 2818839170,
+      "total_gib": 2.6252,
+      "key_files": [
+        {
+          "path": "Wan2.2_VAE.pth",
+          "bytes": 2818839170
+        }
+      ]
+    }
+  }
+}

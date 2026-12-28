@@ -126,9 +126,9 @@ K1 is consistently strong across architectures. The similarity of speedups is le
 | Kernel/device | Effective bandwidth | Assessment |
 |---|---:|---|
 | K1 L40S dequant | about 670 GB/s | strong |
-| K1 L40S quant | about 493 GB/s | good; lower due to quantization work |
-| axial RoPE/KV L40S | 674 GB/s | strong |
-| K2 L40S | 671 GB/s | strong |
+| K1 L40S quant (pre-opt `10234162` → opt `10234184`) | 490–501 → **702–710 GB/s** | opt scoped to contiguous `group_size=128` fast path |
+| axial RoPE/KV L40S (job `10267615`, hoisted ptrs) | **686.8 GB/s** (`4.021 ms`) | 4/4 sanitizers green; scalar kernel tuning still pending |
+| K2 L40S (job `10267615`, fair `fp16`) | **669.1 GB/s** (`3.820 ms`) | 4/4 sanitizers green; trails `torch.compile` (`3.434 ms`, `0.899x`) |
 | axial RoPE/KV GB10 | 180–208 GB/s | reasonable for GB10 unified memory |
 | K2 GB10 | 65 GB/s | correct and 10x faster than eager, but likely still has optimization headroom |
 | K1 Rust cuda-oxide GB10 dequant | 170.8 GB/s | promising but below CUDA C++ fallback |
@@ -162,15 +162,15 @@ Final optimized comparison from job `10234184`:
 | K1 contiguous 22M quant | 1.052 ms, 682.4 GB/s | 1.011 ms, 710.0 GB/s | **1.040x — small BranchRT win** |
 | K1 contiguous 22M dequant | 1.098 ms, 653.7 GB/s | 1.070 ms, 670.6 GB/s | **1.026x — parity/small win** |
 | K1 separate-layer pointer-table quant, compiled loop | 1.690 ms, 707.8 GB/s | 1.693 ms, 706.5 GB/s | **0.998x — parity** |
-| K2 Mode A | 6.809 ms | 3.790 ms, 674.4 GB/s | **1.797x — BranchRT win** |
+| K2 Mode A (job `10267615`, fair `fp16` input) | **3.434 ms** (~744 GB/s) | 3.820 ms, 669.1 GB/s | **0.899x — `torch.compile` ~10% faster** (pre-fix `1.797x` retired) |
 
 How this should be presented:
 
 - Do **not** lead with 6–16x speedups over eager PyTorch in a public post. They are real, but eager is not the right optimized baseline.
-- Do lead with correctness, zero sanitizer errors, and the approximately **670–710 GB/s** memory-bandwidth evidence on L40S.
-- After the group-128 fast-path fix, K1 quant is slightly faster than `torch.compile` on the tested contiguous shapes and exactly compile-competitive for the tested separate-layer pointer-table loop. This is a narrow but real result, not a general claim for every shape/layout.
+- Do lead with correctness, scoped sanitizer coverage (see `README.md` — GB10 & L40S now 4/4 tools on K1/RoPE/K2; H200 memcheck-only), and the approximately **670–710 GB/s** memory-bandwidth evidence on L40S for K1.
+- After the group-128 fast-path fix, K1 quant is slightly faster than `torch.compile` on the tested contiguous shapes and compile-competitive for the tested separate-layer pointer-table loop. This is a narrow but real result, not a general claim for every shape/layout.
 - K1 dequant is also slightly faster than compile at the tested shapes.
-- K2 remains the strongest custom-kernel result: about **1.8x faster than `torch.compile`** at the tested shape, while also reaching about **674 GB/s**.
+- The archived K2 `1.797x` result vs `torch.compile` is **retired**: fair `fp16` re-benchmarking (`10267615`) measured `torch.compile` at **`3.434 ms`** vs BranchRT K2 at **`3.820 ms`** (`0.899x`). Keep K2 out of HF Kernels Hub until/unless a Triton or vectorized CUDA rewrite beats Inductor.
 - The BranchRT-specific value of K1 remains the fused topology—multi-layer pointer tables, gather/scatter validation, sentinel handling, and integration with arena state—not merely beating TorchInductor at dense elementwise math.
 
 Artifacts: `reports/crossarch/aire-l40s-optimized-quant/`; the pre-optimization comparison is retained in `reports/crossarch/aire-l40s-torchcompile/`.
@@ -227,12 +227,13 @@ Artifacts: `reports/crossarch/aire-l40s/`
 
 ### Calder H200
 
-Calder access through Perch is live. The first job failed because the Calder copy of the shell wrapper still had CRLF line endings. The wrapper was corrected and resubmitted.
+Calder access through Perch is live. Job `1376449` failed due to CRLF line endings; pre-optimization job `1387192` completed and is preserved under `reports/crossarch/calder-h200/`.
 
-Current validation job: `1387192`  
-State at last check: `PENDING`, reason `Priority`, start time unknown
-
-No H200 result is claimed yet.
+Post-optimization job **`1427560` COMPLETED** on `2026-12-28T01:40:36Z` (`calder-h200-01`, CUDA `13.3.0`, `torch 2.8.0+cu126`, Python 3.9):
+- Parity: K1 38/38, axial RoPE/KV 7/7, K2 11/11.
+- Sanitizers: **`memcheck` only** (compact K1 27/27, RoPE 3/3, K2 6/6, 0 errors); `racecheck`/`initcheck`/`synccheck` were **not run**.
+- K1 optimized `quant_i8` jumped 1.66–1.77x vs `1387192` (`665–684 GB/s`, ~14% of 4.8 TB/s HBM3e). Pointer-table single-launch identity hit `2,187 GB/s` (**1.90x vs `index_copy`**, **1.56x vs `slice_copy`**); 6D identity `2,536 GB/s`; dequant `2,531–2,572 GB/s`.
+- All 5 `torch.compile` baselines failed due to missing `Python.h` headers in the Python 3.9 env; see `reports/crossarch/calder-h200-1427560/` and `reports/verification/AUDIT_2026-12-28.md`.
 
 ### Isambard GH200
 
@@ -358,7 +359,7 @@ SHA256:
 ## 11. Recommended next steps
 
 1. Generalize the K1 quant optimization beyond contiguous group-size-128 or clearly document that the compile-level performance claim is limited to that fast path.
-2. Wait for Calder job `1387192`; collect H200 results when it runs.
+2. Repair the Calder Python 3.9/`Python.h` env (ideally aligning PyTorch to `2.11`) and re-run fair fp16 K2, hoisted-pointer RoPE, and full 4-tool sanitizers on L40S and H200.
 3. If H200 confirms the same bandwidth pattern, treat the CUDA fallback kernels as cross-architecture validated, while keeping the quant fast-path scope explicit.
 4. Tune the K1 Rust cuda-oxide dequant path toward the CUDA C++ fallback.
 5. Provision a CUDA >= 13.2/tileiras environment or Nix kernel-builder environment before attempting K2 cutile compilation.

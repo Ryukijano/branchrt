@@ -1,0 +1,67 @@
+{
+  "helper": "Helper 4 — Independent Verification, Conformal Branch-and-Verify Math & Upstream Kernel Audit",
+  "date_utc": "2026-12-28",
+  "overall_audit_verdict": "FAIL_REQUIRES_FIXES_BEFORE_PUBLIC_CLAIMS",
+  "boundaries_respected": {
+    "no_impl_edits": true,
+    "no_research_repo_edits": true,
+    "no_git_commit_or_push": true,
+    "no_ssh_key_or_secret_access": true,
+    "gpu_jobs_submitted": false
+  },
+  "deliverables": {
+    "conformal_sim": "research/conformal_branch_verify/sim_conformal.py",
+    "conformal_tests": "research/conformal_branch_verify/test_conformal.py",
+    "conformal_results": "research/conformal_branch_verify/conformal_results.json",
+    "conformal_study": "research/conformal_branch_verify/CONFORMAL_STUDY_2026-12-28.md",
+    "upstream_audit": "integrations/hf_kernels/UPSTREAM_AUDIT_2026-12-28.md",
+    "verification_audit": "reports/verification/AUDIT_2026-12-28.md",
+    "status": "reports/verification/status.json"
+  },
+  "conformal_verification": {
+    "pytest_passed": 8,
+    "pytest_total": 8,
+    "grid_cells": 64,
+    "max_score_joint_cov_mean": 0.9536,
+    "max_score_joint_cov_min": 0.9333,
+    "max_score_joint_cov_max": 0.97,
+    "sk_missed_swap_cond_cov_max": 0.0,
+    "s1k_top1_mismatch_cond_cov_max": 0.0,
+    "exp5_sk_top1_mismatch_out_of_2000": 194,
+    "exp5_s1k_top1_mismatch_out_of_2000": 0,
+    "optimizers_curse_verified": true
+  },
+  "critical_findings": [
+    "F1: K2 headline 1.80x win vs torch.compile is invalid (zf=z.float() reads 5.112 GB fp32 vs K2 2.556 GB fp16; Inductor actually hit 750.8 GB/s > K2 674.4 GB/s on L40S)",
+    "F2: DLPACK_FLAG_BITMASK_READ_ONLY is 0x80 instead of 0x01 (1UL << 0UL) in branchrt-arena/src/dlpack.rs:11; kDLBool exported as (6,1) instead of (6,8) in branchrt-py/src/dlpack.rs:125",
+    "F3: CowBlockTable copies refcount by value in branchrt-arena/src/cow.rs:69-124; cow_rebind does not decrement parent/sibling refcounts -> permanent slab leaks"
+  ],
+  "high_findings": [
+    "F4: README.md overclaims sanitizer coverage (H200 ran memcheck-only, 24 checks in 1387192 and 27 in 1427560; L40S RoPE/K2 ran memcheck-only; L40S K1 4-tool sweep was compact 27/38)",
+    "F5: axial_rope_kv benchmark allocates 5 HtoD ptr_array CUDA tensors inside timed loop + scalar 2-elem/64-bit div-mod kernel stalls at ~674-701 GB/s across L40S and H200",
+    "F6: Calder H200 job 1427560 failed all 5 torch.compile baselines (missing Python.h for Python 3.9; torch 2.8.0+cu126 vs 2.11 elsewhere) while exiting 0:0"
+  ],
+  "medium_low_findings": [
+    "F7: README.md labels 2,190 GB/s K1 ptr-table 1.9x vs slice copy; raw JSON shows 1.904x is vs index_copy (vs slice_copy is 1.56x)",
+    "F8: H200 roofline underutilization (K1 quant 14%, RoPE 14.6%, K2 21% of 4.8 TB/s)",
+    "F9: Stale status across README/WRITEUP/MASTER_EXECUTION_STATUS/CROSSARCH_STATUS + hardcoded 'cuda-13.0 sm_121a' version strings",
+    "F10: Incomplete DLPack 1.0 stream handoff/C ABI, synchronous release_staging & cow_clone_slab, EventReadyNow in EngineInner, unbounded Slab::last_use",
+    "F11: traj_risk_reduce.cu unused DTYPE_BF16 warning + unreachable dead cosine block (lines 97-111)"
+  ],
+  "calder_1427560_verified_wins": {
+    "k1_parity": "38/38",
+    "k1_memcheck_checks": 27,
+    "k1_ptrs_quant_i8_gbps": "399.87 -> 665.30 (1.66x)",
+    "k1_1b_quant_i8_gbps": "385.17 -> 681.23 (1.77x)",
+    "k1_22m_quant_i8_gbps": "385.88 -> 684.16 (1.77x)",
+    "rope_parity": "7/7",
+    "k2_parity": "11/11"
+  },
+  "upstream_audit_counts": {
+    "USE_UPSTREAM": 11,
+    "USE_UPSTREAM_OR_WRAP": 4,
+    "WRAP_OR_EXTEND": 3,
+    "BUILD_NOVEL_BRANCHRT": 2,
+    "total": 20
+  }
+}

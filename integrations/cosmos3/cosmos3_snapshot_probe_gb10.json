@@ -1,0 +1,295 @@
+{
+  "timestamp_utc": "2026-12-28T10:32:42Z",
+  "snapshot_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Nano/snapshots/45666784803b3a7ad577e0def405f9afcc3bddb2",
+  "torch_version": "2.9.0+cu130",
+  "diffusers_version": "0.39.0",
+  "device_name": "NVIDIA GB10",
+  "compute_capability": [
+    12,
+    1
+  ],
+  "mem_available_start_gib": 109.09,
+  "full_36_layer_runtime_load_status": "deferred_pending_safety_policy (28.26 GiB bf16 transformer weights alone + 1.31 GiB VAE + 1.07 GiB vision_encoder + 1.85 GiB sound_tokenizer + activations/KV; bounded 1-layer + real VAE probed here)",
+  "rng_fork_probe": {
+    "rng_state_tensor_shape": [
+      16
+    ],
+    "rng_state_dtype": "torch.uint8",
+    "rng_state_bytes": 16,
+    "branch_a_vs_b_step1_bitwise_equal": true,
+    "branch_a_vs_b_step2_bitwise_equal": true,
+    "branch_a_vs_b_sha256_equal": true,
+    "branch_a_vs_c_diverged": true,
+    "a1_sha256_prefix": "17b695cdea1fd7e6",
+    "c1_sha256_prefix": "858b5f2e7eeec4e4"
+  },
+  "scheduler_fork_probe": {
+    "scheduler_class": "UniPCMultistepScheduler",
+    "solver_order": 2,
+    "solver_type": "bh2",
+    "prediction_type": "flow_prediction",
+    "snapshot_at_step_index": 2,
+    "vision_480x832_4lat_fp32_state_bytes": 3594352,
+    "sound_25tok_fp32_state_bytes": 19312,
+    "action_16tok_fp32_state_bytes": 12400,
+    "total_3sched_state_bytes": 3626064,
+    "total_3sched_state_mib": 3.4581,
+    "vision_a_vs_b_bitwise_equal": true,
+    "sound_a_vs_b_bitwise_equal": true,
+    "action_a_vs_b_bitwise_equal": true,
+    "vision_a_vs_c_max_abs_diff": 0.011725187301635742,
+    "action_a_vs_c_max_abs_diff": 0.023448705673217773,
+    "parent_snapshot_unmodified": true,
+    "note": "Exact fp32 multistep buffers for latent [1,48,4,30,52] (480x832, 4 latent frames). BF16 would halve buffer bytes."
+  },
+  "transformer_1layer_kv_mrope_probe": {
+    "num_hidden_layers_instantiated": 1,
+    "full_model_layers": 36,
+    "one_layer_params": 1667418880,
+    "one_layer_weight_gib": 3.139,
+    "peak_alloc_gib": 3.181,
+    "und_len_probed": 32,
+    "und_k_cached_shape": [
+      32,
+      8,
+      128
+    ],
+    "und_k_cached_dtype": "torch.bfloat16",
+    "und_kv_bytes_per_layer_for_probed_len": 131072,
+    "und_kv_bytes_per_token_per_layer": 4096,
+    "und_kv_bytes_all_36_layers_extrapolated": 4718592,
+    "mrope_cos_shape": [
+      1,
+      64,
+      128
+    ],
+    "mrope_cos_dtype": "torch.bfloat16",
+    "bf16_distinct_values_in_256_to_269": 7,
+    "cached_und_kv_vs_full_forward_max_abs_diff": 0.0,
+    "cached_und_kv_repeat_bitwise_equal": true,
+    "action_perturbation_vision_pred_max_abs_diff": 0.03125,
+    "diffusers_has_past_key_values_arg": false,
+    "note": "Instantiates 1 real Cosmos3OmniTransformer layer (random weights) with exact Cosmos3-Nano dims. Small non-zero max_abs_diff vs full forward is expected only if attention backend differs (dispatch_attention_fn vs PyTorch SDPA) in bf16."
+  },
+  "real_vae_cache_probe": {
+    "weights_source": "real cached Cosmos3-Nano/vae (AutoencoderKLWan, 1.409 GB bf16)",
+    "peak_alloc_gib": 16.5854,
+    "encode_256x256": {
+      "resolution": "256x256",
+      "total_slots": 26,
+      "populated_tensor_slots": 24,
+      "cache_bytes": 77135872,
+      "cache_mib": 73.562,
+      "sample_shapes": [
+        [
+          1,
+          12,
+          2,
+          128,
+          128
+        ],
+        [
+          1,
+          160,
+          2,
+          128,
+          128
+        ],
+        [
+          1,
+          160,
+          2,
+          128,
+          128
+        ],
+        [
+          1,
+          160,
+          2,
+          128,
+          128
+        ],
+        [
+          1,
+          160,
+          2,
+          128,
+          128
+        ],
+        [
+          1,
+          160,
+          2,
+          64,
+          64
+        ]
+      ],
+      "branch_a_vs_b_bitwise_equal": true
+    },
+    "decode_256x256": {
+      "resolution": "256x256",
+      "latent_hw": [
+        16,
+        16
+      ],
+      "total_slots": 34,
+      "populated_tensor_slots": 32,
+      "cache_bytes": 233881600,
+      "cache_mib": 223.047,
+      "sample_shapes": [
+        [
+          1,
+          48,
+          2,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          2,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          2,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          2,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          2,
+          16,
+          16
+        ],
+        [
+          1,
+          1024,
+          2,
+          16,
+          16
+        ]
+      ],
+      "branch_a_vs_b_bitwise_equal": true
+    },
+    "encode_480x832": {
+      "resolution": "480x832",
+      "total_slots": 26,
+      "populated_tensor_slots": 24,
+      "cache_bytes": 470046720,
+      "cache_mib": 448.271,
+      "sample_shapes": [
+        [
+          1,
+          12,
+          2,
+          240,
+          416
+        ],
+        [
+          1,
+          160,
+          2,
+          240,
+          416
+        ],
+        [
+          1,
+          160,
+          2,
+          240,
+          416
+        ],
+        [
+          1,
+          160,
+          2,
+          240,
+          416
+        ],
+        [
+          1,
+          160,
+          2,
+          240,
+          416
+        ],
+        [
+          1,
+          160,
+          2,
+          120,
+          208
+        ]
+      ],
+      "branch_a_vs_b_bitwise_equal": true
+    },
+    "decode_480x832": {
+      "resolution": "480x832",
+      "latent_hw": [
+        30,
+        52
+      ],
+      "total_slots": 34,
+      "populated_tensor_slots": 32,
+      "cache_bytes": 1425216000,
+      "cache_mib": 1359.192,
+      "sample_shapes": [
+        [
+          1,
+          48,
+          2,
+          30,
+          52
+        ],
+        [
+          1,
+          1024,
+          2,
+          30,
+          52
+        ],
+        [
+          1,
+          1024,
+          2,
+          30,
+          52
+        ],
+        [
+          1,
+          1024,
+          2,
+          30,
+          52
+        ],
+        [
+          1,
+          1024,
+          2,
+          30,
+          52
+        ],
+        [
+          1,
+          1024,
+          2,
+          30,
+          52
+        ]
+      ],
+      "branch_a_vs_b_bitwise_equal": true
+    }
+  },
+  "mem_available_end_gib": 107.4
+}

@@ -1,0 +1,78 @@
+{
+  "torch_version": "2.11.0+cu130",
+  "cuda_version": "13.0",
+  "device_name": "NVIDIA GB10",
+  "sanitizer_mode": false,
+  "checks": {
+    "abi_layout_static_assert": {
+      "passed": true,
+      "sizes": [
+        8,
+        8,
+        4,
+        48,
+        80,
+        1,
+        2,
+        3
+      ],
+      "offsets": [
+        0,
+        8,
+        16,
+        24,
+        32
+      ],
+      "dlpack_minor_in_torch": 3
+    },
+    "pytorch_kdlcudamanaged_probe": {
+      "native_dev_type": 13,
+      "torch_accepted_kdlcudamanaged": false,
+      "error": "BufferError: Unsupported device_type: 13",
+      "pycapsule_dtor_reclaimed_on_error": false,
+      "ledger_after_reject_bytes": 4194304,
+      "deleter_calls_after_reject": 1
+    },
+    "pytorch_dltensor_versioned_handoff": {
+      "passed": true,
+      "flags_had_read_only_bit0": true,
+      "fill_verified": true,
+      "pytorch_enforced_read_only_on_write": false,
+      "read_only_write_error": null,
+      "deleter_calls_delta": 1
+    },
+    "pytorch_raw_capsule_probe": {
+      "accepted": true,
+      "shape": [
+        32,
+        32
+      ]
+    },
+    "stream_ordered_deferred_reclamation": {
+      "passed": true,
+      "was_pending_before_drop": true,
+      "deferred_to_retirement_delta": 1,
+      "ledger_bytes_retained_while_pending": 4194304,
+      "poll_iters": 74,
+      "wait_ms": 78.998,
+      "bad_elements_gpu_verify": 0,
+      "pytorch_max_abs_err": 0.0,
+      "final_stats": {
+        "ledger_used_bytes": 0,
+        "ledger_peak_bytes": 4194304,
+        "ring_pending": 0,
+        "ring_reclaimed": 1,
+        "deleter_calls": 5,
+        "freed_immediately": 4,
+        "deferred_to_retirement": 1,
+        "sync_fallback_on_full_ring": 0
+      }
+    },
+    "unregistered_consumer_stream_caveat": {
+      "deleter_fired_on_drop_without_event": true,
+      "deferred_without_registered_event": true,
+      "freed_immediately_when_producer_released_after_sync": true,
+      "note": "DLPack deleter has no stream parameter; producer MUST synchronize or require consumer event registration before freeing."
+    }
+  }
+}

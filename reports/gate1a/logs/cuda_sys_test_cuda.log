@@ -1,0 +1,44 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test dlpack_1x_c_abi_layout_matches_upstream_header ... ok
+test align_up_checks_zero_and_overflow ... ok
+test ledger_enforces_hard_cap_atomically ... ok
+DeviceProps: DeviceProps {
+    device_id: 0,
+    name: "NVIDIA GB10",
+    integrated: true,
+    sm_count: 48,
+    compute_capability: (
+        12,
+        1,
+    ),
+    max_smem_per_sm: 102400,
+    max_smem_per_block_optin: 101376,
+    managed_memory: true,
+    concurrent_managed_access: true,
+    pageable_memory_access: true,
+    pageable_uses_host_page_tables: true,
+    vmm_supported: true,
+    total_global_mem: 130663170048,
+    l2_cache_bytes: 25165824,
+}
+MemInfo: MemInfo { free_bytes: 1543946240, total_bytes: 130663170048 }
+test gpu::query_gb10_device_and_dispatch_strategy ... ok
+test gpu::auto_alloc_managed_read_mostly_and_ledger_drain ... ok
+test gpu::dlpack_lease_guards_mutation_and_sets_explicit_strides_and_readonly ... ok
+test gpu::vmm_reserve_and_grow_keeps_base_va_stable ... ok
+4 MiB memset+D2H elapsed: 6.064 ms
+test gpu::stream_event_retirement_ring_and_pinned_staging ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

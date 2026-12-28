@@ -1,0 +1,427 @@
+{
+  "lib_version": "branchrt-k1-cuda 0.1.0 (cuda-13.0 sm_121a)",
+  "torch_version": "2.8.0+cu126",
+  "gpu": "NVIDIA H200 NVL",
+  "compute_cap": [
+    9,
+    0
+  ],
+  "mem_available_gib_start": 1332.33,
+  "parity": {
+    "tests": {
+      "identity_vec16_float16_int32": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_vec16_float16_int64": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_vec16_bfloat16_int32": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_vec16_bfloat16_int64": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_vec16_float32_int32": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_vec16_float32_int64": {
+        "ok": true,
+        "detail": "bitwise 0-diff"
+      },
+      "identity_scalar_prime_noncontig_float16": {
+        "ok": true,
+        "detail": "D=13 stride(-1)=2 bitwise"
+      },
+      "identity_scalar_prime_noncontig_bfloat16": {
+        "ok": true,
+        "detail": "D=13 stride(-1)=2 bitwise"
+      },
+      "identity_scalar_prime_noncontig_float32": {
+        "ok": true,
+        "detail": "D=13 stride(-1)=2 bitwise"
+      },
+      "identity_noncontig_outer_has_t0": {
+        "ok": true,
+        "detail": "whole-slot has_t=0"
+      },
+      "identity_empty_ops": {
+        "ok": true,
+        "detail": ""
+      },
+      "identity_pointer_table_8L": {
+        "ok": true,
+        "detail": "8 separate layer tensors, 1 launch"
+      },
+      "quant_dequant_float16_G128": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (1 @1LSB), deq=0.00e+00, cos=0.999962"
+      },
+      "quant_dequant_float16_G32": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (1 @1LSB), deq=0.00e+00, cos=0.999977"
+      },
+      "quant_dequant_float16_G64": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (1 @1LSB), deq=0.00e+00, cos=0.999976"
+      },
+      "quant_dequant_float16_G13": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999978"
+      },
+      "quant_dequant_bfloat16_G128": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (14 @1LSB), deq=0.00e+00, cos=0.999950"
+      },
+      "quant_dequant_bfloat16_G32": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (20 @1LSB), deq=0.00e+00, cos=0.999974"
+      },
+      "quant_dequant_bfloat16_G64": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (23 @1LSB), deq=0.00e+00, cos=0.999967"
+      },
+      "quant_dequant_bfloat16_G13": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=1 (3 @1LSB), deq=0.00e+00, cos=0.999978"
+      },
+      "quant_dequant_float32_G128": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999958"
+      },
+      "quant_dequant_float32_G32": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999980"
+      },
+      "quant_dequant_float32_G64": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999969"
+      },
+      "quant_dequant_float32_G13": {
+        "ok": true,
+        "detail": "sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999976"
+      },
+      "quant_strict_finite_err_flag": {
+        "ok": true,
+        "detail": "err=1"
+      },
+      "val_clean_with_dup_sentinels": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_reject_neg_lt_m1": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_reject_oob": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_reject_dup_dst_t": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_allow_same_slot_diff_t": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_reject_alias_overlap": {
+        "ok": true,
+        "detail": ""
+      },
+      "val_allow_alias_disjoint": {
+        "ok": true,
+        "detail": ""
+      },
+      "tail_warp_nops_1": {
+        "ok": true,
+        "detail": ""
+      },
+      "tail_warp_nops_31": {
+        "ok": true,
+        "detail": ""
+      },
+      "tail_warp_nops_32": {
+        "ok": true,
+        "detail": ""
+      },
+      "tail_warp_nops_33": {
+        "ok": true,
+        "detail": ""
+      },
+      "tail_warp_nops_65": {
+        "ok": true,
+        "detail": ""
+      },
+      "quant_dequant_ptr_table_4L": {
+        "ok": true,
+        "detail": "min_cos=0.999978"
+      }
+    },
+    "max_errors": {
+      "quant_dequant_float16_G128": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 1,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999620914459229
+      },
+      "quant_dequant_float16_G32": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 1,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999773502349854
+      },
+      "quant_dequant_float16_G64": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 1,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999758005142212
+      },
+      "quant_dequant_float16_G13": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 0,
+        "q_1lsb_count": 0,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999779462814331
+      },
+      "quant_dequant_bfloat16_G128": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 14,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999504685401917
+      },
+      "quant_dequant_bfloat16_G32": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 20,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999740123748779
+      },
+      "quant_dequant_bfloat16_G64": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 23,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999671578407288
+      },
+      "quant_dequant_bfloat16_G13": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 1,
+        "q_1lsb_count": 3,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999778270721436
+      },
+      "quant_dequant_float32_G128": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 0,
+        "q_1lsb_count": 0,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.999958336353302
+      },
+      "quant_dequant_float32_G32": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 0,
+        "q_1lsb_count": 0,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.999979555606842
+      },
+      "quant_dequant_float32_G64": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 0,
+        "q_1lsb_count": 0,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999685287475586
+      },
+      "quant_dequant_float32_G13": {
+        "scale_max_abs": 0.0,
+        "max_q_lsb": 0,
+        "q_1lsb_count": 0,
+        "deq_max_abs": 0.0,
+        "min_cos": 0.9999762773513794
+      }
+    },
+    "passed": 38
+  },
+  "bench": {
+    "gpu": "NVIDIA H200 NVL",
+    "cases": {
+      "1B_40L_B32_torch_cat_roll": {
+        "median_ms": 7.8579840660095215,
+        "p10_ms": 7.853951930999756,
+        "p90_ms": 7.862048149108887,
+        "iters": 10,
+        "rw_gb": 12.6249,
+        "eff_gbps": 1606.63
+      },
+      "1B_40L_B32_T1_py_loop_quant_i8": {
+        "median_ms": 8.601600170135498,
+        "p10_ms": 8.597184181213379,
+        "p90_ms": 8.610048294067383,
+        "iters": 10,
+        "rw_gb": 1.1959,
+        "eff_gbps": 139.03
+      },
+      "1B_40L_B32_T1_torchcompile_loop_quant_i8": {
+        "error": "InductorError: CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmp9kgy1d6u/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp9kgy1d6u/cuda_utils.cpython-39-x86_64-linux-gnu.so', '-lcuda', '-L/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp9kgy1d6u', '-I/usr/include/python3.9']' returned non-zero exit status 1.\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+      },
+      "1B_40L_B32_T1_k1_ptrs_quant_i8": {
+        "median_ms": 1.7975519895553589,
+        "p10_ms": 1.7966400384902954,
+        "p90_ms": 1.8022719621658325,
+        "iters": 10,
+        "rw_gb": 1.1959,
+        "eff_gbps": 665.3,
+        "speedup_vs_base": 4.785
+      },
+      "1B_40L_B32_py_loop_slice_copy": {
+        "median_ms": 1.1276799440383911,
+        "p10_ms": 1.1255040168762207,
+        "p90_ms": 1.1694400310516357,
+        "iters": 20,
+        "rw_gb": 1.5781,
+        "eff_gbps": 1399.43
+      },
+      "1B_40L_B32_py_loop_index_copy": {
+        "median_ms": 1.376800000667572,
+        "p10_ms": 1.3743679523468018,
+        "p90_ms": 1.3808000087738037,
+        "iters": 20,
+        "rw_gb": 1.5781,
+        "eff_gbps": 1146.21
+      },
+      "1B_40L_B32_k1_ptrs_1launch": {
+        "median_ms": 0.7215200066566467,
+        "p10_ms": 0.7203199863433838,
+        "p90_ms": 0.7250239849090576,
+        "iters": 20,
+        "rw_gb": 1.5781,
+        "eff_gbps": 2187.2,
+        "speedup_vs_base": 1.908,
+        "vs_cat_roll": 10.89
+      },
+      "1B_40L_B16_ctx2_py_expand_copy": {
+        "median_ms": 0.990880012512207,
+        "p10_ms": 0.9891200065612793,
+        "p90_ms": 0.9946879744529724,
+        "iters": 20,
+        "rw_gb": 0.8384,
+        "eff_gbps": 846.09
+      },
+      "1B_40L_B16_ctx2_k1_ptrs_1launch": {
+        "median_ms": 0.6401919722557068,
+        "p10_ms": 0.639743983745575,
+        "p90_ms": 0.6414719820022583,
+        "iters": 20,
+        "rw_gb": 0.8384,
+        "eff_gbps": 1309.56,
+        "speedup_vs_base": 1.548
+      },
+      "1B_40L_6D_B16_T8_torch_index_copy": {
+        "median_ms": 5.434880018234253,
+        "p10_ms": 5.432767868041992,
+        "p90_ms": 5.438528060913086,
+        "iters": 10,
+        "rw_gb": 6.3124,
+        "eff_gbps": 1161.47
+      },
+      "1B_40L_6D_B16_T8_k1_identity": {
+        "median_ms": 2.4886879920959473,
+        "p10_ms": 2.487679958343506,
+        "p90_ms": 2.497472047805786,
+        "iters": 10,
+        "rw_gb": 6.3124,
+        "eff_gbps": 2536.45,
+        "speedup_vs_base": 2.184
+      },
+      "1B_40L_B16_T1_py_eager_quant_i8": {
+        "median_ms": 3.3929600715637207,
+        "p10_ms": 3.3919360637664795,
+        "p90_ms": 3.3956799507141113,
+        "iters": 20,
+        "rw_gb": 0.598,
+        "eff_gbps": 176.23
+      },
+      "1B_40L_B16_T1_torchcompile_quant_i8": {
+        "error": "InductorError: CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmpf8nxmddq/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpf8nxmddq/cuda_utils.cpython-39-x86_64-linux-gnu.so', '-lcuda', '-L/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpf8nxmddq', '-I/usr/include/python3.9']' returned non-zero exit status 1.\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+      },
+      "1B_40L_B16_T1_k1_quant_i8": {
+        "median_ms": 0.8777599930763245,
+        "p10_ms": 0.8759679794311523,
+        "p90_ms": 0.8819519877433777,
+        "iters": 20,
+        "rw_gb": 0.598,
+        "eff_gbps": 681.23,
+        "speedup_vs_base": 3.865
+      },
+      "1B_40L_B16_T1_py_eager_dequant_i8": {
+        "median_ms": 1.452288031578064,
+        "p10_ms": 1.4510400295257568,
+        "p90_ms": 1.45414400100708,
+        "iters": 20,
+        "rw_gb": 0.598,
+        "eff_gbps": 411.73
+      },
+      "1B_40L_B16_T1_torchcompile_dequant_i8": {
+        "error": "InductorError: CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmputtu7fyu/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmputtu7fyu/cuda_utils.cpython-39-x86_64-linux-gnu.so', '-lcuda', '-L/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/include', '-I/tmp/tmputtu7fyu', '-I/usr/include/python3.9']' returned non-zero exit status 1.\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+      },
+      "1B_40L_B16_T1_k1_dequant_i8": {
+        "median_ms": 0.23623999953269958,
+        "p10_ms": 0.23561599850654602,
+        "p90_ms": 0.2385600060224533,
+        "iters": 20,
+        "rw_gb": 0.598,
+        "eff_gbps": 2531.13,
+        "speedup_vs_base": 6.148
+      },
+      "22M_24L_B32_T1_py_eager_quant_i8": {
+        "median_ms": 4.066447973251343,
+        "p10_ms": 4.064256191253662,
+        "p90_ms": 4.06876802444458,
+        "iters": 20,
+        "rw_gb": 0.7175,
+        "eff_gbps": 176.46
+      },
+      "22M_24L_B32_T1_torchcompile_quant_i8": {
+        "error": "InductorError: CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmpyf18morx/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpyf18morx/cuda_utils.cpython-39-x86_64-linux-gnu.so', '-lcuda', '-L/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpyf18morx', '-I/usr/include/python3.9']' returned non-zero exit status 1.\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+      },
+      "22M_24L_B32_T1_k1_quant_i8": {
+        "median_ms": 1.0488000512123108,
+        "p10_ms": 1.0478399991989136,
+        "p90_ms": 1.052224040031433,
+        "iters": 20,
+        "rw_gb": 0.7175,
+        "eff_gbps": 684.16,
+        "speedup_vs_base": 3.877
+      },
+      "22M_24L_B32_T1_py_eager_dequant_i8": {
+        "median_ms": 1.738095998764038,
+        "p10_ms": 1.7368639707565308,
+        "p90_ms": 1.739456057548523,
+        "iters": 20,
+        "rw_gb": 0.7175,
+        "eff_gbps": 412.83
+      },
+      "22M_24L_B32_T1_torchcompile_dequant_i8": {
+        "error": "InductorError: CalledProcessError: Command '['/usr/bin/gcc', '/tmp/tmp4ox98nsb/cuda_utils.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmp4ox98nsb/cuda_utils.cpython-39-x86_64-linux-gnu.so', '-lcuda', '-L/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/lib', '-L/lib64', '-I/scratch-calder/users/kcwp264/home-stash/.local/lib/python3.9/site-packages/triton/backends/nvidia/include', '-I/tmp/tmp4ox98nsb', '-I/usr/include/python3.9']' returned non-zero exit status 1.\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS=\"+dynamo\"\n"
+      },
+      "22M_24L_B32_T1_k1_dequant_i8": {
+        "median_ms": 0.27900800108909607,
+        "p10_ms": 0.2783679962158203,
+        "p90_ms": 0.2796480059623718,
+        "iters": 20,
+        "rw_gb": 0.7175,
+        "eff_gbps": 2571.77,
+        "speedup_vs_base": 6.23
+      }
+    },
+    "mem_available_gib_after": 1335.95
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "mode": "managed",
+  "requested_mb": 512,
+  "alloc_bytes": 536870912,
+  "read_mostly": false,
+  "did_cpu_touch": true,
+  "device_attrs": {"integrated":1,"concurrent_managed_access":1,"vmm_supported":1},
+  "session_cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/session-3698.scope",
+  "snapshots": [
+    {"phase":"before_init","mem_available_kb":72990112,"mem_free_kb":2616144,"vm_size_kb":101672,"vm_rss_kb":6168,"rss_anon_kb":1496,"rss_file_kb":4672,"rss_shmem_kb":0,"vm_pin_kb":0,"vm_hwm_kb":6168,"session_cg_current":94707712,"session_cg_peak":428105728,"session_cg_anon":2580480,"session_cg_file":89092096,"session_cg_kernel":737280,"session_cg_shmem":4096,"session_cg_slab":383784,"user_cg_current":83916394496,"cuda_free":0,"cuda_total":0},
+    {"phase":"after_init","mem_available_kb":72716372,"mem_free_kb":2342336,"vm_size_kb":13488684,"vm_rss_kb":100512,"rss_anon_kb":17972,"rss_file_kb":39340,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":100512,"session_cg_current":158801920,"session_cg_peak":428105728,"session_cg_anon":19451904,"session_cg_file":133328896,"session_cg_kernel":3825664,"session_cg_shmem":44240896,"session_cg_slab":546632,"user_cg_current":83986513920,"cuda_free":2398552064,"cuda_total":130663170048},
+    {"phase":"after_alloc_untouched","mem_available_kb":72716372,"mem_free_kb":2342336,"vm_size_kb":14012972,"vm_rss_kb":100576,"rss_anon_kb":17972,"rss_file_kb":39404,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":100576,"session_cg_current":158801920,"session_cg_peak":428105728,"session_cg_anon":19451904,"session_cg_file":133328896,"session_cg_kernel":3825664,"session_cg_shmem":44240896,"session_cg_slab":546632,"user_cg_current":83986513920,"cuda_free":2398552064,"cuda_total":130663170048},
+    {"phase":"after_gpu_page_touch","mem_available_kb":72224784,"mem_free_kb":1850780,"vm_size_kb":14012972,"vm_rss_kb":625024,"rss_anon_kb":18004,"rss_file_kb":563820,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":625024,"session_cg_current":696705024,"session_cg_peak":696705024,"session_cg_anon":19484672,"session_cg_file":133328896,"session_cg_kernel":541757440,"session_cg_shmem":44240896,"session_cg_slab":545640,"user_cg_current":84523040768,"cuda_free":1895198720,"cuda_total":130663170048},
+    {"phase":"after_gpu_memset","mem_available_kb":72224784,"mem_free_kb":1850780,"vm_size_kb":14012972,"vm_rss_kb":625032,"rss_anon_kb":18012,"rss_file_kb":563820,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":625032,"session_cg_current":696705024,"session_cg_peak":696705024,"session_cg_anon":19484672,"session_cg_file":133328896,"session_cg_kernel":541757440,"session_cg_shmem":44240896,"session_cg_slab":545640,"user_cg_current":84523040768,"cuda_free":1895198720,"cuda_total":130663170048},
+    {"phase":"after_cpu_page_touch","mem_available_kb":72224784,"mem_free_kb":1850780,"vm_size_kb":14012972,"vm_rss_kb":625032,"rss_anon_kb":18012,"rss_file_kb":563820,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":625032,"session_cg_current":696705024,"session_cg_peak":696705024,"session_cg_anon":19484672,"session_cg_file":133328896,"session_cg_kernel":541757440,"session_cg_shmem":44240896,"session_cg_slab":545640,"user_cg_current":84523040768,"cuda_free":1895198720,"cuda_total":130663170048},
+    {"phase":"after_free","mem_available_kb":72751636,"mem_free_kb":2377632,"vm_size_kb":13488684,"vm_rss_kb":100744,"rss_anon_kb":18012,"rss_file_kb":39532,"rss_shmem_kb":43200,"vm_pin_kb":0,"vm_hwm_kb":624736,"session_cg_current":158769152,"session_cg_peak":696705024,"session_cg_anon":19492864,"session_cg_file":133328896,"session_cg_kernel":3825664,"session_cg_shmem":44240896,"session_cg_slab":541408,"user_cg_current":83985104896,"cuda_free":2434695168,"cuda_total":130663170048}
+  ]
+}

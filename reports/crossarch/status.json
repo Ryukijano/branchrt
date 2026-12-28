@@ -14,25 +14,72 @@
     "rope": {
       "parity_passed": 7,
       "parity_total": 7,
-      "median_ms": 4.09497594833374,
-      "eff_gbps": 674.4086106595424,
-      "memcheck": "0 errors; compact 3/3 PASS"
+      "fair_job_id": "10267615",
+      "benchmark_schema": "hoisted_device_pointer_tables_v1",
+      "median_ms": 4.021359920501709,
+      "eff_gbps": 686.7545045944181,
+      "legacy_median_ms": 4.09497594833374,
+      "legacy_eff_gbps": 674.4086106595424,
+      "sanitizers": "all 4 tools (memcheck/racecheck/initcheck/synccheck): 0 errors / 0 hazards (compact 3/3, job 10267615)"
     },
     "k2": {
       "parity_passed": 11,
       "parity_total": 11,
-      "median_ms": 3.8092799186706543,
-      "speedup": 10.076613050107785,
-      "eff_gbps": 670.9677562608599,
-      "memcheck": "0 errors; compact 6/6 PASS"
+      "fair_job_id": "10267615",
+      "benchmark_schema": "fair_fp16_input_cast_inside_timed_callable_v1",
+      "median_ms": 3.8196799755096436,
+      "eager_median_ms": 50.281471252441406,
+      "speedup_vs_eager": 13.163791619933438,
+      "torchcompile_median_ms": 3.4344959259033203,
+      "speedup_vs_torch_compile": 0.8991580310193579,
+      "eff_gbps": 669.140874729689,
+      "sanitizers": "all 4 tools (memcheck/racecheck/initcheck/synccheck): 0 errors / 0 hazards (compact 6/6, job 10267615)"
     }
   },
   "calder": {
-    "job_id": "1376449",
-    "state": "PENDING",
-    "reason": "Priority",
-    "estimated_start": "2026-12-26T22:18:00 (scheduler estimate)",
-    "note": "H200 validation submitted but not yet run; do not claim H200 results"
+    "job_id": "1427560",
+    "previous_jobs": {
+      "1376449": "FAILED (CRLF wrapper)",
+      "1387192": "COMPLETED (pre-opt quant)"
+    },
+    "state": "COMPLETED",
+    "completed_at": "2026-12-28T01:40:36Z",
+    "gpu": "NVIDIA H200 NVL",
+    "cuda": "13.3.0",
+    "torch": "2.8.0+cu126",
+    "python": "3.9",
+    "k1": {
+      "parity_passed": 38,
+      "parity_total": 38,
+      "quant_1b_gbps": 681.23,
+      "quant_22m_gbps": 684.16,
+      "ptrs_quant_gbps": 665.30,
+      "ptrs_1launch_gbps": 2187.20,
+      "ptrs_1launch_vs_index_copy": 1.904,
+      "ptrs_1launch_vs_slice_copy": 1.56,
+      "identity_6d_gbps": 2536.45,
+      "dequant_1b_gbps": 2531.13,
+      "dequant_22m_gbps": 2571.77,
+      "torch_compile_status": "FAILED (missing Python.h headers in Calder Python 3.9 env)",
+      "sanitizers": "memcheck only (compact 27/27, 0 errors); racecheck/initcheck/synccheck not run"
+    },
+    "rope": {
+      "parity_passed": 7,
+      "parity_total": 7,
+      "median_ms": 3.937,
+      "eff_gbps": 701.39,
+      "note": "Legacy harness allocated 5 CUDA ptr_array tensors per timed iteration; re-run pending with hoisted harness",
+      "sanitizers": "memcheck only (compact 3/3, 0 errors)"
+    },
+    "k2": {
+      "parity_passed": 11,
+      "parity_total": 11,
+      "median_ms": 2.539,
+      "eff_gbps": 1006.55,
+      "note": "No torch.compile run; legacy eager baseline was fp32 vs fp16 kernel input",
+      "sanitizers": "memcheck only (compact 6/6, 0 errors)"
+    },
+    "artifacts": "reports/crossarch/calder-h200-1427560/"
   },
   "isambard": {
     "state": "BLOCKED",

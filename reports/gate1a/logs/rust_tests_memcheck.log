@@ -1,0 +1,15 @@
+========= COMPUTE-SANITIZER
+
+running 8 tests
+test align_up_checks_zero_and_overflow ... ok
+test dlpack_1x_c_abi_layout_matches_upstream_header ... ok
+test gpu::auto_alloc_managed_read_mostly_and_ledger_drain ... ok
+test gpu::dlpack_lease_guards_mutation_and_sets_explicit_strides_and_readonly ... ok
+test gpu::query_gb10_device_and_dispatch_strategy ... ok
+test gpu::stream_event_retirement_ring_and_pinned_staging ... ok
+test gpu::vmm_reserve_and_grow_keeps_base_va_stable ... ok
+test ledger_enforces_hard_cap_atomically ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+
+========= ERROR SUMMARY: 0 errors

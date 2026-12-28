@@ -2,45 +2,66 @@
 
 BranchRT is a Rust execution engine plus a set of standalone CUDA kernels for **branched latent world-model rollouts**: the workload where a robot (or agent) evaluates many candidate action sequences in parallel, and the model's KV/state caches must be copied, branched, quantized, gathered, and reduced without round-tripping through Python or host memory.
 
-**Status: v0.3 — validated on three GPU architectures.** Correctness, memory-safety, and steady-state bandwidth evidence below is reproduced from archived JSON/logs in `reports/`.
+**Status: v0.3 — correctness evidence on three GPU architectures; performance claims are scoped by architecture and benchmark validity.** Correctness, memory-safety, and steady-state bandwidth evidence below is reproduced from archived JSON/logs in `reports/`; invalid or incomplete baselines are explicitly marked rather than promoted.
 
-## Evidence summary (2026-12-26)
+## Evidence summary (corrected 2026-12-28)
 
-All numbers are steady-state medians. Correctness gates: randomized + edge-case parity vs. a PyTorch reference, `compute-sanitizer` memcheck/racecheck/initcheck/synccheck. Performance baseline: **`torch.compile`**, not just eager PyTorch.
+All performance numbers are steady-state medians. Correctness gates use randomized + edge-case parity vs. a PyTorch reference. Sanitizer coverage is **not uniform across kernels or GPUs**, so the matrix below states the exact kernel/architecture/tool coverage. `torch.compile` comparisons are claimed only where the baseline itself is valid.
 
 ### Kernel correctness & memory safety
 
-| Kernel | Parity | Sanitizers | Architectures validated |
+| Kernel | Architecture | Parity | Sanitizer evidence actually run |
 |---|---|---|---|
-| K1 `kv_slot_gather_scatter` | **38/38** | **0 errors / 0 hazards**, all 4 tools | GB10 `sm_121`, L40S `sm_89`, H200 `sm_90` |
-| `fused_axial_rope_kv_append` | **7/7** | 0 errors | GB10, L40S, H200 |
-| K2 `traj_risk_reduce` | **11/11** | 0 errors | GB10, L40S, H200 |
+| K1 `kv_slot_gather_scatter` CUDA C++ | GB10 `sm_121` | **38/38** | memcheck/racecheck/initcheck/synccheck: 0 errors; racecheck 0 hazards |
+| K1 `kv_slot_gather_scatter` CUDA C++ | L40S `sm_89` | **38/38** | original compact memcheck 24/24: 0 errors; post-optimization compact 27/27 under all 4 tools: 0 errors / 0 hazards |
+| K1 `kv_slot_gather_scatter` CUDA C++ | H200 `sm_90` | **38/38** | memcheck only, compact 27/27: 0 errors; racecheck/initcheck/synccheck **not run** |
+| `fused_axial_rope_kv_append` CUDA C++ | GB10 | **7/7** | all 4 tools on compact 3/3 sanitizer suite: 0 errors / 0 hazards |
+| `fused_axial_rope_kv_append` CUDA C++ | L40S | **7/7** | job `10267615` compact 3/3 under all 4 tools: 0 errors / 0 hazards |
+| `fused_axial_rope_kv_append` CUDA C++ | H200 | **7/7** | memcheck only, compact 3/3: 0 errors |
+| K2 `traj_risk_reduce` CUDA C++ | GB10 | **11/11** | all 4 tools on compact 6/6 sanitizer suite: 0 errors / 0 hazards |
+| K2 `traj_risk_reduce` CUDA C++ | L40S | **11/11** | job `10267615` compact 6/6 under all 4 tools: 0 errors / 0 hazards |
+| K2 `traj_risk_reduce` CUDA C++ | H200 | **11/11** | memcheck only, compact 6/6: 0 errors |
 
-### Performance vs. `torch.compile` (Aire L40S, job 10234184)
+The GB10 axial-RoPE sanitizer logs predate a no-op `[[maybe_unused]]` warning cleanup; the kernel body was unchanged. The K1 Rust `cuda-oxide` track has all-four-tool GB10 sanitizer evidence only for its selftest subset, not the full CUDA C++ 38-check parity suite.
+
+### Performance vs. `torch.compile` (Aire L40S, jobs 10234184 & 10267615)
 
 | Workload | `torch.compile` | BranchRT CUDA | Result |
 |---|---:|---:|---|
 | K1 contiguous quant (1B/22M shapes) | 672–682 GB/s | **702–710 GB/s** | **1.04× faster** |
 | K1 dequant | 651–654 GB/s | **670–689 GB/s** | **1.03–1.06× faster** |
 | K1 separate-layer pointer-table quant | 707.8 GB/s | 706.5 GB/s | **0.998× — parity** |
-| K2 trajectory-risk reduction | 6.81 ms | **3.79 ms, 674 GB/s** | **1.80× faster** |
+| K2 trajectory-risk reduction (job `10267615`, fair `fp16` input) | **3.434 ms** (~744 GB/s) | 3.820 ms, 669 GB/s | **0.899× — `torch.compile` is ~10% faster** |
 
-The ~670–710 GB/s figures are roughly 75–80% of the L40S's nominal 864 GB/s — i.e. these kernels are memory-roofline-bound, which is the meaningful evidence (not the larger speedups vs. eager PyTorch, which is a weak baseline).
+Job `10267615` re-ran K2 with the fixed `fair_fp16_input_cast_inside_timed_callable_v1` harness (matching `fp16` external inputs, `gamma=0.9`, `valid_len`, `step_dist`, `warmup=5, iters=20`) and zero `nvcc` warnings after dead-code cleanup. Eager `fp16`-input took `50.281 ms` (`13.16×`), confirming eager is the wrong baseline: Inductor beats the current scalar K2 CUDA kernel (`3.434 ms` vs `3.820 ms`). The archived pre-fix `1.80×` claim is retired. On the same job, hoisted-pointer RoPE (`hoisted_device_pointer_tables_v1`) measured **`4.021 ms` / `686.75 GB/s`** (up from `4.095 ms` / `674.4 GB/s`; remaining headroom is inside the scalar kernel). Raw artifacts: `reports/crossarch/aire-l40s-fair-20261228/`.
 
-### H200 scaling (Calder, job 1387192 — pre-optimization kernel revision)
+On L40S only, the valid K1 ~670–710 GB/s figures are roughly 75–80% of nominal 864 GB/s — evidence of memory-bandwidth efficiency on that GPU. This is more meaningful than large speedups vs. eager PyTorch, which is a weak baseline, and it must not be generalized to H200 where utilization is much lower.
 
-| Kernel | H200 result |
-|---|---|
-| K1 identity pointer-table, single launch, 40 layers | **2,190 GB/s** (1.9× vs. per-layer slice copy) |
-| K1 identity 6D gather | **2,538 GB/s** (2.2× vs. `torch.index_copy`) |
-| K1 dequant | **2,550–2,580 GB/s** |
+### H200 results (Calder job 1427560 — completed 2026-12-28)
 
-A re-run with the optimized quant path and `torch.compile` baselines is queued as Calder job `1427560`; H200 quant numbers will be updated when it lands.
+Calder job `1427560` completed on 2026-12-28 (`torch 2.8.0+cu126`, Python 3.9, CUDA 13.3 toolkit). K1 parity remained **38/38**, axial RoPE/KV **7/7**, and K2 **11/11**. All five K1 `torch.compile` baselines in this job failed to build because the Calder Python environment lacks `Python.h`; the harness recorded those errors in JSON instead of failing nonzero. No H200 compile comparison is claimed. K2 had no `torch.compile` baseline on H200.
+
+| Kernel/workload | H200 result | Interpretation |
+|---|---:|---|
+| K1 optimized contiguous quant (1B/22M shapes) | **681–684 GB/s** | ~14% of 4.8 TB/s; improved ~1.77× vs. the pre-optimization revision, but **not** memory-roofline-bound on H200 |
+| K1 pointer-table quant, single launch | **665 GB/s** | ~14% of peak; improved ~1.66× vs. the pre-optimization revision |
+| K1 identity pointer-table, single launch, 40 layers | **2,187 GB/s** | 45.6% of peak; **1.91× vs. `py_loop_index_copy`** and **1.56× vs. `py_loop_slice_copy`** |
+| K1 identity 6D gather | **2,536 GB/s** | 52.8% of peak; 2.18× vs. `torch.index_copy` |
+| K1 dequant | **2,531–2,572 GB/s** | 52.7–53.6% of peak |
+| axial RoPE/KV append | **701 GB/s** | 14.6% of peak; timed harness still constructs five device pointer tables inside the measured region |
+| K2 trajectory-risk reduction | **1,007 GB/s** | 21.0% of peak; no valid `torch.compile` comparison and the eager comparison is byte-mismatched |
+
+The earlier pre-optimization job `1387192` is retained in `reports/crossarch/calder-h200/` as raw history. The H200 quant optimization itself is real, but absolute H200 utilization is low enough that these results indicate optimization headroom rather than memory-roofline saturation.
 
 ### Scope honesty
 
-- The compile-level **quant** claim applies to the optimized contiguous `group_size=128` fast path; other group sizes/layouts use the general fallback and are not yet claimed compile-competitive.
-- Rust `cuda-oxide` kernel ports compile and pass sanitizers but are not yet at CUDA C++ performance parity; `cutile-rs` is scaffolded, blocked on CUDA/tileiras ≥ 13.2.
+- The compile-level **quant** claim applies to the optimized contiguous `group_size=128` fast path on Aire L40S; other group sizes/layouts use the general fallback and are not yet claimed compile-competitive.
+- The archived K2 `1.80×` result vs. `torch.compile` is retired; fair `fp16` re-benchmarking (`10267615`) measured **`0.899×`** (`torch.compile` `3.434 ms` vs BranchRT `3.820 ms`).
+- Sanitizer evidence is per-kernel/per-architecture/per-tool as tabulated above; it is not a blanket all-tools result on all GPUs.
+- Calder H200 used `torch 2.8.0+cu126` / Python 3.9, whereas Aire L40S used `torch 2.11.0+cu126` and GB10 used `torch 2.11.0+cu130`; cross-architecture software stacks are not matched.
+- The axial RoPE/KV benchmark currently includes host-to-device construction of five pointer-table tensors in the timed region, so its cross-GPU scaling is a harness/kernel optimization target rather than a clean roofline measurement.
+- Independent audit `reports/verification/AUDIT_2026-12-28.md` identified unresolved Rust runtime correctness issues in DLPack flag/export semantics and copy-on-write refcounting. Kernel microbenchmark parity does **not** validate the runtime as production-correct.
+- Rust `cuda-oxide` kernel ports compile and have scoped selftest/sanitizer evidence, but are not yet at CUDA C++ performance parity; `cutile-rs` is scaffolded, blocked on CUDA/tileiras ≥ 13.2.
 - Hugging Face Kernel Hub packaging (`build.toml`, tvm-ffi) is staged, not published.
 
 ## Repository layout
@@ -64,7 +85,7 @@ Workspace: **63 tests passing**, `clippy -D warnings` clean, `cargo fmt --check`
 
 ## Why this exists
 
-Gate-0 Nsight profiling of a RoboJEPA-22M branching rollout on DGX Spark (GB10) showed that after fixing pure-Python mistakes (2.33–2.38× step-time reduction), the dominant remaining cost was cache motion: KV gather/scatter, RoPE+KV append, and trajectory scoring — exactly the operations that eager PyTorch executes as many small, unfused, allocation-heavy kernels. BranchRT moves them into single-launch, validated, memory-roofline-bound kernels with a Rust control plane that enforces zero-silent-copy and memory-ledger invariants.
+Gate-0 Nsight profiling of a RoboJEPA-22M branching rollout on DGX Spark (GB10) showed that after fixing pure-Python mistakes (2.33–2.38× step-time reduction), the dominant remaining non-dense cost was cache motion: KV gather/scatter and RoPE+KV append. Trajectory-risk reduction is a smaller, workload-dependent target rather than a dominant RoboJEPA-22M hotspot. BranchRT implements these operations as single-launch, validated, bandwidth-aware kernels with a Rust control plane intended to enforce zero-silent-copy and memory-ledger invariants.
 
 ## Reproduce
 

@@ -1,0 +1,10 @@
+========= COMPUTE-SANITIZER
+Loaded: branchrt-k2-fallback 0.1.0 (cuda-13.0)
+  [PASS] l1_float32 score_max=0.000e+00 step_max=0.000e+00
+  [PASS] cosine_float32 score_max=1.490e-08 step_max=1.490e-08
+  [PASS] l1_float16 score_max=0.000e+00 step_max=1.192e-07
+  [PASS] cosine_float16 score_max=3.725e-09 step_max=7.451e-09
+  [PASS] masked_nan_ignored 
+  [PASS] valid_nan_propagates 
+Parity 6/6 -> results/aire-l40s-fair-20261228/aire-l40s_k2_initcheck.json
+========= ERROR SUMMARY: 0 errors

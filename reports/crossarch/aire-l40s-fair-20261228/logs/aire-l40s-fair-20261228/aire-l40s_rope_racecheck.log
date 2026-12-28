@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+Loaded: branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0 sm_121a)
+  [PASS] ptr_table_float32_biasFalse max_abs=4.768e-07
+  [PASS] ptr_table_float16_biasFalse max_abs=0.000e+00
+  [PASS] ring_pos_sentinel_skip 
+Parity 3/3 -> results/aire-l40s-fair-20261228/aire-l40s_rope_racecheck.json
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

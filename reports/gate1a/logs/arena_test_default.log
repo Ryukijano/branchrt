@@ -1,0 +1,27 @@
+
+running 2 tests
+test dlpack::tests::dlpack_1x_flag_bits_match_upstream_header ... ok
+test dlpack::tests::dlpack_header_version_check_and_explicit_strides ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test cow_shared_blocks_copy_only_on_write ... ok
+test dlpack_import_validation_fails_closed ... ok
+test double_release_and_reclaim_without_release_fail ... ok
+test frozen_prefix_denies_mutation ... ok
+test generation_checked_handles_reject_stale ... ok
+test ledger_admission_fails_closed_before_alloc ... ok
+test reclamation_waits_for_events_then_drains_to_zero ... ok
+test ring_wraparound_evicts_oldest_in_place ... ok
+test staging_requires_explicit_policy_and_stays_bounded ... ok
+test wrong_handle_kind_rejected ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

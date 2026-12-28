@@ -1,0 +1,1653 @@
+{
+  "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--facebook--jepa-wms/snapshots/9b9c41ef249466630dbf1a20e78391865d07b3b9/jepa_wm_droid.pth.tar",
+  "realpath": "/home/aimsgroupuol/.cache/huggingface/hub/models--facebook--jepa-wms/blobs/daa69198aef764932f1cb809239a4e19c71da20a93c6a0b9f3869cb30a13f4aa",
+  "file_size_bytes": 2746249135,
+  "file_size_gib": 2.5576,
+  "load_mode": "weights_only=True",
+  "torch_version": "2.11.0+cu130",
+  "top_level_keys": [
+    "predictor",
+    "opt",
+    "scaler",
+    "epoch"
+  ],
+  "epoch": 315,
+  "scaler": {
+    "scale": "9.223372036854776e+18",
+    "growth_factor": "2.0",
+    "backoff_factor": "0.5",
+    "growth_interval": "2000",
+    "_growth_tracker": "500"
+  },
+  "optimizer_param_groups_count": 2,
+  "optimizer_param_group0_keys": [
+    "amsgrad",
+    "betas",
+    "capturable",
+    "decoupled_weight_decay",
+    "differentiable",
+    "eps",
+    "foreach",
+    "fused",
+    "lr",
+    "maximize",
+    "params",
+    "weight_decay"
+  ],
+  "optimizer_lr_group0": 0.0005,
+  "optimizer_weight_decay_group0": 1e-06,
+  "optimizer_state_entries": 176,
+  "tensor_subdicts": {
+    "predictor": {
+      "num_tensors": 176,
+      "total_params": 228835328,
+      "total_params_millions": 228.835,
+      "total_weight_bytes": 915341312,
+      "total_weight_mib": 872.938,
+      "dtype_counts": {
+        "torch.float32": 176
+      },
+      "inferred_architecture": {
+        "num_blocks": 12,
+        "block_indices_contiguous": true,
+        "has_action_proj": true,
+        "has_state_proj": false,
+        "has_extrinsics_proj": false,
+        "has_pos_embed": false,
+        "has_qkv_bias": true,
+        "has_qk_norm": false,
+        "has_rope_buffer": false,
+        "mlp_type": "unknown",
+        "predictor_hidden_dim": 1024,
+        "encoder_embed_dim": 1024,
+        "head_candidates_from_hidden_dim": [
+          {
+            "num_heads": 32,
+            "head_dim": 32
+          },
+          {
+            "num_heads": 16,
+            "head_dim": 64
+          },
+          {
+            "num_heads": 8,
+            "head_dim": 128
+          }
+        ],
+        "predictor_proj_out_dim": 1024,
+        "predictor_proj_in_dim": 1024,
+        "action_encoder": {
+          "weight_shape": [
+            1024,
+            7
+          ],
+          "bias_shape": [
+            1024
+          ],
+          "in_dim": 7,
+          "out_dim": 1024
+        },
+        "qkv_weight_shape": [
+          3072,
+          1024
+        ],
+        "attn_qkv_out_dim": 3072,
+        "attn_in_dim": 1024,
+        "mlp_fc1_shape": [
+          4096,
+          1024
+        ],
+        "mlp_ratio": 4.0
+      },
+      "param_breakdown": {
+        "action_encoder": 8192,
+        "blocks.attn": 50380800,
+        "blocks.mlp": 100724736,
+        "blocks.norms_other": 75620352,
+        "predictor_embed": 1049600,
+        "predictor_norm": 2048,
+        "predictor_proj": 1049600
+      },
+      "non_block_tensors": [
+        {
+          "key": "module.predictor_embed.weight",
+          "canonical_key": "predictor_embed.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1048576,
+          "bytes": 4194304
+        },
+        {
+          "key": "module.predictor_embed.bias",
+          "canonical_key": "predictor_embed.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.action_encoder.weight",
+          "canonical_key": "action_encoder.weight",
+          "shape": [
+            1024,
+            7
+          ],
+          "dtype": "torch.float32",
+          "numel": 7168,
+          "bytes": 28672
+        },
+        {
+          "key": "module.action_encoder.bias",
+          "canonical_key": "action_encoder.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_norm.weight",
+          "canonical_key": "predictor_norm.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_norm.bias",
+          "canonical_key": "predictor_norm.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_proj.weight",
+          "canonical_key": "predictor_proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1048576,
+          "bytes": 4194304
+        },
+        {
+          "key": "module.predictor_proj.bias",
+          "canonical_key": "predictor_proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        }
+      ],
+      "block0_tensors": [
+        {
+          "key": "module.predictor_blocks.0.norm1.weight",
+          "canonical_key": "predictor_blocks.0.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.norm1.bias",
+          "canonical_key": "predictor_blocks.0.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.qkv.weight",
+          "canonical_key": "predictor_blocks.0.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 3145728,
+          "bytes": 12582912
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.qkv.bias",
+          "canonical_key": "predictor_blocks.0.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32",
+          "numel": 3072,
+          "bytes": 12288
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.proj.weight",
+          "canonical_key": "predictor_blocks.0.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1048576,
+          "bytes": 4194304
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.proj.bias",
+          "canonical_key": "predictor_blocks.0.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.norm2.weight",
+          "canonical_key": "predictor_blocks.0.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.norm2.bias",
+          "canonical_key": "predictor_blocks.0.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc1.weight",
+          "canonical_key": "predictor_blocks.0.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 4194304,
+          "bytes": 16777216
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc1.bias",
+          "canonical_key": "predictor_blocks.0.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "numel": 4096,
+          "bytes": 16384
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc2.weight",
+          "canonical_key": "predictor_blocks.0.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "numel": 4194304,
+          "bytes": 16777216
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc2.bias",
+          "canonical_key": "predictor_blocks.0.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 1024,
+          "bytes": 4096
+        },
+        {
+          "key": "module.predictor_blocks.0.adaLN_modulation.1.weight",
+          "canonical_key": "predictor_blocks.0.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32",
+          "numel": 6291456,
+          "bytes": 25165824
+        },
+        {
+          "key": "module.predictor_blocks.0.adaLN_modulation.1.bias",
+          "canonical_key": "predictor_blocks.0.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32",
+          "numel": 6144,
+          "bytes": 24576
+        }
+      ],
+      "all_tensor_keys_shapes": [
+        {
+          "key": "module.predictor_embed.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_embed.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.action_encoder.weight",
+          "shape": [
+            1024,
+            7
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.action_encoder.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.0.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.1.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.2.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.3.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.4.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.5.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.6.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.7.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.8.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.9.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.10.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.norm1.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.norm1.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.attn.qkv.weight",
+          "shape": [
+            3072,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.attn.qkv.bias",
+          "shape": [
+            3072
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.attn.proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.attn.proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.norm2.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.norm2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.mlp.fc1.weight",
+          "shape": [
+            4096,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.mlp.fc1.bias",
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.mlp.fc2.weight",
+          "shape": [
+            1024,
+            4096
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.mlp.fc2.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.adaLN_modulation.1.weight",
+          "shape": [
+            6144,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_blocks.11.adaLN_modulation.1.bias",
+          "shape": [
+            6144
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_norm.weight",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_norm.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_proj.weight",
+          "shape": [
+            1024,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        {
+          "key": "module.predictor_proj.bias",
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        }
+      ]
+    }
+  },
+  "summary_note": "Checkpoint contains ONLY predictor weights (plus optimizer/scaler/epoch); frozen V-JEPA 2 ViT encoder weights are NOT stored in this tarball.",
+  "vjepa2_ac_droid_signature": {
+    "has_action_encoder": true,
+    "action_in_dim": 7,
+    "has_state_encoder": false,
+    "state_in_dim": null,
+    "has_extrinsics_encoder": false,
+    "extrinsics_in_dim": null,
+    "tokens_per_temporal_unit_if_16x16_grid": 257,
+    "is_jepa_wm_droid_match": false
+  }
+}
