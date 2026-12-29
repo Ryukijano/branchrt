@@ -4,9 +4,10 @@
 //! and leases are accounted in the ledger's `host_pinned_staging_bytes`
 //! bucket. `DeviceOnly` executions get [`BranchError::UnexpectedHostCopy`].
 
-use branchrt_core::{BranchError, ReservationId, TransferPolicy};
+use branchrt_core::{BranchError, EventId, MemoryLedger, ReservationId, TransferPolicy};
 
 use crate::backend::{Buffer, MemoryBackend};
+use crate::event::{EventBackend, EventStatus};
 
 /// One pinned staging lease.
 #[derive(Debug)]
@@ -16,6 +17,18 @@ pub struct StagingLease {
     /// Ledger reservation charged for this lease (set by the arena).
     pub reservation: Option<ReservationId>,
     buffer: Buffer,
+}
+
+/// A staging release gated on a completion event (Invariant M4).
+///
+/// The lease stays charged in `used_bytes`/`live_leases` and its ledger
+/// reservation stays in `PendingRelease` until the gate completes — mirroring
+/// the slab `begin_release`/`reclaim` handshake so `cudaMemcpyAsync` host
+/// staging cannot free buffers still in flight.
+#[derive(Debug)]
+struct PendingStagingRelease {
+    gate: EventId,
+    lease: StagingLease,
 }
 
 impl StagingLease {
@@ -41,6 +54,8 @@ pub struct PinnedStagingPool {
     capacity_bytes: usize,
     used_bytes: usize,
     live_leases: usize,
+    /// Gated releases whose completion event has not yet reported complete.
+    pending: Vec<PendingStagingRelease>,
 }
 
 impl PinnedStagingPool {
@@ -51,6 +66,7 @@ impl PinnedStagingPool {
             capacity_bytes,
             used_bytes: 0,
             live_leases: 0,
+            pending: Vec::new(),
         }
     }
 
@@ -115,6 +131,53 @@ impl PinnedStagingPool {
                 })?;
         self.live_leases = self.live_leases.saturating_sub(1);
         backend.free(lease.buffer)
+    }
+
+    /// Queues a staging release behind `gate` (Invariant M4).
+    ///
+    /// The lease stays charged in `used_bytes`/`live_leases` and its ledger
+    /// reservation stays in `PendingRelease` until the event completes; nothing
+    /// is freed here. The gate must be an event recorded after the lease's
+    /// last stream use — the caller (`Arena::begin_release_staging`) records
+    /// it on the issuing stream.
+    pub fn begin_release(&mut self, gate: EventId, lease: StagingLease) {
+        self.pending.push(PendingStagingRelease { gate, lease });
+    }
+
+    /// Number of gated releases still awaiting event completion.
+    #[must_use]
+    pub fn pending_len(&self) -> usize {
+        self.pending.len()
+    }
+
+    /// Reclaims every pending release whose gate reports complete.
+    ///
+    /// For each drained entry the ledger reservation is closed first
+    /// (`mark_reclaimed`), then pool counters drop and the buffer returns to
+    /// the backend — the same ordering `SlabPool::reclaim` uses. Returns the
+    /// number of leases actually reclaimed.
+    pub fn reclaim_ready<B: MemoryBackend, E: EventBackend>(
+        &mut self,
+        backend: &mut B,
+        events: &E,
+        ledger: &mut MemoryLedger,
+    ) -> Result<usize, BranchError> {
+        let mut reclaimed = 0;
+        let mut i = 0;
+        while i < self.pending.len() {
+            let (gate, resv) = (self.pending[i].gate, self.pending[i].lease.reservation);
+            if events.poll(gate)? != EventStatus::Complete {
+                i += 1;
+                continue;
+            }
+            let entry = self.pending.remove(i);
+            if let Some(resv) = resv {
+                ledger.mark_reclaimed(resv, gate)?;
+            }
+            self.release(backend, entry.lease)?;
+            reclaimed += 1;
+        }
+        Ok(reclaimed)
     }
 
     /// Sanity check used by zero-leak assertions.

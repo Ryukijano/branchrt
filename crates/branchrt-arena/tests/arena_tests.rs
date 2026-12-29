@@ -70,6 +70,7 @@ fn wrong_handle_kind_rejected() {
 fn frozen_prefix_denies_mutation() {
     let mut a = arena(1 << 20);
     let exec = ExecId::new(1);
+    let stream = StreamId::new(0);
     let slab = a.alloc_slab(exec, SlabRole::ImmutablePrefix, 256).unwrap();
     a.slab_bytes_mut(slab)
         .unwrap()
@@ -85,7 +86,9 @@ fn frozen_prefix_denies_mutation() {
     );
 
     // CoW clone produces a private mutable slab with identical bytes.
-    let dst = a.cow_clone_slab(exec, prefix.slab_handle()).unwrap();
+    let dst = a
+        .cow_clone_slab(exec, prefix.slab_handle(), stream)
+        .unwrap();
     a.slab_bytes_mut(dst).unwrap()[0] = 9;
     assert_eq!(a.slab_bytes(prefix.slab_handle()).unwrap()[0], 7);
     assert_eq!(a.slab_bytes(dst).unwrap()[0], 9);
@@ -220,11 +223,21 @@ fn staging_requires_explicit_policy_and_stays_bounded() {
     let policy = TransferPolicy::AllowStagedCopy { max_bytes: 32 };
     assert!(a.lease_staging(&policy, "dtoh", exec, 64).is_err());
 
-    // Within policy: lease accounted in HostPinnedStaging bucket.
+    // Within policy: lease accounted in HostPinnedStaging bucket, then release
+    // remains event-gated even on the synchronous CPU backend.
     let lease = a.lease_staging(&policy, "dtoh", exec, 16).unwrap();
     assert_eq!(a.ledger().active_buckets().host_pinned_staging_bytes, 16);
-    a.release_staging(stream, lease).unwrap();
+    let gate = a.release_staging(stream, lease).unwrap();
     assert_eq!(a.ledger().active_buckets().host_pinned_staging_bytes, 0);
+    assert_eq!(
+        a.ledger()
+            .pending_release_buckets()
+            .host_pinned_staging_bytes,
+        16
+    );
+    assert!(!a.staging().is_drained());
+    a.events_mut().complete(gate).unwrap();
+    assert_eq!(a.reclaim_staging_ready().unwrap(), 1);
     assert!(a.staging().is_drained());
 }
 

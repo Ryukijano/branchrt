@@ -22,11 +22,11 @@ pub mod arena;
 
 pub use arena::{Arena, ArenaConfig};
 pub use backend::{Buffer, CpuBackend, DeviceKind, MemoryBackend};
-pub use cow::{BlockKey, CowBlockTable};
+pub use cow::{new_release_queue, BlockKey, CowBlockTable, SlabReleaseQueue};
 pub use dlpack::{DlDeviceType, DlTensorSpec, DLPACK_FLAG_BITMASK_READ_ONLY};
 pub use event::{EventBackend, EventStatus, MockEventBackend};
 pub use handle::{ArenaHandle, HandleKind, HandleTable};
 pub use prefix::PrefixHandle;
 pub use ring::RingBuffer;
 pub use slab::{Slab, SlabPool, SlabRole};
-pub use staging::PinnedStagingPool;
+pub use staging::{PinnedStagingPool, StagingLease};

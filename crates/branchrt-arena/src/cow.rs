@@ -15,18 +15,36 @@
 //!   only for the atomic 1 → 0 transition;
 //! - `cow_rebind` detaches the table from the old slab and reports through
 //!   [`CowRebindOutcome::release`] whether that detach was the final reference;
-//! - dropping a table abandons its references and decrements their refcounts,
-//!   but cannot itself perform stream-ordered slab reclamation. Integrations
-//!   must explicitly drain final slabs through the arena before dropping state
-//!   ownership.
+//! - dropping a table abandons its references and decrements their refcounts.
+//!   A table cannot itself perform stream-ordered slab reclamation (the arena
+//!   owns the event backend), so when it carries a [`SlabReleaseQueue`] the
+//!   final `1 → 0` transition enqueues the slab for the owning arena to drain
+//!   event-gated; without a queue, integrations must still drain explicit
+//!   releases before dropping the final state object.
 
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU32, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use branchrt_core::{BranchError, DType};
 
 use crate::handle::ArenaHandle;
+
+/// Shared sink for slabs whose final table reference was released by `Drop`.
+///
+/// Dropping a table cannot run stream-ordered reclamation itself — the arena
+/// owns the event backend — so the final `1 → 0` transition pushes the slab
+/// handle here instead of leaking it silently. The arena drains the queue
+/// inside [`crate::arena::Arena::reclaim_ready`] /
+/// [`crate::arena::Arena::drain_release_queue`], beginning release behind a
+/// fresh completion event per slab (Invariant C3/M4).
+pub type SlabReleaseQueue = Arc<Mutex<Vec<ArenaHandle>>>;
+
+/// Creates an empty release queue for `with_release_queue`/`attach_release_queue`.
+#[must_use]
+pub fn new_release_queue() -> SlabReleaseQueue {
+    Arc::new(Mutex::new(Vec::new()))
+}
 
 /// Logical block identifier inside a [`CowBlockTable`]
 /// (e.g., `("kv", layer, kind)` flattened by the caller).
@@ -177,6 +195,9 @@ pub struct CowRebindOutcome {
 #[derive(Debug, Default)]
 pub struct CowBlockTable {
     blocks: BTreeMap<BlockKey, CowBlock>,
+    /// Sink for slabs orphaned by a dropped table; shared across the fork
+    /// lineage so the last surviving table reports each slab exactly once.
+    release_queue: Option<SlabReleaseQueue>,
 }
 
 impl CowBlockTable {
@@ -184,6 +205,26 @@ impl CowBlockTable {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Creates an empty table that enqueues final slabs on drop.
+    #[must_use]
+    pub fn with_release_queue(queue: SlabReleaseQueue) -> Self {
+        Self {
+            blocks: BTreeMap::new(),
+            release_queue: Some(queue),
+        }
+    }
+
+    /// Attaches (or replaces) the drop-time release queue.
+    pub fn set_release_queue(&mut self, queue: SlabReleaseQueue) {
+        self.release_queue = Some(queue);
+    }
+
+    /// The queue this table reports orphaned slabs to, if any.
+    #[must_use]
+    pub fn release_queue(&self) -> Option<SlabReleaseQueue> {
+        self.release_queue.clone()
     }
 
     /// Inserts a privately owned block (refcount 1).
@@ -243,7 +284,10 @@ impl CowBlockTable {
     /// the scheduler/state lifecycle layer.
     #[must_use]
     pub fn fork_shared(&self) -> Self {
-        let mut child = Self::new();
+        let mut child = Self {
+            blocks: BTreeMap::new(),
+            release_queue: self.release_queue.clone(),
+        };
         for (key, block) in &self.blocks {
             child.blocks.insert(key.clone(), block.forked());
         }
@@ -373,12 +417,17 @@ impl CowBlockTable {
 impl Drop for CowBlockTable {
     fn drop(&mut self) {
         // Abandoned table entries no longer own references. This keeps
-        // survivors' sharing decisions accurate, but a final abandoned slab
-        // cannot be stream-released here because the table does not own the
-        // arena/event backend. Integrations must drain explicit releases
-        // before dropping the final state object.
+        // survivors' sharing decisions accurate, and — when the table carries
+        // a release queue — each final (1 → 0) slab is reported for
+        // stream-ordered reclamation by the owning arena rather than leaked.
         for block in self.blocks.values() {
-            let _ = block.release_ref();
+            if let Ok(true) = block.release_ref() {
+                if let Some(queue) = &self.release_queue {
+                    if let Ok(mut pending) = queue.lock() {
+                        pending.push(block.slab);
+                    }
+                }
+            }
         }
     }
 }

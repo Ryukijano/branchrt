@@ -134,6 +134,37 @@ impl<T> HandleTable<T> {
         })
     }
 
+    /// Resolves two distinct handles to mutable references in one borrow.
+    ///
+    /// Needed for operations that read one live entry while writing another
+    /// (e.g., stream-ordered slab-to-slab copies); same-handle pairs are
+    /// rejected rather than aliasing two `&mut`s to one slot.
+    pub fn get2_mut(
+        &mut self,
+        a: ArenaHandle,
+        b: ArenaHandle,
+    ) -> Result<(&mut T, &mut T), BranchError> {
+        if a == b {
+            return Err(BranchError::InvalidConfig {
+                detail: "handle pair must be distinct".to_string(),
+            });
+        }
+        self.check(a)?;
+        self.check(b)?;
+        let (i, j) = (a.slot as usize, b.slot as usize);
+        let (lo, hi, a_is_lo) = if i < j { (i, j, true) } else { (j, i, false) };
+        let (head, tail) = self.slots.split_at_mut(hi);
+        // `check` above guarantees both slots hold live values with matching
+        // generations; a missing value here is impossible in a single thread.
+        let lo_val = head[lo].value.as_mut().expect("checked slot is live");
+        let hi_val = tail[0].value.as_mut().expect("checked slot is live");
+        Ok(if a_is_lo {
+            (lo_val, hi_val)
+        } else {
+            (hi_val, lo_val)
+        })
+    }
+
     /// Removes the entry, returning it; the slot generation is bumped on reuse.
     pub fn remove(&mut self, handle: ArenaHandle) -> Result<T, BranchError> {
         self.check(handle)?;

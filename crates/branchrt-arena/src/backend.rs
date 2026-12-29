@@ -6,7 +6,7 @@
 //! feature will add a `cuMemCreate`/pool-backed backend without changing the
 //! arena logic.
 
-use branchrt_core::BranchError;
+use branchrt_core::{BranchError, StreamId};
 
 /// Memory domain a buffer lives in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -58,6 +58,18 @@ pub trait MemoryBackend {
     /// Called only after all gating events completed (Invariant C3); backends
     /// with deferred destruction handle ordering internally.
     fn free(&mut self, buffer: Buffer) -> Result<(), BranchError>;
+    /// Copies `src` into `dst` inside the device domain (Invariant H1).
+    ///
+    /// The copy is stream-ordered: callers record a completion event on
+    /// `stream` afterwards and must not free `src` before it completes. The
+    /// CPU backend performs the copy synchronously; a CUDA backend queues
+    /// `cudaMemcpyAsync` on the resolved stream without a host round-trip.
+    fn copy_device_to_device(
+        &mut self,
+        src: &Buffer,
+        dst: &mut Buffer,
+        stream: StreamId,
+    ) -> Result<(), BranchError>;
     /// Human-readable backend name for manifests.
     fn name(&self) -> &'static str;
 }
@@ -139,6 +151,29 @@ impl MemoryBackend for CpuBackend {
         Ok(())
     }
 
+    fn copy_device_to_device(
+        &mut self,
+        src: &Buffer,
+        dst: &mut Buffer,
+        _stream: StreamId,
+    ) -> Result<(), BranchError> {
+        if src.kind != DeviceKind::Device || dst.kind != DeviceKind::Device {
+            return Err(BranchError::InvalidConfig {
+                detail: "copy_device_to_device requires device-domain buffers".into(),
+            });
+        }
+        if src.bytes != dst.bytes {
+            return Err(BranchError::ShapeOrStrideMismatch {
+                detail: format!(
+                    "device copy size mismatch: src {} B, dst {} B",
+                    src.bytes, dst.bytes
+                ),
+            });
+        }
+        dst.data.copy_from_slice(&src.data);
+        Ok(())
+    }
+
     fn name(&self) -> &'static str {
         "cpu"
     }
@@ -160,6 +195,26 @@ pub enum CudaAllocationPolicy {
     ForceDiscreteVmm,
     /// Force unified managed memory (`cudaMallocManaged` + optional read-mostly advice).
     ForceIntegratedManaged,
+}
+
+#[cfg(feature = "cuda")]
+impl CudaAllocationPolicy {
+    /// Resolves the forced policies to `branchrt-cuda-sys`'s
+    /// [`branchrt_cuda_sys::AllocationStrategy`].
+    ///
+    /// `AutoHardwareDispatch` returns `None`: the concrete choice requires
+    /// the live `cudaDevAttrIntegrated` device query at backend construction,
+    /// which a const mapping cannot express.
+    #[must_use]
+    pub const fn forced_strategy(self) -> Option<branchrt_cuda_sys::AllocationStrategy> {
+        match self {
+            Self::ForceDiscreteVmm => Some(branchrt_cuda_sys::AllocationStrategy::DiscreteVmm),
+            Self::ForceIntegratedManaged => {
+                Some(branchrt_cuda_sys::AllocationStrategy::IntegratedManaged)
+            }
+            Self::AutoHardwareDispatch => None,
+        }
+    }
 }
 
 /// Configuration for a CUDA-backed arena backend.
@@ -188,14 +243,13 @@ impl Default for CudaBackendConfig {
     }
 }
 
-/// Stub returned when CUDA buffers are requested without wiring the optional
-/// `branchrt-cuda-sys` dependency in `Cargo.toml`.
+/// Stub returned when CUDA buffers are requested.
 ///
-/// To enable real GB10/discrete CUDA execution while preserving
-/// `unsafe_code = "forbid"` in `branchrt-arena`, wire
-/// `cuda = ["dep:branchrt-cuda-sys"]` in `branchrt-arena/Cargo.toml` and add
-/// `crates/branchrt-cuda-sys` to the root workspace (see
-/// `reports/gate1a/STATUS.md`).
+/// `branchrt-cuda-sys` is already linked through the `cuda` feature flag, so
+/// the real backend can consume `CudaStream`/`CudaEvent`/`RetirementRing`
+/// here without touching `unsafe_code = "forbid"` in this crate. The safe
+/// surface lands separately; until then every method fails closed with
+/// `BackendUnavailable` rather than pretending a device path exists.
 #[cfg(feature = "cuda")]
 #[derive(Debug, Default)]
 pub struct CudaBackend {
@@ -221,6 +275,14 @@ impl CudaBackend {
     pub const fn config(&self) -> CudaBackendConfig {
         self.config
     }
+
+    /// `true` when `branchrt-cuda-sys` was compiled against a real CUDA
+    /// toolchain (`cfg(has_cuda)` set by its build script). `false` means the
+    /// FFI leaf is present but built as the unavailable stub.
+    #[must_use]
+    pub fn cuda_sys_linked(&self) -> bool {
+        branchrt_cuda_sys::has_cuda_backend()
+    }
 }
 
 #[cfg(feature = "cuda")]
@@ -240,6 +302,18 @@ impl MemoryBackend for CudaBackend {
     }
 
     fn free(&mut self, _buffer: Buffer) -> Result<(), BranchError> {
+        Err(BranchError::BackendUnavailable {
+            backend: "cuda".into(),
+            fallback: Some("cpu".into()),
+        })
+    }
+
+    fn copy_device_to_device(
+        &mut self,
+        _src: &Buffer,
+        _dst: &mut Buffer,
+        _stream: StreamId,
+    ) -> Result<(), BranchError> {
         Err(BranchError::BackendUnavailable {
             backend: "cuda".into(),
             fallback: Some("cpu".into()),

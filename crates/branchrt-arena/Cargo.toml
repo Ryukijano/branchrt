@@ -6,17 +6,19 @@ edition = "2021"
 license = "Apache-2.0 OR MIT"
 rust-version = "1.89"
 
-# Standalone workspace root: the parent workspace does not yet list this crate
-# as a member, and root Cargo.toml is not editable from this slice.
-
 [dependencies]
 branchrt-core = { path = "../branchrt-core" }
+# Optional CUDA FFI leaf: all `unsafe` stays inside `branchrt-cuda-sys`, so the
+# `unsafe_code = "forbid"` lint below is preserved while CUDA async primitives
+# (streams, events, retirement, allocation) link through the feature flag.
+branchrt-cuda-sys = { path = "../branchrt-cuda-sys", optional = true }
 
 [features]
 default = []
-# Real CUDA driver wiring lands with v0.2; the `cuda` feature exposes only the
-# backend selector stubs so builds never require a CUDA toolchain.
-cuda = []
+# Compiles/links the `branchrt-cuda-sys` primitives behind the feature flag.
+# The C shim still only builds when `branchrt-cuda-sys/cuda` is enabled on a
+# CUDA host, so this feature alone never requires a CUDA toolchain.
+cuda = ["dep:branchrt-cuda-sys"]
 
 [lints.rust]
 unsafe_code = "forbid"

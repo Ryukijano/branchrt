@@ -297,6 +297,46 @@ fn engine_fail_closed_paths() {
     ));
 }
 
+/// Hook that never reports completion — proves `EngineInner` drives
+/// reclamation through its configured gate, not a hardcoded instant drain.
+struct EventNeverReady;
+impl branchrt_sched::executor::ReclaimHook for EventNeverReady {
+    fn event_complete(&mut self, _e: branchrt_core::EventId) -> bool {
+        false
+    }
+}
+
+#[test]
+fn engine_inner_honors_configured_reclaim_hook() {
+    let adapter = MockAdapterFactory::default().build("mock-v0").unwrap();
+    let mut eng = EngineInner::with_reclaim_hook(adapter, ledger(), Box::new(EventNeverReady));
+    let res = eng
+        .execute(&request(4, 2), &eng.new_token())
+        .expect("execute");
+    assert_eq!(res.status, ExecutionStatus::Completed);
+    // The never-ready hook must leave bytes in PendingRelease — if the engine
+    // still hardcoded instant drain, zero_leak would wrongly report true.
+    assert!(!res.zero_leak);
+    let pending_after_first = eng.ledger().pending_release_buckets();
+    assert_ne!(
+        pending_after_first,
+        branchrt_core::ledger::MemoryBuckets::zero()
+    );
+
+    // Swapping the gate mid-life takes effect on the next execution: exec2's
+    // own releases reclaim instantly under EventReadyNow, so pending bytes do
+    // not grow — only exec1's leftovers remain charged (Invariant M4: stale
+    // pending reservations keep their guarding events; nothing re-polls them
+    // inside a later execute).
+    eng.set_reclaim_hook(Box::new(branchrt_sched::EventReadyNow));
+    let res2 = eng
+        .execute(&request(4, 2), &eng.new_token())
+        .expect("execute");
+    assert_eq!(res2.status, ExecutionStatus::Completed);
+    assert_eq!(eng.ledger().pending_release_buckets(), pending_after_first);
+    assert!(!res2.zero_leak);
+}
+
 #[test]
 fn adapter_factory_seam_is_generic() {
     // The engine is parameterized over the adapter type — a Python callback

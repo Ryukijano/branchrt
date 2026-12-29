@@ -6,9 +6,12 @@ members = [
     "crates/branchrt-sched",
     "crates/branchrt-mcp",
     "crates/branchrt-py",
+    "crates/branchrt-cuda-sys",
 ]
 # `crates/branchrt-kernels` stays intentionally excluded from workspace members
 # so Windows and Spark build cleanly without CUDA Rust toolchain coupling.
+# `branchrt-cuda-sys` is a member but builds as a safe unavailable stub unless
+# its `cuda` feature is enabled on a host with CUDA headers — no coupling.
 
 [workspace.package]
 version = "0.1.0"

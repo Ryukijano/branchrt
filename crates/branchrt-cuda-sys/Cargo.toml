@@ -7,8 +7,8 @@ license = "Apache-2.0 OR MIT"
 rust-version = "1.89"
 links = "branchrt_cuda_shim"
 
-# Standalone leaf crate so root Cargo.toml stays untouched until coordinator integration.
-[workspace]
+# Member of the root workspace (wired for T3/F10); without `--features cuda`
+# the build script compiles no C and the crate works as an unavailable stub.
 
 [features]
 default = []

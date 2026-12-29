@@ -30,13 +30,21 @@ use crate::trace::{Clock, TraceLog};
 ///
 /// Production implementations wrap `cudaEventQuery`; tests inject
 /// [`EventReadyNow`] (instant drain) or `EventNeverReady` (verify that bytes
-/// stay in `pending_release` — Invariant M4).
-pub trait ReclaimHook {
+/// stay in `pending_release` — Invariant M4). `Send` is required so an engine
+/// may own its hook behind a mutex or across async boundaries.
+pub trait ReclaimHook: Send {
     /// Returns `true` once `event` has completed on its stream.
     fn event_complete(&mut self, event: EventId) -> bool;
 }
 
 /// Reclaim hook whose events complete immediately (synchronous execution).
+///
+/// **Mock/test utility** — correct only for adapters whose device work is
+/// synchronous by construction (the mock/CPU backend). Production engines
+/// must inject a real poller via [`Engine::with_reclaim_hook`],
+/// [`Engine::set_reclaim_hook`], or the `reclaim` argument of
+/// [`Engine::execute`]; wiring real CUDA streams to `EventReadyNow` would free
+/// buffers while kernels are still in flight.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct EventReadyNow;
 
@@ -136,6 +144,9 @@ pub struct Engine<A: WorldModelAdapter> {
     next_event: u64,
     tokens: BTreeMap<ExecId, CancellationToken>,
     baseline: MemoryBuckets,
+    /// Engine-owned reclamation hook for [`Self::execute_managed`]; `None`
+    /// leaves each call's gating to the `reclaim` argument.
+    reclaim_hook: Option<Box<dyn ReclaimHook>>,
 }
 
 impl<A: WorldModelAdapter> Engine<A> {
@@ -151,7 +162,29 @@ impl<A: WorldModelAdapter> Engine<A> {
             next_event: 1,
             tokens: BTreeMap::new(),
             baseline: MemoryBuckets::zero(),
+            reclaim_hook: None,
         }
+    }
+
+    /// Creates an engine that owns `hook` for [`Self::execute_managed`].
+    ///
+    /// This is the production construction: reclamation policy is a property
+    /// of the engine's deployment (e.g., a `cudaEventQuery` bridge), not a
+    /// detail each call site should choose.
+    pub fn with_reclaim_hook(
+        adapter: A,
+        config: EngineConfig,
+        clock: Box<dyn Clock>,
+        hook: Box<dyn ReclaimHook>,
+    ) -> Self {
+        let mut engine = Self::new(adapter, config, clock);
+        engine.reclaim_hook = Some(hook);
+        engine
+    }
+
+    /// Installs (or replaces) the engine-owned reclamation hook.
+    pub fn set_reclaim_hook(&mut self, hook: Box<dyn ReclaimHook>) {
+        self.reclaim_hook = Some(hook);
     }
 
     /// Immutable adapter reference.
@@ -413,6 +446,33 @@ impl<A: WorldModelAdapter> Engine<A> {
             (_, Some(e)) => Err(e),
             (None, None) => unreachable!("run_chunks returns result or error"),
         }
+    }
+
+    /// Executes using the engine-owned [`ReclaimHook`] (production path).
+    ///
+    /// Identical to [`Self::execute`] except the event gate comes from the
+    /// engine's configured hook rather than a per-call argument — reclamation
+    /// policy is a deployment property. Fails closed when no hook is
+    /// configured; [`EventReadyNow`] is never silently substituted.
+    pub fn execute_managed(
+        &mut self,
+        req: &ExecutionRequest,
+        token: &CancellationToken,
+    ) -> Result<ExecutionResult<A::StateMeta>, BranchError> {
+        let mut hook = match self.reclaim_hook.take() {
+            Some(h) => h,
+            None => {
+                return Err(BranchError::InvalidConfig {
+                    detail: "engine has no reclaim hook; construct with \
+                             with_reclaim_hook/set_reclaim_hook or call \
+                             execute(.., &mut hook) explicitly"
+                        .to_string(),
+                });
+            }
+        };
+        let out = self.execute(req, token, &mut *hook);
+        self.reclaim_hook = Some(hook);
+        out
     }
 
     /// Inner loop: fork, step each chunk through the horizon, then score it.

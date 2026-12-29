@@ -13,10 +13,15 @@ name = "branchrt-arena"
 version = "0.1.0"
 dependencies = [
  "branchrt-core",
+ "branchrt-cuda-sys",
 ]
 
 [[package]]
 name = "branchrt-core"
+version = "0.1.0"
+
+[[package]]
+name = "branchrt-cuda-sys"
 version = "0.1.0"
 
 [[package]]

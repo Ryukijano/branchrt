@@ -21,7 +21,7 @@ use branchrt_core::ids::{ExecId, ModelId, StateHandle};
 use branchrt_core::ledger::MemoryLedgerConfig;
 use branchrt_core::{AdapterCapabilities, BranchError, OpaqueStateRef, StepContext};
 use branchrt_sched::executor::{
-    Engine, EngineConfig, EventReadyNow, ExecutionRequest, ExecutionResult,
+    Engine, EngineConfig, EventReadyNow, ExecutionRequest, ExecutionResult, ReclaimHook,
 };
 use branchrt_sched::mock::MockAdapter;
 use branchrt_sched::{CancelMode, CancellationToken, LogicalClock};
@@ -79,12 +79,35 @@ pub struct EngineInner<A: branchrt_core::WorldModelAdapter> {
     /// Count of `execute` calls issued; mirrors `engine`'s internal
     /// `next_exec` counter, which starts at 1 and increments once per call.
     issued_execs: u64,
+    /// Reclamation event gate applied to every execution (Invariant M4).
+    reclaim: Box<dyn ReclaimHook>,
 }
 
 impl<A: branchrt_core::WorldModelAdapter> EngineInner<A> {
     /// Creates an engine around `adapter` with the given ledger budget.
+    ///
+    /// **Explicit CPU/mock construction**: reclamation gates on
+    /// [`EventReadyNow`], which is correct only while the bound adapter's work
+    /// is synchronous by construction (e.g., [`MockAdapter`]). Engines driving
+    /// asynchronous device work must be built with
+    /// [`Self::with_reclaim_hook`] instead so `PendingRelease` bytes drain on
+    /// real event completion (audit F10d).
     #[must_use]
     pub fn new(adapter: A, ledger: MemoryLedgerConfig) -> Self {
+        Self::with_reclaim_hook(adapter, ledger, Box::new(EventReadyNow))
+    }
+
+    /// Creates an engine whose executions reclaim through `hook`.
+    ///
+    /// This is the production construction: the hook is the engine's bridge
+    /// to real completion events (`cudaEventQuery` semantics), injected at
+    /// build time so no call site can silently hardcode instant drain.
+    #[must_use]
+    pub fn with_reclaim_hook(
+        adapter: A,
+        ledger: MemoryLedgerConfig,
+        hook: Box<dyn ReclaimHook>,
+    ) -> Self {
         Self {
             engine: Engine::new(
                 adapter,
@@ -97,7 +120,23 @@ impl<A: branchrt_core::WorldModelAdapter> EngineInner<A> {
             states: HandleRegistry::new(),
             tokens: BTreeMap::new(),
             issued_execs: 0,
+            reclaim: hook,
         }
+    }
+
+    /// Installs (or replaces) the reclamation event gate.
+    ///
+    /// Takes effect on the next [`Self::execute`]; reservations already in
+    /// `PendingRelease` keep their recorded event ids (Invariant M4 — bytes
+    /// stay charged until *their* guarding event completes).
+    pub fn set_reclaim_hook(&mut self, hook: Box<dyn ReclaimHook>) {
+        self.reclaim = hook;
+    }
+
+    /// Immutable ledger view (admission + pending-release diagnostics).
+    #[must_use]
+    pub fn ledger(&self) -> &branchrt_core::ledger::MemoryLedger {
+        self.engine.ledger()
     }
 
     /// Static capability manifest of the bound adapter.
@@ -192,7 +231,7 @@ impl<A: branchrt_core::WorldModelAdapter> EngineInner<A> {
     ) -> Result<ExecutionResult<A::StateMeta>, BranchError> {
         let predicted = self.next_exec_id();
         self.tokens.insert(predicted, token.clone());
-        let result = self.engine.execute(req, token, &mut EventReadyNow);
+        let result = self.engine.execute(req, token, &mut *self.reclaim);
         self.issued_execs += 1;
         // Execution is terminal: drop our token copy so `cancel` reports
         // `false` for finished ids (engine removes its own copy too).

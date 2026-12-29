@@ -39,8 +39,11 @@ fn reclaim_now(
     stream: StreamId,
     slab: ArenaHandle,
 ) {
-    let gate = arena.release_slab(slab, stream).unwrap();
-    arena.events_mut().complete(gate).unwrap();
+    arena.release_slab(slab, stream).unwrap();
+    // Drain all recorded events: CoW clones stamp the copy event on both the
+    // source and destination slabs' last_use, so every consumer record must
+    // complete for reclamation to proceed (Invariant C3).
+    arena.events_mut().complete_all();
     assert!(arena.reclaim_ready(slab).unwrap());
 }
 
@@ -72,7 +75,7 @@ fn multi_fork_write_release_reclaims_every_slab_exactly_once() {
 
     // Writing branch_a copies into a private slab and detaches exactly one
     // reference to the shared slab; it is not yet the final reference.
-    let private = arena.cow_clone_slab(exec, shared).unwrap();
+    let private = arena.cow_clone_slab(exec, shared, stream).unwrap();
     let outcome = branch_a.cow_rebind(&key, private, DType::F16).unwrap();
     assert_eq!(outcome.old_slab, shared);
     assert_eq!(outcome.release, None);

@@ -54,8 +54,36 @@ impl Slab {
     }
 
     /// Records a consumer event that must complete before reclamation.
-    pub fn record_use(&mut self, stream: StreamId, event: EventId) {
+    ///
+    /// Prunes already-complete records first so `last_use` stays bounded by
+    /// in-flight consumers only (audit F10e) rather than growing for the
+    /// session's lifetime.
+    pub fn record_use<E: EventBackend>(
+        &mut self,
+        stream: StreamId,
+        event: EventId,
+        events: &E,
+    ) -> Result<(), BranchError> {
+        self.prune_complete(events)?;
         self.last_use.push((stream, event));
+        Ok(())
+    }
+
+    /// Drops `last_use` records whose events report complete.
+    ///
+    /// Poll failures propagate rather than being swallowed: an unknown or
+    /// unpollable event must keep gating reclamation, never silently widen a
+    /// free-window (Invariant C3). Returns the number of records removed.
+    pub fn prune_complete<E: EventBackend>(&mut self, events: &E) -> Result<usize, BranchError> {
+        let mut keep = Vec::with_capacity(self.last_use.len());
+        for pair in &self.last_use {
+            if events.poll(pair.1)? == EventStatus::Pending {
+                keep.push(*pair);
+            }
+        }
+        let pruned = self.last_use.len() - keep.len();
+        self.last_use = keep;
+        Ok(pruned)
     }
 }
 
@@ -102,6 +130,15 @@ impl SlabPool {
     /// Mutable access via generational handle.
     pub fn get_mut(&mut self, handle: ArenaHandle) -> Result<&mut Slab, BranchError> {
         self.slabs.get_mut(handle)
+    }
+
+    /// Two distinct slabs mutably borrowed together (e.g., copy src + dst).
+    pub fn get2_mut(
+        &mut self,
+        a: ArenaHandle,
+        b: ArenaHandle,
+    ) -> Result<(&mut Slab, &mut Slab), BranchError> {
+        self.slabs.get2_mut(a, b)
     }
 
     /// Number of live slabs.
@@ -152,13 +189,16 @@ impl SlabPool {
         E: EventBackend,
     {
         let (last_use_empty_complete, gate) = {
-            let slab = self.slabs.get(handle)?;
+            let slab = self.slabs.get_mut(handle)?;
             let gate = slab.release_event.ok_or(BranchError::InvalidConfig {
                 detail: format!("slab {} has no pending release", slab.id),
             })?;
             if events.poll(gate)? != EventStatus::Complete {
                 return Ok(false);
             }
+            // Drop records proven complete so long-running sessions keep
+            // `last_use` bounded (audit F10e); remaining entries still gate.
+            slab.prune_complete(events)?;
             (all_complete(events, &slab.last_use)?, gate)
         };
         if !last_use_empty_complete {
