@@ -93,11 +93,14 @@ def test_sync_sources_check_passes_byte_identical():
 
 
 def test_torch_binding_uses_dynamic_namespace_and_covers_all_c_symbols():
-    reg_h = (PKG_DIR / "torch-ext" / "registration.h").read_text(encoding="utf-8")
-    assert "#define TORCH_LIBRARY_EXPAND(" in reg_h
-    assert "#define REGISTER_EXTENSION(" in reg_h
+    # `huggingface/kernels` kernel-builder generates `torch-ext/registration.h`
+    # itself and fails if a checked-in copy already exists.
+    assert not (PKG_DIR / "torch-ext" / "registration.h").exists()
+    manifest_data = tomllib.loads((PKG_DIR / "build.toml").read_text(encoding="utf-8"))
+    assert "torch-ext/registration.h" not in manifest_data["torch"]["src"]
 
     binding = (PKG_DIR / "torch-ext" / "torch_binding.cpp").read_text(encoding="utf-8")
+    assert '#include "registration.h"' in binding
     assert "TORCH_LIBRARY_EXPAND(TORCH_EXTENSION_NAME, ops)" in binding
     assert "REGISTER_EXTENSION(TORCH_EXTENSION_NAME)" in binding
     assert "TORCH_LIBRARY(branchrt" not in binding

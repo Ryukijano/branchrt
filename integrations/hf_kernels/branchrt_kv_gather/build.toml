@@ -19,7 +19,6 @@ repo-id = "Ryukijano/branchrt-kv-gather"
 
 [torch]
 src = [
-  "torch-ext/registration.h",
   "torch-ext/torch_binding.h",
   "torch-ext/torch_binding.cpp",
 ]
