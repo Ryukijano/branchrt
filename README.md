@@ -4,7 +4,7 @@ BranchRT is a Rust execution engine plus a set of standalone CUDA kernels for **
 
 **Status: v0.3 — correctness evidence on three GPU architectures; performance claims are scoped by architecture and benchmark validity.** Correctness, memory-safety, and steady-state bandwidth evidence below is reproduced from archived JSON/logs in `reports/`; invalid or incomplete baselines are explicitly marked rather than promoted.
 
-## Evidence summary (corrected 2026-12-28)
+## Evidence summary (corrected 2026-12-29)
 
 All performance numbers are steady-state medians. Correctness gates use randomized + edge-case parity vs. a PyTorch reference. Sanitizer coverage is **not uniform across kernels or GPUs**, so the matrix below states the exact kernel/architecture/tool coverage. `torch.compile` comparisons are claimed only where the baseline itself is valid.
 
@@ -24,14 +24,16 @@ All performance numbers are steady-state medians. Correctness gates use randomiz
 
 The GB10 axial-RoPE sanitizer logs predate a no-op `[[maybe_unused]]` warning cleanup; the kernel body was unchanged. The K1 Rust `cuda-oxide` track has all-four-tool GB10 sanitizer evidence only for its selftest subset, not the full CUDA C++ 38-check parity suite.
 
-### Performance vs. `torch.compile` (Aire L40S, jobs 10234184 & 10267615)
+### Performance vs. `torch.compile` (DGX Spark GB10 / Aire L40S)
 
 | Workload | `torch.compile` | BranchRT CUDA | Result |
 |---|---:|---:|---|
-| K1 contiguous quant (1B/22M shapes) | 672–682 GB/s | **702–710 GB/s** | **1.04× faster** |
-| K1 dequant | 651–654 GB/s | **670–689 GB/s** | **1.03–1.06× faster** |
-| K1 separate-layer pointer-table quant | 707.8 GB/s | 706.5 GB/s | **0.998× — parity** |
-| K2 trajectory-risk reduction (job `10267615`, fair `fp16` input) | **3.434 ms** (~744 GB/s) | 3.820 ms, 669 GB/s | **0.899× — `torch.compile` is ~10% faster** |
+| K1 contiguous quant (1B/22M shapes, GB10 `f293f92`) | 2.528–3.068 ms | **2.474–2.974 ms** (`241.25–241.74 GB/s`) | **1.02–1.03× faster** vs `torch.compile` |
+| K1 contiguous quant (1B/22M shapes, L40S) | 672–682 GB/s | **702–710 GB/s** | **1.04× faster** |
+| K1 dequant (L40S) | 651–654 GB/s | **670–689 GB/s** | **1.03–1.06× faster** |
+| K1 separate-layer pointer-table quant (L40S) | 707.8 GB/s | 706.5 GB/s | **0.998× — parity** |
+| K2 trajectory-risk reduction (GB10 `f293f92`, fair `fp16` input) | **10.109 ms** (`10.125 ms` BranchRT, `252.42 GB/s`) | **14.86×** vs eager (`150.481 ms`) | **0.998× — parity** vs `torch.compile` |
+| K2 trajectory-risk reduction (L40S job `10267615`, fair `fp16` input) | **3.434 ms** (~744 GB/s) | 3.820 ms, 669 GB/s | **0.899× — `torch.compile` is ~10% faster** |
 
 Job `10267615` re-ran K2 with the fixed `fair_fp16_input_cast_inside_timed_callable_v1` harness (matching `fp16` external inputs, `gamma=0.9`, `valid_len`, `step_dist`, `warmup=5, iters=20`) and zero `nvcc` warnings after dead-code cleanup. Eager `fp16`-input took `50.281 ms` (`13.16×`), confirming eager is the wrong baseline: Inductor beats the current scalar K2 CUDA kernel (`3.434 ms` vs `3.820 ms`). The archived pre-fix `1.80×` claim is retired. On the same job, hoisted-pointer RoPE (`hoisted_device_pointer_tables_v1`) measured **`4.021 ms` / `686.75 GB/s`** (up from `4.095 ms` / `674.4 GB/s`; remaining headroom is inside the scalar kernel). Raw artifacts: `reports/crossarch/aire-l40s-fair-20261228/`.
 
@@ -81,7 +83,7 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 | `reports/` | Archived benchmark JSON, sanitizer logs, cross-architecture evidence |
 | `BRANCHRT_WRITEUP.md` | Full engineering narrative write-up |
 
-Workspace: **63 tests passing**, `clippy -D warnings` clean, `cargo fmt --check` clean (verified on DGX Spark, rustc 1.95).
+Workspace: **96 tests passing** (`branchrt-arena`, `branchrt-core`, `branchrt-cuda-sys`, `branchrt-mcp`, `branchrt-py`, `branchrt-sched`), `clippy -D warnings` clean, `cargo fmt --check` clean (verified on DGX Spark, rustc 1.95).
 
 ## Why this exists
 
