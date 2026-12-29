@@ -1,0 +1,105 @@
+{
+  "version": "branchrt-k2-fallback 0.1.0 (cuda-13.0)",
+  "checks": [
+    {
+      "name": "l1_float32",
+      "pass": true,
+      "detail": "score_max=1.192e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float32",
+      "pass": true,
+      "detail": "score_max=4.768e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_float32",
+      "pass": true,
+      "detail": "score_max=5.960e-08 step_max=2.980e-08"
+    },
+    {
+      "name": "l1_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_float16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=7.451e-09"
+    },
+    {
+      "name": "l1_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.490e-08"
+    },
+    {
+      "name": "masked_nan_ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid_nan_propagates",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130",
+  "bench": {
+    "B": 256,
+    "T": 5,
+    "V": 2,
+    "P": 300,
+    "D": 1664,
+    "dtype": "float16",
+    "benchmark_schema": "fair_fp16_input_cast_inside_timed_callable_v1",
+    "warmup": 5,
+    "iters": 20,
+    "median_ms": 10.125408172607422,
+    "min_ms": 10.052800178527832,
+    "max_ms": 10.7326078414917,
+    "eager_median_ms": 150.48095703125,
+    "eager_min_ms": 148.5477752685547,
+    "eager_max_ms": 154.8574981689453,
+    "speedup": 14.861717618293232,
+    "speedup_definition": "fair fp16-input eager_median_ms / branchrt_median_ms",
+    "torchcompile_median_ms": 10.10913610458374,
+    "torchcompile_min_ms": 10.094655990600586,
+    "torchcompile_max_ms": 10.633472442626953,
+    "speedup_vs_torch_compile": 0.9983929469561826,
+    "speedup_vs_torch_compile_definition": "fair fp16-input torchcompile_median_ms / branchrt_median_ms",
+    "baseline_input_dtype": "float16",
+    "input_tensor_bytes_equal_for_all_timed_paths": true,
+    "unique_input_tensor_bytes": 2557901832,
+    "input_traffic_note": "Equality applies to external input tensor dtypes/unique bytes. Eager still materializes fp32 intermediates; torch.compile may fuse them.",
+    "baseline_semantics": {
+      "casts_inside_timed_callable": true,
+      "includes_gamma": true,
+      "uses_valid_len": true,
+      "writes_step_dist": true,
+      "metric": "l1",
+      "gamma": 0.9,
+      "benchmark_valid_len": "all_T_full_horizon"
+    },
+    "legacy_unfair_comparison_notice": "Archived pre-fix K2 eager/torch.compile comparisons are invalid and not comparable: they pre-materialized fp32 z/goal outside the timed region, omitted gamma/valid_len/step_dist semantics, and used non-uniform warmup/iteration counts.",
+    "rw_gb": 2.555904,
+    "rw_gb_definition": "legacy effective-bandwidth metric counting only one fp16 z input stream, not total kernel or baseline traffic",
+    "eff_gbps": 252.4247868757099
+  }
+}

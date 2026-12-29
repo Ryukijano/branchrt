@@ -66,3 +66,13 @@ Raw logs: `reports/logs/k2_{memcheck,racecheck,initcheck,synccheck}.log`
   peak observed well below that + eager fp32 transient).
 - cutile-rs unblock conditions: CUDA toolkit ≥ 13.2 (tileiras) or a Nix
   `kernel-builder` environment on the CUDA ≥ 13.2 host.
+
+
+## 2026-12-29 UTC Update — Task T5 Vectorized K2 Trajectory Risk (GB10 Verified)
+
+- **Kernel changes (`crates/branchrt-kernels/traj-risk-rs/cuda/traj_risk_reduce.cu`):** Templated dtype+metric, `FastDiv32`, 16-byte `uint4`/`float4` vectorized loads with alignment+divisibility guard, warp/block reduction (`block_sum` for `METRIC_COS`), parallelized `k_combine` across `V <= 32`, and `__CUDACC_VER_*` dynamic version tag. `nvcc -O3 -arch=sm_121a -lineinfo -Xptxas=-v` reports `0` spills (`40–56` regs).
+- **Spark GB10 fair verification (`reports/k2/gb10_k2_vec_fair_b256.json`, `fair_fp16_input_cast_inside_timed_callable_v1`, `B=256, T=5, V=2, P=300, D=1664`, `float16` `l1`, warmup=5, iters=20):**
+  - Parity: **11/11 PASS**
+  - Performance: **`10.125 ms` median (`10.053 ms` min) / `252.42 GB/s`** vs eager `150.481 ms` (**`14.86×`**) and vs `torch.compile` `10.109 ms` (**`0.998×`** parity; up from pre-T5 `65.32 GB/s`)
+  - Compute Sanitizer (4/4): **6/6 compact PASS** with `0 errors / 0 hazards` (`reports/k2/logs/gb10_k2_vec_{memcheck,racecheck,initcheck,synccheck}.log`).
+- **Cluster re-runs:** Aire L40S (`10267615` holds pre-T5 `0.899×` baseline) and Calder H200 (`1427560` holds pre-T5 baseline) have **not** re-run the vectorized K2 kernel yet.

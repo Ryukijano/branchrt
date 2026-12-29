@@ -35,6 +35,30 @@
       "reports/k2/logs/k2_synccheck.log"
     ]
   },
+  "gb10_vectorized_t5_2026_12_29": {
+    "artifact": "reports/k2/gb10_k2_vec_fair_b256.json",
+    "benchmark_schema": "fair_fp16_input_cast_inside_timed_callable_v1",
+    "warmup": 5,
+    "iters": 20,
+    "parity": {"passed": 11, "total": 11},
+    "shape": {"B": 256, "T": 5, "V": 2, "P": 300, "D": 1664, "dtype": "float16", "metric": "l1"},
+    "median_ms": 10.125408172607422,
+    "min_ms": 10.052800178527832,
+    "eager_median_ms": 150.48095703125,
+    "speedup_vs_eager": 14.861717618293232,
+    "torchcompile_median_ms": 10.10913610458374,
+    "speedup_vs_torch_compile": 0.9983929469561826,
+    "rw_gb": 2.555904,
+    "eff_gbps": 252.4247868757099,
+    "sanitizers": {
+      "compact_checks": "6/6 PASS per tool",
+      "memcheck": "reports/k2/logs/gb10_k2_vec_memcheck.log (0 errors)",
+      "racecheck": "reports/k2/logs/gb10_k2_vec_racecheck.log (0 hazards)",
+      "initcheck": "reports/k2/logs/gb10_k2_vec_initcheck.log (0 errors)",
+      "synccheck": "reports/k2/logs/gb10_k2_vec_synccheck.log (0 errors)"
+    },
+    "cluster_rerun_pending": ["aire-l40s", "calder-h200"]
+  },
   "cutile": {
     "status": "blocked",
     "scaffold": "crates/branchrt-kernels/traj-risk-rs/cutile-rs",

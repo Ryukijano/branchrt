@@ -1,0 +1,81 @@
+{
+  "version": "branchrt-k2-fallback 0.1.0 (cuda-13.0)",
+  "checks": [
+    {
+      "name": "l1_float32",
+      "pass": true,
+      "detail": "score_max=1.192e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float32",
+      "pass": true,
+      "detail": "score_max=4.768e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_float32",
+      "pass": true,
+      "detail": "score_max=5.960e-08 step_max=2.980e-08"
+    },
+    {
+      "name": "l1_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_float16",
+      "pass": true,
+      "detail": "score_max=2.384e-07 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_float16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=7.451e-09"
+    },
+    {
+      "name": "l1_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.192e-07"
+    },
+    {
+      "name": "l2_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=2.384e-07"
+    },
+    {
+      "name": "cosine_bfloat16",
+      "pass": true,
+      "detail": "score_max=0.000e+00 step_max=1.490e-08"
+    },
+    {
+      "name": "masked_nan_ignored",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "valid_nan_propagates",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 11,
+  "total": 11,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130",
+  "bench": {
+    "B": 256,
+    "T": 5,
+    "V": 2,
+    "P": 300,
+    "D": 1664,
+    "dtype": "float16",
+    "median_ms": 10.169376373291016,
+    "min_ms": 10.138815879821777,
+    "max_ms": 10.73475170135498,
+    "eager_median_ms": 118.32243347167969,
+    "speedup": 11.635171039833208,
+    "torchcompile_median_ms": 20.72604751586914,
+    "speedup_vs_torch_compile": 2.0380844168875787,
+    "rw_gb": 2.555904,
+    "eff_gbps": 251.33340592180855
+  }
+}

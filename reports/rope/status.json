@@ -21,6 +21,26 @@
     "nvcc_warnings": 0,
     "warning_fix": "DTYPE_BF16 marked [[maybe_unused]]; zero behavior change"
   },
+  "gb10_vectorized_t6_2026_12_29": {
+    "artifact": "reports/rope/gb10_rope_vec_fair.json",
+    "benchmark_schema": "hoisted_device_pointer_tables_v1",
+    "warmup": 5,
+    "iters": 20,
+    "parity": {"passed": 7, "total": 7},
+    "median_ms": 12.001376152038574,
+    "min_ms": 11.979776382446289,
+    "max_ms": 12.923839569091797,
+    "rw_gb": 2.76168704,
+    "eff_gbps": 230.1141973231874,
+    "sanitizers": {
+      "compact_checks": "3/3 PASS per tool",
+      "memcheck": "reports/rope/logs/gb10_rope_vec_memcheck.log (0 errors)",
+      "racecheck": "reports/rope/logs/gb10_rope_vec_racecheck.log (0 hazards)",
+      "initcheck": "reports/rope/logs/gb10_rope_vec_initcheck.log (0 errors)",
+      "synccheck": "reports/rope/logs/gb10_rope_vec_synccheck.log (0 errors)"
+    },
+    "cluster_rerun_pending": ["aire-l40s", "calder-h200"]
+  },
   "cuda_oxide_track": {
     "built": true,
     "build": "cargo oxide build -- --release (nightly-2026-08-28, cuda-oxide 55fa8034, cuda-core 0.3.1)",

@@ -80,3 +80,13 @@ torch 2.11.0+cu130 via `~/aimsenv/bin/python`). No local GPU/benchmark runs.
    `compute-sanitizer --target-processes all`).
 4. Gate-0 reminder: this kernel is shortlist item **#4 (watch)** — promotion
    still requires post-RoPE-table-caching `nsys` evidence ≥10% of step time.
+
+
+## 2026-12-29 UTC Update — Task T6 Vectorized Axial RoPE+KV (GB10 Verified)
+
+- **Kernel changes (`crates/branchrt-kernels/axial-rope-kv-rs/cuda/axial_rope_kv.cu`):** Split Q/K kernels, scalar dtype templates (`float`/`__half`/`__nv_bfloat16`), `FastDiv32` replacing runtime 64-bit div/mod, 16-byte `uint4`/`float4` 4-pair fast path with per-layer `is_aligned16` fallback, and `__CUDACC_VER_*` dynamic version tag. `nvcc -O3 -arch=sm_121a -lineinfo -Xptxas=-v` reports `0` stack/spills (`36–48` regs).
+- **Spark GB10 fair verification (`reports/rope/gb10_rope_vec_fair.json`, `hoisted_device_pointer_tables_v1`, warmup=5, iters=20):**
+  - Parity: **7/7 PASS**
+  - Throughput: **`12.001 ms` (`11.980 ms` min) / `230.11 GB/s`** (99.2% of GB10 `231.9 GB/s` DRAM triad; up from pre-T6 `13.255–15.414 ms`)
+  - Compute Sanitizer (4/4): **3/3 compact PASS** with `0 errors / 0 hazards` (`reports/rope/logs/gb10_rope_vec_{memcheck,racecheck,initcheck,synccheck}.log`).
+- **Cluster re-runs:** Aire L40S (`10267615` holds pre-T6 baseline) and Calder H200 (`1427560` holds pre-T6 baseline) have **not** re-run the vectorized RoPE kernel yet.
