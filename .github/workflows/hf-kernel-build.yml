@@ -42,20 +42,30 @@ jobs:
       - name: Check synced CUDA sources (SHA-256 parity)
         run: python scripts/sync_sources.py --check
 
-      # Nix is required for kernel-builder. flake.lock is generated on this
-      # first run; commit the resulting lockfile for reproducible builds.
+      # Nix is required for kernel-builder. Configure Hugging Face's Cachix
+      # binary cache so CI does not compile PyTorch/CUDA from source.
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
+        with:
+          extra-conf: |
+            extra-substituters = https://huggingface.cachix.org
+            extra-trusted-public-keys = huggingface.cachix.org-1:ynTPbLS0W8ofXd9fDjk1KvoFky9K2jhxe6r4nXAkc/o=
 
       - name: Generate flake.lock if missing
         working-directory: integrations/hf_kernels/branchrt_kv_gather
         run: nix flake lock
 
-      - name: kernel-builder build (no upload)
+      - name: kernel-builder CI build (no upload)
+        if: github.event_name != 'workflow_dispatch' || inputs.upload != true
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+        run: nix build .#ci -L
+
+      - name: kernel-builder full build (upload=true only)
+        if: github.event_name == 'workflow_dispatch' && inputs.upload == true
         working-directory: integrations/hf_kernels/branchrt_kv_gather
         run: nix run .#build-and-copy -L
 
-      # Verify provenance metadata for every produced build/<variant>/ that
+      # Verify provenance metadata for every produced variant directory that
       # contains a metadata.json; skips cleanly if the build layout differs.
       - name: Verify variant metadata
         shell: python
@@ -66,9 +76,15 @@ jobs:
           from pathlib import Path
 
           script = Path("scripts/generate_metadata.py")
-          variants = sorted(p.parent for p in Path("build").glob("*/metadata.json"))
+          roots = [Path("build"), Path("result")]
+          variants = sorted(
+              p.parent
+              for root in roots
+              if root.exists()
+              for p in root.glob("*/metadata.json")
+          )
           if not variants:
-              print("no build/<variant>/metadata.json produced; skipping verify")
+              print("no build/<variant>/metadata.json or result/<variant>/metadata.json produced; skipping verify")
           for v in variants:
               print(f"verifying {v}")
               subprocess.check_call(
@@ -84,4 +100,4 @@ jobs:
         working-directory: integrations/hf_kernels/branchrt_kv_gather
         run: |
           set +x
-          nix run github:huggingface/kernels#kernel-builder -- upload --create-pr
+          nix run github:huggingface/kernels#kernel-builder -- upload --repo-id Ryukijano/branchrt-kv-gather --create-pr build
