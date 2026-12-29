@@ -6,6 +6,7 @@
 //! traversal rejection), a deterministic mock backend, and transport seams.
 //! Networked servers land in v0.3 behind the same types.
 
+pub mod dispatch;
 pub mod error;
 pub mod mock;
 pub mod scheduler_service;
@@ -14,6 +15,7 @@ pub mod tools;
 pub mod transport;
 pub mod wire;
 
+pub use dispatch::{dispatch_envelope, handle_jsonrpc_line, tool_catalog_json};
 pub use error::ApiError;
 pub use mock::MockExecutionService;
 pub use scheduler_service::SchedulerExecutionService;
