@@ -1,0 +1,49 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb0EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb0EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb1EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb1EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb0EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb0EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb1EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb1EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 504 bytes cmem[0]

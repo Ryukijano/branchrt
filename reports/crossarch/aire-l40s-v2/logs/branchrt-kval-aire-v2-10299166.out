@@ -1,0 +1,340 @@
+== environment ==
+gpu008.aire.lee.alces.network
+2026-12-29T23:34:40Z
+NVIDIA L40S, 8.9, 46068 MiB, 560.35.03
+/opt/apps/pkg/compilers/cuda/12.6.2/bin/nvcc
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Thu_Sep_12_02:18:05_PDT_2024
+Cuda compilation tools, release 12.6, V12.6.77
+Build cuda_12.6.r12.6/compiler.34841621_0
+python: 3.11.15 Python.h: True /scratch/kcwp264/conda/envs/endofm-lv/include/python3.11
+torch: 2.11.0+cu126 cuda: 12.6 available: True
+device: NVIDIA L40S capability: (8, 9)
+== build sm arch sm_89 (-Xptxas=-v) ==
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_dequant_i8_symILb1EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_dequant_i8_symILb1EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84822k_dequant_i8_sym_vec16ILb1EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84822k_dequant_i8_sym_vec16ILb1EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 55 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84826k_quant_i8_sym_small_groupILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84826k_quant_i8_sym_small_groupILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84819k_quant_i8_sym_warpILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84819k_quant_i8_sym_warpILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84824k_quant_i8_sym_g128_fastILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiillllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84824k_quant_i8_sym_g128_fastILb1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiillllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb1ELi2EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb1ELi2EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 49 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb1ELi1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb1ELi1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 49 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb1EtEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb1EtEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 568 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb1EjEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb1EjEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 568 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_identity_vec16ILb1EEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iilllllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_identity_vec16ILb1EEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iilllllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 576 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_dequant_i8_symILb0EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_dequant_i8_symILb0EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 50 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84822k_dequant_i8_sym_vec16ILb0EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84822k_dequant_i8_sym_vec16ILb0EEEvPKaPvPKfPKPKvPKS3_S9_S7_S7_S7_S7_iiilllllllNS_8Strides6ESC_SC_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84826k_quant_i8_sym_small_groupILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84826k_quant_i8_sym_small_groupILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 55 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84819k_quant_i8_sym_warpILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84819k_quant_i8_sym_warpILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiilllllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84824k_quant_i8_sym_g128_fastILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiillllllNS_8Strides6ESA_SA_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84824k_quant_i8_sym_g128_fastILb0EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiiillllllNS_8Strides6ESA_SA_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers, 648 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb0ELi2EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb0ELi2EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb0ELi1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84825k_quant_i8_sym_g128_vec16ILb0ELi1EEEvPKvPaPfPKS2_PKPvS9_S2_S2_S2_S2_iiillNS_9FastDiv32ESA_SA_jNS_8Strides6ESB_SB_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 656 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb0EtEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb0EtEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 568 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb0EjEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84817k_identity_scalarILb0EjEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iillllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 0 barriers, 568 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_identity_vec16ILb0EEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iilllllllNS_8Strides6ES8_' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84816k_identity_vec16ILb0EEEvPKvPvPKS2_PKS3_S2_S2_S2_S2_iilllllllNS_8Strides6ES8_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 576 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84818k_validate_indicesEPKvS1_S1_S1_illllliiPi' for 'sm_89'
+ptxas info    : Function properties for _ZN53_GLOBAL__N__14a815ac_20_kv_gather_scatter_cu_7844e84818k_validate_indicesEPKvS1_S1_S1_illllliiPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 448 bytes cmem[0]
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI13__nv_bfloat16Lb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI13__nv_bfloat16Lb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb0EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kI6__halfLb1EEEvPKPKvPKPvS8_S3_S3_S3_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb0EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qI6__halfLb1EEEvPKPKvPKPvS3_S3_S3_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb0EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb0EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb1EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_kIfLb1EEEvPKPKvPKPvS7_S2_S2_S2_PKiNS_7KParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 0 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb0EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb0EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb1EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__12e20b61_16_axial_rope_kv_cu_bba08fda14k_axial_rope_qIfLb1EEEvPKPKvPKPvS2_S2_S2_NS_7QParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 504 bytes cmem[0]
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 41 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea769k_combineEPKfS1_PKiPfS4_lllf' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea769k_combineEPKfS1_PKiPfS4_lllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0]
+== parity and benchmarks ==
+Loaded: branchrt-k1-cuda 0.1.0 (cuda-13.0 sm_121a)
+GPU: NVIDIA L40S, cc=(8, 9), MemAvailable=234.5 GiB
+=== Running Parity Suite ===
+  [PASS] identity_vec16_float16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_float16_int64 (bitwise 0-diff)
+  [PASS] identity_vec16_bfloat16_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_bfloat16_int64 (bitwise 0-diff)
+  [PASS] identity_vec16_float32_int32 (bitwise 0-diff)
+  [PASS] identity_vec16_float32_int64 (bitwise 0-diff)
+  [PASS] identity_scalar_prime_noncontig_float16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_bfloat16 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_scalar_prime_noncontig_float32 (D=13 stride(-1)=2 bitwise)
+  [PASS] identity_noncontig_outer_has_t0 (whole-slot has_t=0)
+  [PASS] identity_empty_ops
+  [PASS] identity_pointer_table_8L (8 separate layer tensors, 1 launch)
+  [PASS] quant_dequant_float16_G128 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999956)
+  [PASS] quant_dequant_float16_G32 (sc=0.00e+00, q_max=1 (6 @1LSB), deq=0.00e+00, cos=0.999980)
+  [PASS] quant_dequant_float16_G64 (sc=0.00e+00, q_max=1 (2 @1LSB), deq=0.00e+00, cos=0.999973)
+  [PASS] quant_dequant_float16_G13 (sc=0.00e+00, q_max=1 (2 @1LSB), deq=0.00e+00, cos=0.999984)
+  [PASS] quant_dequant_bfloat16_G128 (sc=0.00e+00, q_max=1 (16 @1LSB), deq=0.00e+00, cos=0.999959)
+  [PASS] quant_dequant_bfloat16_G32 (sc=0.00e+00, q_max=1 (15 @1LSB), deq=0.00e+00, cos=0.999979)
+  [PASS] quant_dequant_bfloat16_G64 (sc=0.00e+00, q_max=1 (18 @1LSB), deq=0.00e+00, cos=0.999972)
+  [PASS] quant_dequant_bfloat16_G13 (sc=0.00e+00, q_max=1 (3 @1LSB), deq=0.00e+00, cos=0.999979)
+  [PASS] quant_dequant_float32_G128 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999961)
+  [PASS] quant_dequant_float32_G32 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999978)
+  [PASS] quant_dequant_float32_G64 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999974)
+  [PASS] quant_dequant_float32_G13 (sc=0.00e+00, q_max=0 (0 @1LSB), deq=0.00e+00, cos=0.999981)
+  [PASS] quant_strict_finite_err_flag (err=1)
+  [PASS] val_clean_with_dup_sentinels
+  [PASS] val_reject_neg_lt_m1
+  [PASS] val_reject_oob
+  [PASS] val_reject_dup_dst_t
+  [PASS] val_allow_same_slot_diff_t
+  [PASS] val_reject_alias_overlap
+  [PASS] val_allow_alias_disjoint
+  [PASS] tail_warp_nops_1
+  [PASS] tail_warp_nops_31
+  [PASS] tail_warp_nops_32
+  [PASS] tail_warp_nops_33
+  [PASS] tail_warp_nops_65
+  [PASS] quant_dequant_ptr_table_4L (min_cos=0.999979)
+Parity PASSED: 38 checks
+=== Running GB10 Benchmarks ===
+  [BENCH] 1B_40L_B32_torch_cat_roll: med=19.915 ms, eff=633.9 GB/s
+  [BENCH] 1B_40L_B32_T1_py_loop_quant_i8: med=8.912 ms, eff=134.2 GB/s
+  [BENCH] 1B_40L_B32_T1_torchcompile_loop_quant_i8: med=1.694 ms, eff=706.1 GB/s
+  [BENCH] 1B_40L_B32_T1_k1_ptrs_quant_i8: med=1.709 ms, eff=699.7 GB/s (5.21x)
+  [BENCH] 1B_40L_B32_py_loop_slice_copy: med=2.686 ms, eff=587.4 GB/s
+  [BENCH] 1B_40L_B32_py_loop_index_copy: med=2.602 ms, eff=606.4 GB/s
+  [BENCH] 1B_40L_B32_k1_ptrs_1launch: med=2.420 ms, eff=652.2 GB/s (1.07x)
+  [BENCH] 1B_40L_B16_ctx2_py_expand_copy: med=1.251 ms, eff=670.0 GB/s
+  [BENCH] 1B_40L_B16_ctx2_k1_ptrs_1launch: med=1.252 ms, eff=669.8 GB/s (1.00x)
+  [BENCH] 1B_40L_6D_B16_T8_torch_index_copy: med=9.611 ms, eff=656.8 GB/s
+  [BENCH] 1B_40L_6D_B16_T8_k1_identity: med=9.380 ms, eff=673.0 GB/s (1.02x)
+  [BENCH] 1B_40L_B16_T1_py_eager_quant_i8: med=14.160 ms, eff=42.2 GB/s
+  [BENCH] 1B_40L_B16_T1_torchcompile_quant_i8: med=0.888 ms, eff=673.6 GB/s
+  [BENCH] 1B_40L_B16_T1_k1_quant_i8: med=0.878 ms, eff=681.1 GB/s (16.13x)
+  [BENCH] 1B_40L_B16_T1_py_eager_dequant_i8: med=5.716 ms, eff=104.6 GB/s
+  [BENCH] 1B_40L_B16_T1_torchcompile_dequant_i8: med=0.918 ms, eff=651.4 GB/s
+  [BENCH] 1B_40L_B16_T1_k1_dequant_i8: med=0.867 ms, eff=689.4 GB/s (6.59x)
+  [BENCH] 22M_24L_B32_T1_py_eager_quant_i8: med=16.827 ms, eff=42.6 GB/s
+  [BENCH] 22M_24L_B32_T1_torchcompile_quant_i8: med=1.060 ms, eff=676.8 GB/s
+  [BENCH] 22M_24L_B32_T1_k1_quant_i8: med=1.014 ms, eff=707.8 GB/s (16.60x)
+  [BENCH] 22M_24L_B32_T1_py_eager_dequant_i8: med=6.845 ms, eff=104.8 GB/s
+  [BENCH] 22M_24L_B32_T1_torchcompile_dequant_i8: med=1.097 ms, eff=654.2 GB/s
+  [BENCH] 22M_24L_B32_T1_k1_dequant_i8: med=1.070 ms, eff=670.5 GB/s (6.40x)
+Wrote JSON: results/crossarch/aire-l40s-v2/aire-l40s-v2_k1.json
+Loaded: branchrt-fused-axial-rope-kv 0.1.0 (cuda-12.6)
+  [PASS] ptr_table_float32_biasFalse max_abs=4.768e-07
+  [PASS] ptr_table_float32_biasTrue max_abs=9.537e-07
+  [PASS] ptr_table_float16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_float16_biasTrue max_abs=3.815e-06
+  [PASS] ptr_table_bfloat16_biasFalse max_abs=0.000e+00
+  [PASS] ptr_table_bfloat16_biasTrue max_abs=0.000e+00
+  [PASS] ring_pos_sentinel_skip 
+Parity 7/7 -> results/crossarch/aire-l40s-v2/aire-l40s-v2_rope.json
+Loaded: branchrt-k2-fallback 0.1.0 (cuda-12.6)
+  [PASS] l1_float32 score_max=1.192e-07 step_max=1.192e-07
+  [PASS] l2_float32 score_max=4.768e-07 step_max=2.384e-07
+  [PASS] cosine_float32 score_max=5.960e-08 step_max=2.980e-08
+  [PASS] l1_float16 score_max=2.384e-07 step_max=1.192e-07
+  [PASS] l2_float16 score_max=2.384e-07 step_max=2.384e-07
+  [PASS] cosine_float16 score_max=0.000e+00 step_max=7.451e-09
+  [PASS] l1_bfloat16 score_max=0.000e+00 step_max=1.192e-07
+  [PASS] l2_bfloat16 score_max=0.000e+00 step_max=2.384e-07
+  [PASS] cosine_bfloat16 score_max=0.000e+00 step_max=1.490e-08
+  [PASS] masked_nan_ignored 
+  [PASS] valid_nan_propagates 
+Parity 11/11 -> results/crossarch/aire-l40s-v2/aire-l40s-v2_k2.json
+== 4-tool compute-sanitizer ==
+--- K1 memcheck ---
+PASS K1 memcheck
+--- RoPE memcheck ---
+PASS RoPE memcheck
+--- K2 memcheck ---
+PASS K2 memcheck
+--- K1 racecheck ---
+PASS K1 racecheck
+--- RoPE racecheck ---
+PASS RoPE racecheck
+--- K2 racecheck ---
+PASS K2 racecheck
+--- K1 initcheck ---
+PASS K1 initcheck
+--- RoPE initcheck ---
+PASS RoPE initcheck
+--- K2 initcheck ---
+PASS K2 initcheck
+--- K1 synccheck ---
+PASS K1 synccheck
+--- RoPE synccheck ---
+PASS RoPE synccheck
+--- K2 synccheck ---
+PASS K2 synccheck
+== validation v2 complete ==

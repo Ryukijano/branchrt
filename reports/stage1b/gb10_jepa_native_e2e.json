@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "timestamp_utc": "2026-12-29T23:33:17Z",
+  "model_id": "jepa-wm-droid",
+  "capabilities": {
+    "action_dim": 7,
+    "host_sync_ops_per_step": 0,
+    "supports_prefix_share": true,
+    "supports_uncertainty": false,
+    "mode": "real_checkpoint",
+    "real_checkpoint_loaded": true,
+    "model_id": "jepa-wm-droid",
+    "device": "cuda",
+    "dtype": "bf16",
+    "embed_dim": 1024,
+    "num_patches": 256,
+    "torch_available": true
+  },
+  "direct_protocol": {
+    "num_candidates": 8,
+    "horizon": 3,
+    "step_calls_full": 24,
+    "step_calls_chunked": 24,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "chunk_size_none_scores": [
+      -0.12143607437610626,
+      -0.10623832046985626,
+      -0.004693957976996899,
+      -0.12675371766090393,
+      -0.11326144635677338,
+      -0.1319229006767273,
+      -0.10892307758331299,
+      -0.04864877462387085
+    ],
+    "chunk_size_3_scores": [
+      -0.12143607437610626,
+      -0.10623832046985626,
+      -0.004693957976996899,
+      -0.12675371766090393,
+      -0.11326144635677338,
+      -0.1319229006767273,
+      -0.10892307758331299,
+      -0.04864877462387085
+    ],
+    "chunk_invariance_max_abs_diff": 0.0,
+    "top1_match": true,
+    "ranking_match": true,
+    "ranked_indices": [
+      2,
+      7,
+      1,
+      6,
+      4,
+      0,
+      3,
+      5
+    ],
+    "top1_idx": 2,
+    "footprint": {
+      "weights_bytes": 457670656,
+      "immutable_prefix_bytes": 524288,
+      "cow_mutable_bytes": 4194528,
+      "transient_workspace_bytes": 0,
+      "host_pinned_staging_bytes": 0,
+      "fixed_bytes": 458194944,
+      "per_candidate_bytes": 524316,
+      "includes_transient_spike": false
+    }
+  },
+  "world_engine_native": {
+    "native_available": false,
+    "ran": false,
+    "reason": "branchrt._NATIVE_AVAILABLE is False"
+  },
+  "checkpoint_meta": {
+    "epoch": 315,
+    "top_level_keys": [
+      "predictor",
+      "opt",
+      "scaler",
+      "epoch"
+    ],
+    "num_tensors": 176,
+    "total_params": 228835328,
+    "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--facebook--jepa-wms/snapshots/9b9c41ef249466630dbf1a20e78391865d07b3b9/jepa_wm_droid.pth.tar"
+  }
+}

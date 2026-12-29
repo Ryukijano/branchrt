@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "timestamp_utc": "2026-12-29T23:34:30Z",
+  "model_id": "cosmos3-edge-policy-droid",
+  "capabilities": {
+    "action_dim": 64,
+    "host_sync_ops_per_step": 0,
+    "supports_prefix_share": true,
+    "supports_uncertainty": false,
+    "state_roles": [
+      "und_text_kv",
+      "gen_clean_kv",
+      "active_noisy_chunk",
+      "rng_state",
+      "scheduler_step",
+      "vae_conv_state"
+    ],
+    "mode": "real_checkpoint",
+    "real_checkpoint_loaded": true,
+    "model_id": "cosmos3-edge-policy-droid",
+    "device": "cuda",
+    "dtype": "bf16",
+    "num_layers": 28,
+    "num_kv_heads": 8,
+    "head_dim": 128,
+    "hidden_size": 2048,
+    "torch_available": true
+  },
+  "isolation": {
+    "all_6_roles_present": true,
+    "und_text_kv_fingerprint_unchanged": true,
+    "active_noisy_chunk_zero_leakage": true,
+    "vae_conv_state_zero_leakage": true,
+    "vae_rep_vs_none_sentinels_preserved": true
+  },
+  "direct_protocol": {
+    "num_candidates": 4,
+    "horizon": 2,
+    "step_calls_full": 8,
+    "step_calls_chunked": 8,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "und_text_kv_fingerprint": "10d146b27dabe4d9410d6ccb55840ee66c4f758e6b4a40e3854464e3999a9190",
+    "und_text_kv_immutable_and_shared": true,
+    "vae_rep_and_none_sentinels_preserved": true,
+    "chunk_size_none_scores": [
+      -0.0002545060124248266,
+      -0.000254232669249177,
+      -0.0002277989697176963,
+      -0.0002520210691727698
+    ],
+    "chunk_size_3_scores": [
+      -0.0002545060124248266,
+      -0.000254232669249177,
+      -0.0002277989697176963,
+      -0.0002533208462409675
+    ],
+    "chunk_invariance_max_abs_diff": 1.2997770681977272e-06,
+    "top1_match": true,
+    "ranking_match": true,
+    "ranked_indices": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "top1_idx": 2,
+    "footprint": {
+      "weights_bytes": 6748759424,
+      "immutable_prefix_bytes": 1835008,
+      "cow_mutable_bytes": 2297024,
+      "transient_workspace_bytes": 0,
+      "host_pinned_staging_bytes": 0,
+      "fixed_bytes": 6750594432,
+      "per_candidate_bytes": 574256,
+      "includes_transient_spike": false,
+      "role_breakdown": {
+        "und_text_kv": 1835008,
+        "gen_clean_kv": 114688,
+        "active_noisy_chunk": 66048,
+        "rng_state": 16,
+        "scheduler_step": 393248,
+        "vae_conv_state": 256
+      }
+    }
+  },
+  "world_engine_native": {
+    "native_available": false,
+    "ran": false,
+    "reason": "branchrt._NATIVE_AVAILABLE is False"
+  },
+  "checkpoint_meta": {
+    "checkpoint_dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Edge-Policy-DROID/snapshots/acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+    "patched_layers": 28,
+    "num_hidden_layers": 28,
+    "hidden_size": 2048,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "action_dim": 64,
+    "und_kv_bytes_per_token": 114688,
+    "runtime_environment": {
+      "python_version": "3.11.15",
+      "torch_version": "2.11.0+cu130",
+      "diffusers_version": "0.44.0",
+      "diffusers_origin": "/home/aimsgroupuol/AIMSgeneral/vendor/diffusers044-py311/diffusers/__init__.py",
+      "transformers_version": "5.27.1",
+      "huggingface_hub_version": "2.8.0"
+    }
+  }
+}

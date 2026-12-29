@@ -1,0 +1,77 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 41 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI13__nv_bfloat16Li0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi1ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi2ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 42 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb0EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialI6__halfLi0ELb1EEEvPKvS3_PKiPflllllNS_9FastDiv32ES7_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi1ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi2ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb0EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea7621k_latent_goal_partialIfLi0ELb1EEEvPKvS2_PKiPflllllNS_9FastDiv32ES6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 456 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea769k_combineEPKfS1_PKiPfS4_lllf' for 'sm_89'
+ptxas info    : Function properties for _ZN52_GLOBAL__N__8ca4e251_19_traj_risk_reduce_cu_0058ea769k_combineEPKfS1_PKiPfS4_lllf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0]

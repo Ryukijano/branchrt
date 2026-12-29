@@ -1,0 +1,48 @@
+{
+  "model_id": "jepa-wm-droid",
+  "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--facebook--jepa-wms/snapshots/9b9c41ef249466630dbf1a20e78391865d07b3b9/jepa_wm_droid.pth.tar",
+  "dtype": "bf16",
+  "mode": "native_callback",
+  "full": {
+    "status": "completed",
+    "completed_candidates": 8,
+    "step_calls": 24,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "peak_accounted_bytes": 462389472,
+    "zero_leak": true,
+    "scores": [
+      -0.17588874697685242,
+      -0.17020729184150696,
+      -0.006097990088164806,
+      -0.18074405193328857,
+      -0.1384161412715912,
+      -0.1659451127052307,
+      -0.16496191918849945,
+      -0.06714563816785812
+    ]
+  },
+  "chunk3": {
+    "status": "completed",
+    "completed_candidates": 8,
+    "step_calls": 24,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "peak_accounted_bytes": 462389472,
+    "zero_leak": true,
+    "scores": [
+      -0.17588874697685242,
+      -0.17020729184150696,
+      -0.006097990088164806,
+      -0.18074405193328857,
+      -0.1384161412715912,
+      -0.1659451127052307,
+      -0.16496191918849945,
+      -0.06714564561843872
+    ]
+  },
+  "chunk_invariance_max_abs_diff": 7.450580596923828e-09,
+  "top1_full": 2,
+  "top1_chunk3": 2,
+  "top1_match": true
+}

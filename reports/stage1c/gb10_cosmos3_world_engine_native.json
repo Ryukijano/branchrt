@@ -1,0 +1,40 @@
+{
+  "model_id": "cosmos3-edge-policy-droid",
+  "checkpoint_dir": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Edge-Policy-DROID/snapshots/acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+  "dtype": "bf16",
+  "mode": "native_callback",
+  "full": {
+    "status": "completed",
+    "completed_candidates": 4,
+    "step_calls": 8,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "peak_accounted_bytes": 6752891456,
+    "zero_leak": true,
+    "scores": [
+      -0.00023373746080324054,
+      -0.00023751257685944438,
+      -0.00021767552243545651,
+      -0.00024519750149920583
+    ]
+  },
+  "chunk3": {
+    "status": "completed",
+    "completed_candidates": 4,
+    "step_calls": 8,
+    "host_copy_bytes": 0,
+    "host_sync_ops": 0,
+    "peak_accounted_bytes": 6752891456,
+    "zero_leak": true,
+    "scores": [
+      -0.00023373746080324054,
+      -0.00023751257685944438,
+      -0.00021767552243545651,
+      -0.00024139269953593612
+    ]
+  },
+  "chunk_invariance_max_abs_diff": 3.8048019632697105e-06,
+  "top1_full": 2,
+  "top1_chunk3": 2,
+  "top1_match": true
+}
