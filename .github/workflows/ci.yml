@@ -50,7 +50,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
         run: |
-          python -m pip install --upgrade pip pytest pyyaml
+          python -m pip install --upgrade pip pytest pyyaml numpy
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Compile-check Python harnesses
         run: |
