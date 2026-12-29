@@ -62,7 +62,7 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 - Sanitizer evidence is per-kernel/per-architecture/per-tool as tabulated above; it is not a blanket all-tools result on all GPUs.
 - Calder H200 used `torch 2.8.0+cu126` / Python 3.9, whereas Aire L40S used `torch 2.11.0+cu126` and GB10 used `torch 2.11.0+cu130`; cross-architecture software stacks are not matched.
 - The axial RoPE/KV benchmark currently includes host-to-device construction of five pointer-table tensors in the timed region, so its cross-GPU scaling is a harness/kernel optimization target rather than a clean roofline measurement.
-- Independent audit `reports/verification/AUDIT_2026-12-28.md` identified unresolved Rust runtime correctness issues in DLPack flag/export semantics and copy-on-write refcounting. Kernel microbenchmark parity does **not** validate the runtime as production-correct.
+- Independent audit `reports/verification/AUDIT_2026-12-28.md` findings F1–F3, F5, F10a–e, and F11 are remediated on `main` (see the Remediation Status Addendum in that file). Kernel microbenchmark parity alone does not replace end-to-end GPU checkpoint validation on discrete HBM targets.
 - Rust `cuda-oxide` kernel ports compile and have scoped selftest/sanitizer evidence, but are not yet at CUDA C++ performance parity; `cutile-rs` is scaffolded, blocked on CUDA/tileiras ≥ 13.2.
 - Hugging Face Kernel Hub packaging (`build.toml`, tvm-ffi) is staged, not published.
 
@@ -70,11 +70,12 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 
 | Path | Contents |
 |---|---|
-| `crates/branchrt-core` | Contract types, memory ledger, error taxonomy — 7/7 tests |
-| `crates/branchrt-arena` | Immutable prefix slabs, copy-on-write block tables, ring buffers, generation-checked handles — 10/10 tests |
-| `crates/branchrt-sched` | Memory-budget admission, chunk planning, deterministic RNG/scoring, cancellation, trace export — 28/28 tests |
-| `crates/branchrt-mcp` | Typed schema for 10 control-plane tools, proto schema-of-record, MCP/CLI/gRPC seams — 10/10 tests |
-| `crates/branchrt-py` | PyO3 bindings scaffold — 8/8 Rust contract tests |
+| `crates/branchrt-core` | Contract types, `StateSchema` IR, memory ledger, error taxonomy — 14/14 tests |
+| `crates/branchrt-arena` | Immutable prefix slabs, CoW block tables, ring buffers, async event-gated staging, DLPack 1.x descriptors — 29/29 tests |
+| `crates/branchrt-cuda-sys` | CUDA driver/runtime FFI leaf crate, `DLManagedTensorVersioned` C-ABI exporter/deleter, retirement ring — 6/6 tests |
+| `crates/branchrt-sched` | Memory-budget admission, chunk planning, deterministic RNG/ranking, Stage 2B conformal branch-and-verify, cancellation, trace export — 34/34 tests |
+| `crates/branchrt-mcp` | Typed schema for 10 control-plane tools, `SchedulerExecutionService` over `branchrt-sched::Engine`, proto schema-of-record — 18/18 tests |
+| `crates/branchrt-py` | PyO3 bindings (`Engine`, `CallbackEngine`, `WorldEngine` native bridge, `dltensor_versioned` PyCapsule validator) — 20/20 Rust tests |
 | `crates/branchrt-kernels` | K1 CUDA/cuda-oxide kernels, references, verification harnesses |
 | `crates/branchrt-kernels/axial-rope-kv-rs` | Fused axial RoPE + KV append kernel |
 | `crates/branchrt-kernels/traj-risk-rs` | K2 trajectory-risk reduction kernel + cutile-rs scaffold |
@@ -83,7 +84,7 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 | `reports/` | Archived benchmark JSON, sanitizer logs, cross-architecture evidence |
 | `BRANCHRT_WRITEUP.md` | Full engineering narrative write-up |
 
-Workspace: **96 tests passing** (`branchrt-arena`, `branchrt-core`, `branchrt-cuda-sys`, `branchrt-mcp`, `branchrt-py`, `branchrt-sched`), `clippy -D warnings` clean, `cargo fmt --check` clean (verified on DGX Spark, rustc 1.95).
+Workspace: **121 tests passing** (`branchrt-arena`, `branchrt-core`, `branchrt-cuda-sys`, `branchrt-mcp`, `branchrt-py`, `branchrt-sched`), `clippy -D warnings` clean (including `branchrt-py --features python`), `cargo fmt --check` clean.
 
 ## Why this exists
 
