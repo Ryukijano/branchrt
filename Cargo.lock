@@ -29,6 +29,7 @@ name = "branchrt-mcp"
 version = "0.1.0"
 dependencies = [
  "branchrt-core",
+ "branchrt-sched",
  "serde",
  "serde_json",
 ]

@@ -16,6 +16,7 @@ grpc = []
 
 [dependencies]
 branchrt-core = { path = "../branchrt-core" }
+branchrt-sched = { path = "../branchrt-sched" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
 

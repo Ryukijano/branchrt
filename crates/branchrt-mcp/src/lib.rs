@@ -8,6 +8,7 @@
 
 pub mod error;
 pub mod mock;
+pub mod scheduler_service;
 pub mod service;
 pub mod tools;
 pub mod transport;
@@ -15,6 +16,7 @@ pub mod wire;
 
 pub use error::ApiError;
 pub use mock::MockExecutionService;
+pub use scheduler_service::SchedulerExecutionService;
 pub use service::{
     validate_create_state, validate_execute_rollouts, validate_export_trace,
     validate_trace_out_path, ExecutionService,
