@@ -13,6 +13,7 @@
 #![warn(missing_docs)]
 
 pub mod cancel;
+pub mod conformal;
 pub mod executor;
 pub mod mock;
 pub mod planner;
@@ -21,6 +22,10 @@ pub mod rng;
 pub mod trace;
 
 pub use cancel::{CancelMode, CancellationToken};
+pub use conformal::{
+    branch_set_nonconformity, evaluate_numerical_metrics, BranchVerifySummary, CalibrationSet,
+    CandidateEnvelope, ConformalCalibrator, DecisionMetrics, NumericalMetrics, PruneAction,
+};
 pub use executor::{
     Engine, EngineConfig, EventReadyNow, ExecutionRequest, ExecutionResult, ExecutionStatus,
     ReclaimHook,
