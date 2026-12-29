@@ -8,7 +8,7 @@
 #   python scripts/sync_sources.py        (or --check in CI)
 
 [general]
-name = "branchrt_kv_gather"
+name = "branchrt-kv-gather"
 version = 1
 edition = 6
 license = "Apache-2.0 OR MIT"

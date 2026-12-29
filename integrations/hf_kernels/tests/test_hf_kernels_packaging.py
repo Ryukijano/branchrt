@@ -51,7 +51,7 @@ def test_build_toml_edition6_contract_and_sources_exist():
     data = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
 
     general = data["general"]
-    assert general["name"] == "branchrt_kv_gather"
+    assert general["name"] == "branchrt-kv-gather"
     assert general["version"] == 1
     assert general["edition"] == 6
     assert general["license"] == "Apache-2.0 OR MIT"
