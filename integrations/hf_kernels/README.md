@@ -17,3 +17,16 @@ This directory packages **only** BranchRT kernels that clear our upstream audit 
 3. **Fail-closed contracts:** Every PyTorch binding validates CUDA placement, contiguity, exact dtype (no silent casts), index rank/length equality, and optional `err_out` int32 buffers before launching.
 4. **Verifiable provenance:** `scripts/generate_metadata.py` computes SHA-256 digests for every artifact inside `build/<variant>/` and validates them against `metadata.schema.json`.
 5. **No premature publishing:** Hub uploads (`kernel-builder build-and-upload`) require explicit human approval, green multi-arch sanitizer coverage, and real Nix-built artifacts.
+
+## CI build skeleton & Nix bootstrap
+
+Nix/`kernel-builder` are **not** installed on the local Windows machine or on DGX Spark, so Hub builds run in GitHub Actions via [.github/workflows/hf-kernel-build.yml](../../.github/workflows/hf-kernel-build.yml). The workflow runs `sync_sources.py --check`, installs Nix (`DeterminateSystems/nix-installer-action`), generates `flake.lock` on the first run, builds with `nix run .#build-and-copy -L`, and verifies variant metadata.
+
+**`flake.lock` does not exist yet** — it is generated on the first Nix/CI run. To pin it locally (on a machine with Nix):
+
+```bash
+cd integrations/hf_kernels/branchrt_kv_gather
+nix flake lock   # creates flake.lock; commit it for reproducible builds
+```
+
+To trigger a build in CI, use **Actions → "HF Kernel Build (branchrt_kv_gather)" → Run workflow** (a `workflow_dispatch`). The `upload` input defaults to `false` — a plain dispatch only builds and verifies. Setting `upload: true` additionally uploads the already-built artifacts through `kernel-builder upload --create-pr` using the `HF_TOKEN` secret; **this requires explicit human approval** and still submits via PR, never straight to Hub main.

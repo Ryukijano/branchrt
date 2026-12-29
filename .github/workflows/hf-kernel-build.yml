@@ -1,0 +1,87 @@
+name: HF Kernel Build (branchrt_kv_gather)
+
+# CI skeleton for building the kernel-builder edition-6 package
+# `integrations/hf_kernels/branchrt_kv_gather` with Nix/kernel-builder.
+# Nix and kernel-builder are not installed on the local Windows machine or on
+# DGX Spark, so Hub builds run here instead.
+#
+# Default behavior NEVER uploads. Hub submission only happens on a manual
+# `workflow_dispatch` with `upload: true`, and even then it goes through
+# `kernel-builder build-and-upload --create-pr` so nothing reaches Hub main
+# without review. `secrets.HF_TOKEN` is only read when upload == true.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload built kernel to the HF Hub via --create-pr (requires explicit human approval)"
+        type: boolean
+        default: false
+  push:
+    paths:
+      - "integrations/hf_kernels/branchrt_kv_gather/**"
+      - ".github/workflows/hf-kernel-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: kernel-builder build (upload=${{ inputs.upload || false }})
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check synced CUDA sources (SHA-256 parity)
+        run: python scripts/sync_sources.py --check
+
+      # Nix is required for kernel-builder. flake.lock is generated on this
+      # first run; commit the resulting lockfile for reproducible builds.
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Generate flake.lock if missing
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+        run: nix flake lock
+
+      - name: kernel-builder build (no upload)
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+        run: nix run .#build-and-copy -L
+
+      # Verify provenance metadata for every produced build/<variant>/ that
+      # contains a metadata.json; skips cleanly if the build layout differs.
+      - name: Verify variant metadata
+        shell: python
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+        run: |
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          script = Path("scripts/generate_metadata.py")
+          variants = sorted(p.parent for p in Path("build").glob("*/metadata.json"))
+          if not variants:
+              print("no build/<variant>/metadata.json produced; skipping verify")
+          for v in variants:
+              print(f"verifying {v}")
+              subprocess.check_call(
+                  [sys.executable, str(script), "--variant-dir", str(v), "--verify"]
+              )
+
+      # Gated publication path. Requires workflow_dispatch upload=true AND the
+      # HF_TOKEN secret. --create-pr keeps the submission off Hub main.
+      - name: Upload build artifacts to HF Hub (--create-pr, gated)
+        if: github.event_name == 'workflow_dispatch' && inputs.upload == true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        working-directory: integrations/hf_kernels/branchrt_kv_gather
+        run: |
+          set +x
+          nix run github:huggingface/kernels#kernel-builder -- upload --create-pr
