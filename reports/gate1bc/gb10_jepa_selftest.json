@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "timestamp_utc": "2026-12-29T08:55:59Z",
+  "device": "cpu",
+  "dtype_mode": "both",
+  "num_branches": 4,
+  "horizon": 2,
+  "num_patches": 8,
+  "source": {
+    "mode": "self_test_synthetic_weights",
+    "inspect_json_parity": {
+      "verified": true,
+      "inspect_json_path": "/home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/jepa_wm_droid_inspect.json",
+      "expected_num_tensors": 176,
+      "actual_num_tensors": 176,
+      "expected_total_params": 228835328,
+      "actual_total_params": 228835328,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "shape_mismatches": {}
+    },
+    "num_tensors": 176,
+    "total_params": 228835328
+  },
+  "determinism_fp32": {
+    "repeat_rollout_bitwise_equal": true,
+    "single_branch_identical_actions_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_max_abs_diff": 0.0,
+    "divergent_branch_0_vs_2_max_abs_diff": 1.1129945516586304
+  },
+  "determinism_bf16": {
+    "repeat_rollout_bitwise_equal": true,
+    "single_branch_identical_actions_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_max_abs_diff": 0.0,
+    "divergent_branch_0_vs_2_max_abs_diff": 1.109375
+  },
+  "decision_invariance_bf16_vs_fp32": {
+    "top_k": 3,
+    "num_branches": 4,
+    "latent_max_abs_diff": 0.029670774936676025,
+    "latent_mean_abs_diff": 0.005929851438850164,
+    "l1": {
+      "fp32_top1_idx": 2,
+      "bf16_top1_idx": 2,
+      "top1_match": true,
+      "fp32_elite": [
+        2,
+        3,
+        0
+      ],
+      "bf16_elite": [
+        2,
+        3,
+        0
+      ],
+      "elite_overlap_count": 3,
+      "elite_overlap_ratio": 1.0,
+      "score_max_abs_diff": 0.005995668470859528
+    },
+    "l2": {
+      "fp32_top1_idx": 2,
+      "bf16_top1_idx": 2,
+      "top1_match": true,
+      "fp32_elite": [
+        2,
+        3,
+        0
+      ],
+      "bf16_elite": [
+        2,
+        3,
+        0
+      ],
+      "elite_overlap_count": 3,
+      "elite_overlap_ratio": 1.0,
+      "score_max_abs_diff": 0.007515967823565006
+    }
+  }
+}

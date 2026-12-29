@@ -1,0 +1,435 @@
+{
+  "env": {
+    "timestamp_utc": "2026-12-28T10:40:00Z",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "device_name": "NVIDIA GB10",
+    "compute_capability": [
+      12,
+      1
+    ],
+    "mem_available_start_gib": 108.56,
+    "max_est_gib_guard": 24.0,
+    "ctx_units": 1,
+    "horizons": [
+      1,
+      2,
+      5
+    ],
+    "batches": [
+      64,
+      256,
+      800
+    ],
+    "warmup": 2,
+    "iters": 4,
+    "note": "Synthetic random weights matching exact dimensions \u2014 measures kernel/memory economics only, not task accuracy. Encoder pass is excluded (amortized once per obs)."
+  },
+  "suite": [
+    {
+      "spec": {
+        "name": "jepa_wm_droid_bf16",
+        "num_layers": 12,
+        "dim": 1024,
+        "num_heads": 16,
+        "mlp_ratio": 4.0,
+        "tokens_per_unit": 256,
+        "dtype": "bf16",
+        "use_adaln": true,
+        "source": "cached jepa_wm_droid.pth.tar shapes (head_dim=64 candidate; cast to bf16)"
+      },
+      "weight_gib": 0.4223,
+      "compile_status": "enabled",
+      "kv_vs_dense_equivalence_max_abs_diff": 1.4375,
+      "rows": [
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 1,
+          "batch_B": 64,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 512,
+          "est_kv_cache_gib": 1.5,
+          "est_dense_act_gib": 0.75,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 106.89,
+          "dense_eager": {
+            "median_ms": 251.217,
+            "mean_ms": 251.09,
+            "min_ms": 248.834,
+            "p95_ms": 253.092,
+            "max_ms": 253.092,
+            "samples": 4,
+            "peak_alloc_gib": 1.5578
+          },
+          "dense_compiled": {
+            "median_ms": 202.562,
+            "mean_ms": 203.384,
+            "min_ms": 201.019,
+            "p95_ms": 207.392,
+            "max_ms": 207.392,
+            "samples": 4,
+            "compile_wall_s": 0.97,
+            "peak_alloc_gib": 1.216
+          },
+          "kv_naive_cat": {
+            "median_ms": 143.411,
+            "mean_ms": 143.051,
+            "min_ms": 141.012,
+            "p95_ms": 144.37,
+            "max_ms": 144.37,
+            "samples": 4,
+            "peak_alloc_gib": 2.5446
+          },
+          "kv_static_buf": {
+            "median_ms": 143.618,
+            "mean_ms": 143.564,
+            "min_ms": 142.793,
+            "p95_ms": 144.229,
+            "max_ms": 144.229,
+            "samples": 4,
+            "peak_alloc_gib": 2.528
+          },
+          "speedup_dense_compiled_vs_dense_eager": 1.24,
+          "speedup_kv_naive_cat_vs_dense_eager": 1.752,
+          "speedup_kv_static_buf_vs_dense_eager": 1.749
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 1,
+          "batch_B": 256,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 512,
+          "est_kv_cache_gib": 6.0,
+          "est_dense_act_gib": 3.0,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.82,
+          "dense_eager": {
+            "median_ms": 997.324,
+            "mean_ms": 997.167,
+            "min_ms": 996.62,
+            "p95_ms": 997.398,
+            "max_ms": 997.398,
+            "samples": 4,
+            "peak_alloc_gib": 4.9979
+          },
+          "dense_compiled": {
+            "median_ms": 785.689,
+            "mean_ms": 785.463,
+            "min_ms": 779.208,
+            "p95_ms": 791.267,
+            "max_ms": 791.267,
+            "samples": 4,
+            "compile_wall_s": 1.263,
+            "peak_alloc_gib": 3.5623
+          },
+          "kv_naive_cat": {
+            "median_ms": 555.104,
+            "mean_ms": 554.813,
+            "min_ms": 553.205,
+            "p95_ms": 555.839,
+            "max_ms": 555.839,
+            "samples": 4,
+            "peak_alloc_gib": 8.8284
+          },
+          "kv_static_buf": {
+            "median_ms": 542.847,
+            "mean_ms": 543.327,
+            "min_ms": 540.203,
+            "p95_ms": 547.411,
+            "max_ms": 547.411,
+            "samples": 4,
+            "peak_alloc_gib": 8.8118
+          },
+          "speedup_dense_compiled_vs_dense_eager": 1.269,
+          "speedup_kv_naive_cat_vs_dense_eager": 1.797,
+          "speedup_kv_static_buf_vs_dense_eager": 1.837
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 1,
+          "batch_B": 800,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 512,
+          "est_kv_cache_gib": 18.75,
+          "est_dense_act_gib": 9.375,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.21,
+          "dense_eager": {
+            "median_ms": 3115.432,
+            "mean_ms": 3113.064,
+            "min_ms": 3105.428,
+            "p95_ms": 3118.333,
+            "max_ms": 3118.333,
+            "samples": 3,
+            "peak_alloc_gib": 14.7556
+          },
+          "dense_compiled": {
+            "skipped": "guard (only compiled for B<=256, H<=2 to bound compile time)"
+          },
+          "kv_naive_cat": {
+            "skipped": "est_kv=18.75 GiB > 24.0 GiB guard"
+          },
+          "kv_static_buf": {
+            "median_ms": 1717.233,
+            "mean_ms": 1717.088,
+            "min_ms": 1715.651,
+            "p95_ms": 1718.379,
+            "max_ms": 1718.379,
+            "samples": 3,
+            "peak_alloc_gib": 26.0852
+          },
+          "speedup_kv_static_buf_vs_dense_eager": 1.814
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 2,
+          "batch_B": 64,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 768,
+          "est_kv_cache_gib": 2.25,
+          "est_dense_act_gib": 1.125,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.26,
+          "dense_eager": {
+            "median_ms": 654.652,
+            "mean_ms": 654.255,
+            "min_ms": 650.906,
+            "p95_ms": 656.808,
+            "max_ms": 656.808,
+            "samples": 4,
+            "peak_alloc_gib": 2.4959
+          },
+          "dense_compiled": {
+            "median_ms": 525.8,
+            "mean_ms": 525.358,
+            "min_ms": 523.489,
+            "p95_ms": 526.343,
+            "max_ms": 526.343,
+            "samples": 4,
+            "compile_wall_s": 0.793,
+            "peak_alloc_gib": 1.8131
+          },
+          "kv_naive_cat": {
+            "median_ms": 299.567,
+            "mean_ms": 299.718,
+            "min_ms": 297.75,
+            "p95_ms": 301.987,
+            "max_ms": 301.987,
+            "samples": 4,
+            "peak_alloc_gib": 4.8411
+          },
+          "kv_static_buf": {
+            "median_ms": 280.988,
+            "mean_ms": 281.041,
+            "min_ms": 280.369,
+            "p95_ms": 281.818,
+            "max_ms": 281.818,
+            "samples": 4,
+            "peak_alloc_gib": 3.3411
+          },
+          "speedup_dense_compiled_vs_dense_eager": 1.245,
+          "speedup_kv_naive_cat_vs_dense_eager": 2.185,
+          "speedup_kv_static_buf_vs_dense_eager": 2.33
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 2,
+          "batch_B": 256,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 768,
+          "est_kv_cache_gib": 9.0,
+          "est_dense_act_gib": 4.5,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.73,
+          "dense_eager": {
+            "median_ms": 2570.813,
+            "mean_ms": 2568.974,
+            "min_ms": 2562.096,
+            "p95_ms": 2572.173,
+            "max_ms": 2572.173,
+            "samples": 4,
+            "peak_alloc_gib": 7.7797
+          },
+          "dense_compiled": {
+            "median_ms": 2053.122,
+            "mean_ms": 2052.247,
+            "min_ms": 2043.351,
+            "p95_ms": 2059.393,
+            "max_ms": 2059.393,
+            "samples": 4,
+            "compile_wall_s": 2.317,
+            "peak_alloc_gib": 5.3169
+          },
+          "kv_naive_cat": {
+            "median_ms": 1163.027,
+            "mean_ms": 1164.069,
+            "min_ms": 1161.793,
+            "p95_ms": 1168.43,
+            "max_ms": 1168.43,
+            "samples": 4,
+            "peak_alloc_gib": 18.0624
+          },
+          "kv_static_buf": {
+            "median_ms": 1072.416,
+            "mean_ms": 1071.972,
+            "min_ms": 1068.582,
+            "p95_ms": 1074.472,
+            "max_ms": 1074.472,
+            "samples": 4,
+            "peak_alloc_gib": 12.0624
+          },
+          "speedup_dense_compiled_vs_dense_eager": 1.252,
+          "speedup_kv_naive_cat_vs_dense_eager": 2.21,
+          "speedup_kv_static_buf_vs_dense_eager": 2.397
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 2,
+          "batch_B": 800,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 768,
+          "est_kv_cache_gib": 28.125,
+          "est_dense_act_gib": 14.0625,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.01,
+          "dense_eager": {
+            "median_ms": 8030.462,
+            "mean_ms": 8032.121,
+            "min_ms": 8029.703,
+            "p95_ms": 8036.199,
+            "max_ms": 8036.199,
+            "samples": 3,
+            "peak_alloc_gib": 23.4749
+          },
+          "dense_compiled": {
+            "skipped": "guard (only compiled for B<=256, H<=2 to bound compile time)"
+          },
+          "kv_naive_cat": {
+            "skipped": "est_kv=28.12 GiB > 24.0 GiB guard"
+          },
+          "kv_static_buf": {
+            "skipped": "est_kv=28.12 GiB > 24.0 GiB guard"
+          }
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 5,
+          "batch_B": 64,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 1536,
+          "est_kv_cache_gib": 4.5,
+          "est_dense_act_gib": 2.25,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 105.02,
+          "dense_eager": {
+            "median_ms": 2824.139,
+            "mean_ms": 2823.516,
+            "min_ms": 2819.539,
+            "p95_ms": 2826.245,
+            "max_ms": 2826.245,
+            "samples": 4,
+            "peak_alloc_gib": 4.7822
+          },
+          "dense_compiled": {
+            "skipped": "guard (only compiled for B<=256, H<=2 to bound compile time)"
+          },
+          "kv_naive_cat": {
+            "median_ms": 833.364,
+            "mean_ms": 832.215,
+            "min_ms": 826.616,
+            "p95_ms": 835.514,
+            "max_ms": 835.514,
+            "samples": 4,
+            "peak_alloc_gib": 9.6275
+          },
+          "kv_static_buf": {
+            "median_ms": 711.436,
+            "mean_ms": 712.388,
+            "min_ms": 710.444,
+            "p95_ms": 716.235,
+            "max_ms": 716.235,
+            "samples": 4,
+            "peak_alloc_gib": 5.8782
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 3.389,
+          "speedup_kv_static_buf_vs_dense_eager": 3.97
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 5,
+          "batch_B": 256,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 1536,
+          "est_kv_cache_gib": 18.0,
+          "est_dense_act_gib": 9.0,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 104.82,
+          "dense_eager": {
+            "median_ms": 11133.331,
+            "mean_ms": 11138.557,
+            "min_ms": 11133.053,
+            "p95_ms": 11149.288,
+            "max_ms": 11149.288,
+            "samples": 3,
+            "peak_alloc_gib": 16.6918
+          },
+          "dense_compiled": {
+            "skipped": "guard (only compiled for B<=256, H<=2 to bound compile time)"
+          },
+          "kv_naive_cat": {
+            "median_ms": 3353.697,
+            "mean_ms": 3354.07,
+            "min_ms": 3345.671,
+            "p95_ms": 3362.842,
+            "max_ms": 3362.842,
+            "samples": 3,
+            "peak_alloc_gib": 36.0675
+          },
+          "kv_static_buf": {
+            "median_ms": 2768.227,
+            "mean_ms": 2768.063,
+            "min_ms": 2767.197,
+            "p95_ms": 2768.765,
+            "max_ms": 2768.765,
+            "samples": 3,
+            "peak_alloc_gib": 21.0683
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 3.32,
+          "speedup_kv_static_buf_vs_dense_eager": 4.022
+        },
+        {
+          "spec": "jepa_wm_droid_bf16",
+          "ctx_units": 1,
+          "horizon_H": 5,
+          "batch_B": 800,
+          "tokens_per_unit": 256,
+          "total_tokens_per_branch": 1536,
+          "est_kv_cache_gib": 56.25,
+          "est_dense_act_gib": 28.125,
+          "weight_gib": 0.4223,
+          "mem_available_before_gib": 106.25,
+          "dense_eager": {
+            "skipped": "est > 24.0 GiB guard"
+          },
+          "dense_compiled": {
+            "skipped": "guard (only compiled for B<=256, H<=2 to bound compile time)"
+          },
+          "kv_naive_cat": {
+            "skipped": "est_kv=56.25 GiB > 24.0 GiB guard"
+          },
+          "kv_static_buf": {
+            "skipped": "est_kv=56.25 GiB > 24.0 GiB guard"
+          }
+        }
+      ]
+    }
+  ]
+}

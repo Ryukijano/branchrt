@@ -1,0 +1,89 @@
+{
+  "status": "ok",
+  "timestamp_utc": "2026-12-29T10:16:27Z",
+  "device": "cuda",
+  "dtype_mode": "both",
+  "num_branches": 8,
+  "horizon": 3,
+  "num_patches": 256,
+  "source": {
+    "epoch": 315,
+    "top_level_keys": [
+      "predictor",
+      "opt",
+      "scaler",
+      "epoch"
+    ],
+    "num_tensors": 176,
+    "total_params": 228835328,
+    "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--facebook--jepa-wms/snapshots/9b9c41ef249466630dbf1a20e78391865d07b3b9/jepa_wm_droid.pth.tar",
+    "mem_available_gib": 106.99,
+    "inspect_json_parity": {
+      "verified": true,
+      "inspect_json_path": "/home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/jepa_wm_droid_inspect.json",
+      "expected_num_tensors": 176,
+      "actual_num_tensors": 176,
+      "expected_total_params": 228835328,
+      "actual_total_params": 228835328,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "shape_mismatches": {}
+    }
+  },
+  "determinism_fp32": {
+    "repeat_rollout_bitwise_equal": true,
+    "single_branch_identical_actions_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_max_abs_diff": 0.0,
+    "divergent_branch_0_vs_2_max_abs_diff": 0.8606183528900146
+  },
+  "determinism_bf16": {
+    "repeat_rollout_bitwise_equal": true,
+    "single_branch_identical_actions_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_bitwise_equal": true,
+    "batched_identical_branch_0_vs_1_max_abs_diff": 0.0,
+    "divergent_branch_0_vs_2_max_abs_diff": 0.8671875
+  },
+  "decision_invariance_bf16_vs_fp32": {
+    "top_k": 3,
+    "num_branches": 8,
+    "latent_max_abs_diff": 0.029902935028076172,
+    "latent_mean_abs_diff": 0.0031640201341360807,
+    "l1": {
+      "fp32_top1_idx": 2,
+      "bf16_top1_idx": 2,
+      "top1_match": true,
+      "fp32_elite": [
+        2,
+        0,
+        1
+      ],
+      "bf16_elite": [
+        2,
+        0,
+        1
+      ],
+      "elite_overlap_count": 3,
+      "elite_overlap_ratio": 1.0,
+      "score_max_abs_diff": 0.002764811972156167
+    },
+    "l2": {
+      "fp32_top1_idx": 2,
+      "bf16_top1_idx": 2,
+      "top1_match": true,
+      "fp32_elite": [
+        2,
+        0,
+        1
+      ],
+      "bf16_elite": [
+        2,
+        0,
+        1
+      ],
+      "elite_overlap_count": 3,
+      "elite_overlap_ratio": 1.0,
+      "score_max_abs_diff": 0.003506528213620186
+    }
+  }
+}

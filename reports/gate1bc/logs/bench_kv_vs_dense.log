@@ -1,0 +1,30 @@
+{"spec": "jepa_wm_droid_bf16", "H": 1, "B": 64, "dense_eager_ms": 251.217, "dense_compiled_ms": 202.562, "kv_naive_ms": 143.411, "kv_static_ms": 143.618, "est_kv_gib": 1.5}
+{"spec": "jepa_wm_droid_bf16", "H": 1, "B": 256, "dense_eager_ms": 997.324, "dense_compiled_ms": 785.689, "kv_naive_ms": 555.104, "kv_static_ms": 542.847, "est_kv_gib": 6.0}
+{"spec": "jepa_wm_droid_bf16", "H": 1, "B": 800, "dense_eager_ms": 3115.432, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": "est_kv=18.75 GiB > 24.0 GiB guard", "kv_static_ms": 1717.233, "est_kv_gib": 18.75}
+{"spec": "jepa_wm_droid_bf16", "H": 2, "B": 64, "dense_eager_ms": 654.652, "dense_compiled_ms": 525.8, "kv_naive_ms": 299.567, "kv_static_ms": 280.988, "est_kv_gib": 2.25}
+{"spec": "jepa_wm_droid_bf16", "H": 2, "B": 256, "dense_eager_ms": 2570.813, "dense_compiled_ms": 2053.122, "kv_naive_ms": 1163.027, "kv_static_ms": 1072.416, "est_kv_gib": 9.0}
+{"spec": "jepa_wm_droid_bf16", "H": 2, "B": 800, "dense_eager_ms": 8030.462, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": "est_kv=28.12 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=28.12 GiB > 24.0 GiB guard", "est_kv_gib": 28.125}
+{"spec": "jepa_wm_droid_bf16", "H": 5, "B": 64, "dense_eager_ms": 2824.139, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": 833.364, "kv_static_ms": 711.436, "est_kv_gib": 4.5}
+{"spec": "jepa_wm_droid_bf16", "H": 5, "B": 256, "dense_eager_ms": 11133.331, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": 3353.697, "kv_static_ms": 2768.227, "est_kv_gib": 18.0}
+{"spec": "jepa_wm_droid_bf16", "H": 5, "B": 800, "dense_eager_ms": "est > 24.0 GiB guard", "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": "est_kv=56.25 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=56.25 GiB > 24.0 GiB guard", "est_kv_gib": 56.25}
+Wrote /home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/bench_part1_droid_bf16.json
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 1, "B": 64, "dense_eager_ms": 433.824, "dense_compiled_ms": 422.678, "kv_naive_ms": 239.233, "kv_static_ms": 236.992, "est_kv_gib": 3.0234}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 1, "B": 256, "dense_eager_ms": 1696.327, "dense_compiled_ms": 1685.631, "kv_naive_ms": 931.276, "kv_static_ms": 916.066, "est_kv_gib": 12.0938}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 2, "B": 64, "dense_eager_ms": 1117.696, "dense_compiled_ms": 1094.106, "kv_naive_ms": 505.711, "kv_static_ms": 470.056, "est_kv_gib": 4.5352}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 2, "B": 256, "dense_eager_ms": 4418.982, "dense_compiled_ms": 4359.892, "kv_naive_ms": 1982.746, "kv_static_ms": 1845.491, "est_kv_gib": 18.1406}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 5, "B": 64, "dense_eager_ms": 4894.64, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": 1450.622, "kv_static_ms": 1215.188, "est_kv_gib": 9.0703}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 5, "B": 256, "dense_eager_ms": 19566.258, "dense_compiled_ms": "guard (only compiled for B<=256, H<=2 to bound compile time)", "kv_naive_ms": "est_kv=36.28 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=36.28 GiB > 24.0 GiB guard", "est_kv_gib": 36.2812}
+Wrote /home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/bench_part2_v258_bf16.json
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 1, "B": 800, "dense_eager_ms": 5478.605, "dense_compiled_ms": "compile disabled", "kv_naive_ms": "est_kv=37.79 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=37.79 GiB > 24.0 GiB guard", "est_kv_gib": 37.793}
+{"spec": "vjepa2_ac_upstream_258_bf16", "H": 2, "B": 800, "dense_eager_ms": 14174.907, "dense_compiled_ms": "compile disabled", "kv_naive_ms": "est_kv=56.69 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=56.69 GiB > 24.0 GiB guard", "est_kv_gib": 56.6895}
+Wrote /home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/bench_part3_v258_b800.json
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 1, "B": 64, "dense_eager_ms": 923.39, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 522.549, "kv_static_ms": 518.755, "est_kv_gib": 3.0352}
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 1, "B": 256, "dense_eager_ms": 3420.743, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 2094.899, "kv_static_ms": 2090.864, "est_kv_gib": 12.1406}
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 2, "B": 64, "dense_eager_ms": 2524.561, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 1109.833, "kv_static_ms": 1058.774, "est_kv_gib": 4.5527}
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 2, "B": 256, "dense_eager_ms": 9849.004, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 4366.135, "kv_static_ms": 4178.446, "est_kv_gib": 18.2109}
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 5, "B": 64, "dense_eager_ms": 10918.375, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 3128.253, "kv_static_ms": 2666.225, "est_kv_gib": 9.1055}
+{"spec": "vjepa2_ac_upstream_259_bf16", "H": 5, "B": 256, "dense_eager_ms": 42108.945, "dense_compiled_ms": "compile disabled", "kv_naive_ms": "est_kv=36.42 GiB > 24.0 GiB guard", "kv_static_ms": "est_kv=36.42 GiB > 24.0 GiB guard", "est_kv_gib": 36.4219}
+Wrote /home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/bench_part4_v259_bf16.json
+{"spec": "jepa_wm_droid_fp32", "H": 1, "B": 64, "dense_eager_ms": 2405.696, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 1288.881, "kv_static_ms": 1278.242, "est_kv_gib": 3.0}
+{"spec": "jepa_wm_droid_fp32", "H": 2, "B": 64, "dense_eager_ms": 5844.869, "dense_compiled_ms": "compile disabled", "kv_naive_ms": 2486.463, "kv_static_ms": 2550.655, "est_kv_gib": 4.5}
+Wrote /home/aimsgroupuol/projects/branchrt/integrations/vjepa2_ac/bench_part5_droid_fp32.json

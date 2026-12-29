@@ -1,0 +1,297 @@
+{
+  "env": {
+    "timestamp_utc": "2026-12-28T10:50:49Z",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "device_name": "NVIDIA GB10",
+    "compute_capability": [
+      12,
+      1
+    ],
+    "mem_available_start_gib": 99.94,
+    "max_est_gib_guard": 24.0,
+    "ctx_units": 1,
+    "horizons": [
+      1,
+      2,
+      5
+    ],
+    "batches": [
+      64,
+      256
+    ],
+    "warmup": 1,
+    "iters": 3,
+    "note": "Synthetic random weights matching exact dimensions \u2014 measures kernel/memory economics only, not task accuracy. Encoder pass is excluded (amortized once per obs)."
+  },
+  "suite": [
+    {
+      "spec": {
+        "name": "vjepa2_ac_upstream_259_bf16",
+        "num_layers": 24,
+        "dim": 1024,
+        "num_heads": 16,
+        "mlp_ratio": 4.0,
+        "tokens_per_unit": 259,
+        "dtype": "bf16",
+        "use_adaln": false,
+        "source": "upstream facebookresearch/vjepa2 vit_ac_predictor (use_extrinsics=True)"
+      },
+      "weight_gib": 0.5631,
+      "compile_status": "disabled",
+      "kv_vs_dense_equivalence_max_abs_diff": 0.09375,
+      "rows": [
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 1,
+          "batch_B": 64,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 518,
+          "est_kv_cache_gib": 3.0352,
+          "est_dense_act_gib": 0.7588,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 98.52,
+          "dense_eager": {
+            "median_ms": 923.39,
+            "mean_ms": 932.931,
+            "min_ms": 879.614,
+            "p95_ms": 995.79,
+            "max_ms": 995.79,
+            "samples": 3,
+            "peak_alloc_gib": 1.7139
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "median_ms": 522.549,
+            "mean_ms": 518.883,
+            "min_ms": 482.019,
+            "p95_ms": 552.081,
+            "max_ms": 552.081,
+            "samples": 3,
+            "peak_alloc_gib": 4.2011
+          },
+          "kv_static_buf": {
+            "median_ms": 518.755,
+            "mean_ms": 528.378,
+            "min_ms": 518.36,
+            "p95_ms": 548.02,
+            "max_ms": 548.02,
+            "samples": 3,
+            "peak_alloc_gib": 4.1492
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 1.767,
+          "speedup_kv_static_buf_vs_dense_eager": 1.78
+        },
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 1,
+          "batch_B": 256,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 518,
+          "est_kv_cache_gib": 12.1406,
+          "est_dense_act_gib": 3.0352,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 98.22,
+          "dense_eager": {
+            "median_ms": 3420.743,
+            "mean_ms": 3460.49,
+            "min_ms": 3402.349,
+            "p95_ms": 3558.377,
+            "max_ms": 3558.377,
+            "samples": 3,
+            "peak_alloc_gib": 5.1323
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "median_ms": 2094.899,
+            "mean_ms": 1988.847,
+            "min_ms": 1763.403,
+            "p95_ms": 2108.24,
+            "max_ms": 2108.24,
+            "samples": 3,
+            "peak_alloc_gib": 14.9102
+          },
+          "kv_static_buf": {
+            "median_ms": 2090.864,
+            "mean_ms": 2039.796,
+            "min_ms": 1932.504,
+            "p95_ms": 2096.019,
+            "max_ms": 2096.019,
+            "samples": 3,
+            "peak_alloc_gib": 14.9141
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 1.633,
+          "speedup_kv_static_buf_vs_dense_eager": 1.636
+        },
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 2,
+          "batch_B": 64,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 777,
+          "est_kv_cache_gib": 4.5527,
+          "est_dense_act_gib": 1.1382,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 97.56,
+          "dense_eager": {
+            "median_ms": 2524.561,
+            "mean_ms": 2510.244,
+            "min_ms": 2470.42,
+            "p95_ms": 2535.751,
+            "max_ms": 2535.751,
+            "samples": 3,
+            "peak_alloc_gib": 2.4085
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "median_ms": 1109.833,
+            "mean_ms": 1121.075,
+            "min_ms": 1108.558,
+            "p95_ms": 1144.833,
+            "max_ms": 1144.833,
+            "samples": 3,
+            "peak_alloc_gib": 8.7468
+          },
+          "kv_static_buf": {
+            "median_ms": 1058.774,
+            "mean_ms": 1056.818,
+            "min_ms": 1048.481,
+            "p95_ms": 1063.199,
+            "max_ms": 1063.199,
+            "samples": 3,
+            "peak_alloc_gib": 5.7404
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 2.275,
+          "speedup_kv_static_buf_vs_dense_eager": 2.384
+        },
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 2,
+          "batch_B": 256,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 777,
+          "est_kv_cache_gib": 18.2109,
+          "est_dense_act_gib": 4.5527,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 95.32,
+          "dense_eager": {
+            "median_ms": 9849.004,
+            "mean_ms": 9871.945,
+            "min_ms": 9845.624,
+            "p95_ms": 9921.206,
+            "max_ms": 9921.206,
+            "samples": 3,
+            "peak_alloc_gib": 7.9117
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "median_ms": 4366.135,
+            "mean_ms": 4381.294,
+            "min_ms": 4285.103,
+            "p95_ms": 4492.645,
+            "max_ms": 4492.645,
+            "samples": 3,
+            "peak_alloc_gib": 33.2057
+          },
+          "kv_static_buf": {
+            "median_ms": 4178.446,
+            "mean_ms": 4180.482,
+            "min_ms": 4122.909,
+            "p95_ms": 4240.091,
+            "max_ms": 4240.091,
+            "samples": 3,
+            "peak_alloc_gib": 21.0645
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 2.256,
+          "speedup_kv_static_buf_vs_dense_eager": 2.357
+        },
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 5,
+          "batch_B": 64,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 1554,
+          "est_kv_cache_gib": 9.1055,
+          "est_dense_act_gib": 2.2764,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 94.45,
+          "dense_eager": {
+            "median_ms": 10918.375,
+            "mean_ms": 10925.875,
+            "min_ms": 10896.426,
+            "p95_ms": 10962.824,
+            "max_ms": 10962.824,
+            "samples": 3,
+            "peak_alloc_gib": 4.5972
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "median_ms": 3128.253,
+            "mean_ms": 3128.239,
+            "min_ms": 3125.261,
+            "p95_ms": 3131.203,
+            "max_ms": 3131.203,
+            "samples": 3,
+            "peak_alloc_gib": 17.8498
+          },
+          "kv_static_buf": {
+            "median_ms": 2666.225,
+            "mean_ms": 2670.697,
+            "min_ms": 2572.115,
+            "p95_ms": 2773.751,
+            "max_ms": 2773.751,
+            "samples": 3,
+            "peak_alloc_gib": 10.2571
+          },
+          "speedup_kv_naive_cat_vs_dense_eager": 3.49,
+          "speedup_kv_static_buf_vs_dense_eager": 4.095
+        },
+        {
+          "spec": "vjepa2_ac_upstream_259_bf16",
+          "ctx_units": 1,
+          "horizon_H": 5,
+          "batch_B": 256,
+          "tokens_per_unit": 259,
+          "total_tokens_per_branch": 1554,
+          "est_kv_cache_gib": 36.4219,
+          "est_dense_act_gib": 9.1055,
+          "weight_gib": 0.5631,
+          "mem_available_before_gib": 94.15,
+          "dense_eager": {
+            "median_ms": 42108.945,
+            "mean_ms": 42227.438,
+            "min_ms": 41206.484,
+            "p95_ms": 43366.883,
+            "max_ms": 43366.883,
+            "samples": 3,
+            "peak_alloc_gib": 16.642
+          },
+          "dense_compiled": {
+            "skipped": "compile disabled"
+          },
+          "kv_naive_cat": {
+            "skipped": "est_kv=36.42 GiB > 24.0 GiB guard"
+          },
+          "kv_static_buf": {
+            "skipped": "est_kv=36.42 GiB > 24.0 GiB guard"
+          }
+        }
+      ]
+    }
+  ]
+}

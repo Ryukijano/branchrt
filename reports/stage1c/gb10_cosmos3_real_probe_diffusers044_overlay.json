@@ -1,0 +1,36 @@
+{
+  "status": "ok",
+  "probe_kind": "full_checkpoint_load",
+  "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Edge-Policy-DROID/snapshots/acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+  "device": "cuda",
+  "config_num_hidden_layers": 28,
+  "patched_layers": 28,
+  "nano_36l_bytes_per_token": 147456,
+  "mem_available_gib": 109.45,
+  "runtime_environment": {
+    "python_version": "3.11.15",
+    "torch_version": "2.11.0+cu130",
+    "diffusers_version": "0.44.0",
+    "diffusers_origin": "/home/aimsgroupuol/AIMSgeneral/vendor/diffusers044-py311/diffusers/__init__.py",
+    "transformers_version": "5.27.1",
+    "huggingface_hub_version": "2.8.0"
+  },
+  "cosmos3_constructor_support": {
+    "hidden_act": true,
+    "qk_norm_for_text": true,
+    "use_und_k_norm_for_gen": true,
+    "action_gen": true,
+    "backbone_type": false,
+    "temporal_compression_factor": false
+  },
+  "probe_expected_bytes_per_token_bf16": 114688,
+  "checkpoint_coverage": {
+    "checkpoint_key_count": 549,
+    "model_key_count": 549,
+    "overlapping_key_count": 549,
+    "checkpoint_only_key_count": 0,
+    "model_only_key_count": 0,
+    "meta_param_count_materialized": 0,
+    "semantic_checkpoint_validation_complete": true
+  }
+}

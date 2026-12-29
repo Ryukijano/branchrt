@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "probe_kind": "full_checkpoint_structural_partial_coverage",
+  "checkpoint_path": "/home/aimsgroupuol/.cache/huggingface/hub/models--nvidia--Cosmos3-Edge-Policy-DROID/snapshots/acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+  "device": "cuda",
+  "config_num_hidden_layers": 28,
+  "patched_layers": 28,
+  "nano_36l_bytes_per_token": 147456,
+  "mem_available_gib": 109.44,
+  "probe_expected_bytes_per_token_bf16": 114688,
+  "checkpoint_coverage": {
+    "checkpoint_key_count": 549,
+    "model_key_count": 628,
+    "overlapping_key_count": 516,
+    "checkpoint_only_key_count": 33,
+    "model_only_key_count": 112,
+    "meta_param_count_materialized": 112,
+    "semantic_checkpoint_validation_complete": false
+  }
+}

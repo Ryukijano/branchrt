@@ -154,3 +154,20 @@ Raw probe output: [cosmos3_snapshot_probe_gb10.json](file:///D:/Projects/branchr
 | **Estimated Peak Total (latent MPC, winner-only tiled VAE)** | **~`36–40 GiB`** | **~`44–58 GiB`** | Feasible only with headroom + no competing jobs; **FP8/INT8 quantization drops transformer to ~`14 GiB`**, recommended before multi-branch live load! |
 
 > **Recommended next real-weight step:** Run full-weight multi-branch onboarding first on the already-cached **`models--nvidia--Cosmos3-Edge-Policy-DROID`** (`8.54 GiB` total, 28-layer `Cosmos3OmniTransformer`, `hidden=2048`, `action_dim=64`), then quantize or load `Cosmos3-Nano` (`28.26 GiB`) in an isolated window.
+
+---
+
+## 5. Stage 1C Runtime Addendum — Cosmos3-Edge Real Checkpoint (`2026-12-29`)
+
+The original Stage 1C runtime analysis above was performed against the older diffusers `0.39.x` lineage. A later real-checkpoint probe of `Cosmos3-Edge-Policy-DROID` showed that this stale runtime is the root cause of the partial state-dict coverage: `549` checkpoint keys vs `628` model keys, `516` overlapping keys, `112` meta tensors materialized, and `semantic_checkpoint_validation_complete = false` (`reports/stage1c/gb10_cosmos3_real_probe.json`).
+
+Using a non-mutating diffusers `0.44.0` overlay (`integrations/cosmos3/install_diffusers044_overlay.sh`, exact 42-package lock in `requirements-diffusers044-overlay.txt`), the same Edge checkpoint now loads with exact coverage on DGX Spark (`reports/stage1c/gb10_cosmos3_real_probe_diffusers044_overlay.json`):
+
+- Python `3.11.15`, torch `2.11.0+cu130`, diffusers `0.44.0`, transformers `5.27.1`, huggingface-hub `2.8.0`;
+- `28/28` configured layers patched;
+- checkpoint/model keys `549/549`, overlap `549`, checkpoint-only `0`, model-only `0`;
+- meta tensors materialized `0`;
+- `semantic_checkpoint_validation_complete = true`;
+- Edge expected BF16 UND KV cost: `114,688 B/token` (28 layers), distinct from the 36-layer Nano reference `147,456 B/token`.
+
+This closes the Stage 1C checkpoint-loading/version-compatibility gap. It does not change the earlier memory/decode-cache measurements, does not execute a full 36-layer Nano runtime load, and does not constitute an end-to-end generation-quality benchmark. Warnings about `backbone_type` and `temporal_compression_factor` remain expected because those are Omni pipeline/mRoPE configuration fields rather than `Cosmos3OmniTransformer` constructor fields in upstream diffusers `0.44.0`.

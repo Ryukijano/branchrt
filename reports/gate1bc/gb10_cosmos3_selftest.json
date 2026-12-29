@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "mode": "self_test",
+  "has_diffusers": false,
+  "nano_36l_bytes_per_token": 147456,
+  "captured_bytes": 1280,
+  "ref_vs_reuse_max_abs_diff": 0.0,
+  "cap_vs_reuse_bitwise_equal": true,
+  "divergent_branch_max_abs_diff": 0.0123291015625
+}
