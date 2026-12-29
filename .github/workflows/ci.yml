@@ -73,6 +73,7 @@ jobs:
           PYTHONPATH: crates/branchrt-py/python
         run: |
           python integrations/vjepa2_ac/jepa_wm_native_adapter.py --self-test
+          python integrations/cosmos3/cosmos3_native_adapter.py --self-test
           python -m pytest integrations/vjepa2_ac/tests integrations/cosmos3/tests -q
       - name: Run kernel reference & harness self-tests
         run: |
@@ -115,7 +116,7 @@ jobs:
           wheels = glob.glob("crates/branchrt-py/dist/*.whl")
           assert wheels, "maturin produced no wheel in crates/branchrt-py/dist"
           subprocess.check_call(
-              [sys.executable, "-m", "pip", "install", "pytest", *wheels]
+              [sys.executable, "-m", "pip", "install", "pytest", "numpy", *wheels]
           )
           subprocess.check_call(
               [
@@ -134,7 +135,8 @@ jobs:
         run: |
           python -m pytest crates/branchrt-py/tests_py -v --strict-markers -rs
           python integrations/vjepa2_ac/jepa_wm_native_adapter.py --self-test
-          python -m pytest integrations/vjepa2_ac/tests -v --strict-markers -rs
+          python integrations/cosmos3/cosmos3_native_adapter.py --self-test
+          python -m pytest integrations/vjepa2_ac/tests integrations/cosmos3/tests -v --strict-markers -rs
       - uses: actions/upload-artifact@v4
         with:
           name: branchrt-wheel-${{ matrix.target }}
