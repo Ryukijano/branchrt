@@ -10,12 +10,14 @@
 name = "branchrt-kv-gather-rs"
 version = "0.1.1"
 description = "Single-launch multi-layer KV slot gather/scatter with optional int8 symmetric quant (cuda-oxide Rust SIMT)"
-license = "Apache-2.0"
+license = "Apache-2.0 OR MIT"
 tags = ["kv-cache", "gather-scatter", "int8-quant", "cuda-oxide", "sm_121a"]
 
 [kernel]
-# The CUDA C++ fallback exposes the tvm-ffi-compatible C ABI used for hub
-# builds (identical symbol signatures across both tracks).
+# The CUDA C++ fallback exposes the plain C ABI consumed by hub builds. The
+# ATen `torch-ext` binding lives in the edition-6 package
+# (integrations/hf_kernels/branchrt_kv_gather/); a `tvm-ffi` binding is a
+# planned follow-up, not part of the current package.
 backend = "cuda"
 entry-point = "kv_slot_gather_scatter_6d"
 shared-lib = "libkv_gather_scatter.so"

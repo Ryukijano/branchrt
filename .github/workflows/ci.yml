@@ -89,10 +89,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
       - uses: PyO3/maturin-action@v1
         with:
           working-directory: crates/branchrt-py
           args: --release --out dist --target ${{ matrix.target }}
+      # Portable wheel install: glob via Python so the same step works on
+      # Windows (no POSIX glob) and Linux.
+      - name: Install built wheel
+        shell: python
+        run: |
+          import glob
+          import subprocess
+          import sys
+          wheels = glob.glob("crates/branchrt-py/dist/*.whl")
+          assert wheels, "maturin produced no wheel in crates/branchrt-py/dist"
+          subprocess.check_call(
+              [sys.executable, "-m", "pip", "install", "pytest", *wheels]
+          )
+      - name: Assert native extension is present
+        run: python -c "import branchrt; assert branchrt._NATIVE_AVAILABLE, 'native module missing'"
+      - name: Run full Python tests (no @native skips)
+        run: python -m pytest crates/branchrt-py/tests_py/test_api_layers.py crates/branchrt-py/tests_py/test_bindings.py -v --strict-markers -rs
       - uses: actions/upload-artifact@v4
         with:
           name: branchrt-wheel-${{ matrix.target }}
