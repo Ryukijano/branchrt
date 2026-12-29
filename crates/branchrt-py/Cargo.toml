@@ -20,6 +20,7 @@ crate-type = ["rlib", "cdylib"]
 branchrt-core = { version = "0.1.0", path = "../branchrt-core" }
 branchrt-sched = { version = "0.1.0", path = "../branchrt-sched" }
 branchrt-arena = { version = "0.1.0", path = "../branchrt-arena" }
+branchrt-cuda-sys = { version = "0.1.0", path = "../branchrt-cuda-sys" }
 # PyO3 is OPTIONAL and OFF by default: the pure-Rust contract (handles,
 # structured errors, DLPack validation, mock engine path) compiles and tests
 # with `cargo test --offline` on hosts without a crates.io cache. Maturin

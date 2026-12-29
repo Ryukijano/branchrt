@@ -67,7 +67,7 @@ jobs:
       - name: Run branchrt-py pure-Python tests
         env:
           PYTHONPATH: crates/branchrt-py/python
-        run: python -m pytest crates/branchrt-py/tests_py/test_api_layers.py crates/branchrt-py/tests_py/test_bindings.py -q
+        run: python -m pytest crates/branchrt-py/tests_py -q
       - name: Run kernel reference & harness self-tests
         run: |
           python crates/branchrt-kernels/traj-risk-rs/verify_spark.py --self-test
@@ -111,10 +111,21 @@ jobs:
           subprocess.check_call(
               [sys.executable, "-m", "pip", "install", "pytest", *wheels]
           )
+          subprocess.check_call(
+              [
+                  sys.executable,
+                  "-m",
+                  "pip",
+                  "install",
+                  "torch",
+                  "--index-url",
+                  "https://download.pytorch.org/whl/cpu",
+              ]
+          )
       - name: Assert native extension is present
-        run: python -c "import branchrt; assert branchrt._NATIVE_AVAILABLE, 'native module missing'"
+        run: python -c "import branchrt; assert branchrt._NATIVE_AVAILABLE, 'native module missing'; assert branchrt.CallbackEngine is not None; assert branchrt.validate_dlpack_capsule is not None"
       - name: Run full Python tests (no @native skips)
-        run: python -m pytest crates/branchrt-py/tests_py/test_api_layers.py crates/branchrt-py/tests_py/test_bindings.py -v --strict-markers -rs
+        run: python -m pytest crates/branchrt-py/tests_py -v --strict-markers -rs
       - uses: actions/upload-artifact@v4
         with:
           name: branchrt-wheel-${{ matrix.target }}

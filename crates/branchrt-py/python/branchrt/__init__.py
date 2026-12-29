@@ -1,9 +1,10 @@
 """BranchRT Python package.
 
 The compiled extension (`branchrt._native`, built by Maturin with
-`--features python`, abi3-py39) provides `Engine`, `ModelHandle`,
-`StateHandle`, `ExecToken`, `RolloutResult`, `BranchError`,
-`validate_dlpack_import`, and `error_codes`.
+`--features python`, abi3-py39) provides `Engine`, `CallbackEngine`,
+`ModelHandle`, `StateHandle`, `ExecToken`, `RolloutResult`, `BranchError`,
+`validate_dlpack_import`, `inspect_dlpack_capsule`, `validate_dlpack_capsule`,
+`cuda_dlpack_available`, and `error_codes`.
 
 The pure-Python helpers here (descriptor builders, error-code constants) work
 without the extension so descriptor construction and tests can run on hosts
@@ -15,24 +16,32 @@ from __future__ import annotations
 try:  # pragma: no cover - exercised in tests_py when built
     from ._native import (  # noqa: F401
         BranchError,
+        CallbackEngine,
         Engine,
         ExecToken,
         ModelHandle,
         RolloutResult,
         StateHandle,
+        cuda_dlpack_available,
         error_codes,
+        inspect_dlpack_capsule,
+        validate_dlpack_capsule,
         validate_dlpack_import,
     )
 
     _NATIVE_AVAILABLE = True
 except ImportError:  # extension not built yet
     BranchError = None  # type: ignore[assignment]
+    CallbackEngine = None  # type: ignore[assignment]
     Engine = None  # type: ignore[assignment]
     ExecToken = None  # type: ignore[assignment]
     ModelHandle = None  # type: ignore[assignment]
     RolloutResult = None  # type: ignore[assignment]
     StateHandle = None  # type: ignore[assignment]
+    cuda_dlpack_available = None  # type: ignore[assignment]
     error_codes = None  # type: ignore[assignment]
+    inspect_dlpack_capsule = None  # type: ignore[assignment]
+    validate_dlpack_capsule = None  # type: ignore[assignment]
     validate_dlpack_import = None  # type: ignore[assignment]
     _NATIVE_AVAILABLE = False
 
@@ -129,12 +138,16 @@ from .api import (  # noqa: E402, F401
 
 __all__ = [
     "BranchError",
+    "CallbackEngine",
     "Engine",
     "ExecToken",
     "ModelHandle",
     "RolloutResult",
     "StateHandle",
+    "cuda_dlpack_available",
     "error_codes",
+    "inspect_dlpack_capsule",
+    "validate_dlpack_capsule",
     "validate_dlpack_import",
     "dlpack_desc",
     "dlpack_expect",

@@ -20,9 +20,10 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Mapping, Sequence
 
 try:
-    from . import _NATIVE_AVAILABLE
+    from . import _NATIVE_AVAILABLE, CallbackEngine
 except ImportError:  # pragma: no cover - defensive when imported standalone
     _NATIVE_AVAILABLE = False
+    CallbackEngine = None
 
 VALID_LAYERS: tuple[str, ...] = (
     "model_acceleration",
@@ -732,6 +733,54 @@ class WorldStateRef:
     metadata: Mapping[str, Any] = field(default_factory=dict)
 
 
+_REQUIRED_CALLBACK_METHODS: tuple[str, ...] = (
+    "encode",
+    "fork_meta",
+    "step_batch",
+    "score_batch",
+)
+
+
+def _is_callback_adapter(model: Any) -> bool:
+    return all(callable(getattr(model, name, None)) for name in _REQUIRED_CALLBACK_METHODS)
+
+
+def _obs_to_specs(obs: Any) -> list[tuple[str, str, list[int]]]:
+    if (
+        isinstance(obs, Sequence)
+        and not isinstance(obs, (str, bytes))
+        and len(obs) > 0
+        and all(
+            isinstance(item, (tuple, list))
+            and len(item) == 3
+            and isinstance(item[0], str)
+            and isinstance(item[1], str)
+            and isinstance(item[2], Sequence)
+            and not isinstance(item[2], (str, bytes))
+            for item in obs
+        )
+    ):
+        return [
+            (name, dtype, [int(d) for d in shape])
+            for name, dtype, shape in obs
+        ]
+    if isinstance(obs, Mapping):
+        specs: list[tuple[str, str, list[int]]] = []
+        for k, v in obs.items():
+            if (
+                isinstance(v, (tuple, list))
+                and len(v) == 2
+                and isinstance(v[0], str)
+                and isinstance(v[1], Sequence)
+                and not isinstance(v[1], (str, bytes))
+            ):
+                specs.append((str(k), v[0], [int(d) for d in v[1]]))
+            else:
+                specs.append((str(k), "f32", [1]))
+        return specs or [("obs", "f32", [1])]
+    return [("obs", "f32", [1])]
+
+
 class WorldEngine:
     """Layer-3 branched-planning API surface with honest backend gating.
 
@@ -739,8 +788,10 @@ class WorldEngine:
       - ``backend="cuda"``: raises ``NotImplementedError`` (real CUDA rollout
         engine is not yet wired into this Python API).
       - ``backend="native"``: raises ``RuntimeError`` when ``branchrt._native``
-        is unbuilt, or ``NotImplementedError`` when built (PyObject CUDA model
-        adapter not yet wired).
+        is unbuilt, raises ``NotImplementedError`` when ``model`` does not
+        implement the callback adapter contract (``encode``, ``fork_meta``,
+        ``step_batch``, ``score_batch``), or runs in ``native_callback`` mode
+        backed by ``CallbackEngine``.
       - ``backend="auto"`` / ``backend="schema"``: metadata & validation mode
         (``encode``/``fork`` track validated state metadata; ``rollout``/``rank``
         raise ``NotImplementedError``).
@@ -769,33 +820,53 @@ class WorldEngine:
                 "backend='cuda' is not yet implemented for WorldEngine; "
                 "refusing to silently fall back to mock or schema mode."
             )
-        if backend == "native":
-            if not _NATIVE_AVAILABLE:
-                raise RuntimeError(
-                    "backend='native' requested but branchrt._native is not built; "
-                    "refusing to silently fall back."
-                )
-            raise NotImplementedError(
-                "branchrt._native is loaded, but real model-backed WorldEngine execution "
-                "(PyCallbackAdapter + CUDA rollout kernels) is not yet implemented; "
-                "use branchrt.Engine for low-level native mock contracts."
-            )
 
         self.model = model
         self.state_schema = state_schema
         self.memory_budget = memory_budget
         self.requested_backend = backend
-        self._mode = "mock" if backend == "mock" else "schema"
         self._next_id = 1
-        self._warnings: tuple[str, ...] = (
-            (
-                "Running in explicit synthetic backend='mock' mode; no real GPU execution occurs.",
+        self._native_engine: Any = None
+        self._state_handles: dict[str, Any] = {}
+
+        if backend == "native":
+            if not _NATIVE_AVAILABLE or CallbackEngine is None:
+                raise RuntimeError(
+                    "backend='native' requested but branchrt._native is not built; "
+                    "refusing to silently fall back."
+                )
+            if not _is_callback_adapter(model):
+                raise NotImplementedError(
+                    "branchrt._native is loaded, but model does not implement the "
+                    "callback adapter contract (callable encode, fork_meta, step_batch, "
+                    "score_batch); refusing to silently fall back."
+                )
+            budget = memory_budget if memory_budget is not None else (1 << 30)
+            model_id = (
+                state_schema.model_name
+                if state_schema is not None
+                else getattr(model, "model_id", None)
             )
-            if self._mode == "mock"
-            else (
-                "Running in metadata-only 'schema' mode; rollout() and rank() require an implemented backend.",
+            if not isinstance(model_id, str) or not model_id.strip():
+                model_id = None
+            self.memory_budget = budget
+            self._native_engine = CallbackEngine(model, budget, model_id=model_id)
+            self._mode = "native_callback"
+            self._warnings: tuple[str, ...] = (
+                "Running in native_callback mode via branchrt._native.CallbackEngine; "
+                "Python callbacks execute under Rust ledger/scheduler control (no real CUDA kernels).",
             )
-        )
+        else:
+            self._mode = "mock" if backend == "mock" else "schema"
+            self._warnings = (
+                (
+                    "Running in explicit synthetic backend='mock' mode; no real GPU execution occurs.",
+                )
+                if self._mode == "mock"
+                else (
+                    "Running in metadata-only 'schema' mode; rollout() and rank() require an implemented backend.",
+                )
+            )
 
     def _alloc_id(self, prefix: str) -> str:
         ident = f"{prefix}-{self._next_id}"
@@ -803,7 +874,7 @@ class WorldEngine:
         return ident
 
     def capabilities(self) -> dict[str, Any]:
-        """Returns honest capability flags distinguishing schema, mock, and CUDA."""
+        """Returns honest capability flags distinguishing schema, mock, native_callback, and CUDA."""
         return {
             "requested_backend": self.requested_backend,
             "mode": self._mode,
@@ -812,6 +883,7 @@ class WorldEngine:
             "cuda_world_engine_implemented": False,
             "supports_real_gpu_rollout": False,
             "supports_mock_rollout": self._mode == "mock",
+            "supports_native_callback_rollout": self._mode == "native_callback",
             "supports_prefix_share_metadata": (
                 self.state_schema.has_shareable_prefix() if self.state_schema is not None else False
             ),
@@ -821,8 +893,26 @@ class WorldEngine:
         }
 
     def encode(self, obs: Any) -> WorldStateRef:
-        """Encodes observation metadata into a frozen root state reference."""
+        """Encodes observation metadata (or delegates to native callback) into a frozen root state."""
         schema_name = self.state_schema.model_name if self.state_schema is not None else None
+        if self._mode == "native_callback":
+            obs_specs = _obs_to_specs(obs)
+            handle = self._native_engine.create_state(obs_specs)
+            state_id = f"state-{handle.id}"
+            self._state_handles[state_id] = handle
+            return WorldStateRef(
+                state_id=state_id,
+                mode=self._mode,
+                schema_name=schema_name,
+                frozen=True,
+                parent_id=None,
+                metadata={
+                    "obs_type": type(obs).__name__,
+                    "obs_specs": obs_specs,
+                    "handle_id": handle.id,
+                    "handle_gen": handle.generation,
+                },
+            )
         meta: dict[str, Any] = {"obs_type": type(obs).__name__}
         if isinstance(obs, Mapping):
             meta["obs_keys"] = sorted(str(k) for k in obs.keys())
@@ -844,6 +934,33 @@ class WorldEngine:
         prefix_shared = (
             self.state_schema.has_shareable_prefix() if self.state_schema is not None else False
         )
+        if self._mode == "native_callback":
+            parent_handle = self._state_handles.get(state.state_id)
+            if parent_handle is None:
+                raise KeyError(f"unknown native state handle {state.state_id!r}")
+            kid_handles = self._native_engine.fork_state(parent_handle, count)
+            obs_specs = state.metadata.get("obs_specs", [("obs", "f32", [1])])
+            refs: list[WorldStateRef] = []
+            for idx, kh in enumerate(kid_handles):
+                branch_id = f"branch-{kh.id}"
+                self._state_handles[branch_id] = kh
+                refs.append(
+                    WorldStateRef(
+                        state_id=branch_id,
+                        mode=self._mode,
+                        schema_name=state.schema_name,
+                        frozen=False,
+                        parent_id=state.state_id,
+                        metadata={
+                            "branch_index": idx,
+                            "prefix_shared_metadata": prefix_shared,
+                            "obs_specs": obs_specs,
+                            "handle_id": kh.id,
+                            "handle_gen": kh.generation,
+                        },
+                    )
+                )
+            return refs
         return [
             WorldStateRef(
                 state_id=self._alloc_id("branch"),
@@ -859,9 +976,62 @@ class WorldEngine:
             for idx in range(count)
         ]
 
-    def rollout(self, branches: Sequence[WorldStateRef], actions: Sequence[Any]) -> dict[str, Any]:
+    def execute_rollout(
+        self,
+        *,
+        num_candidates: int,
+        horizon: int = 1,
+        action_repeat: int = 1,
+        chunk_size: int | None = None,
+        seed: int = 0,
+        storage_dtype: str = "f32",
+        obs: Sequence[tuple[str, str, Sequence[int]]] | None = None,
+        transfer_policy: Mapping[str, Any] | None = None,
+        max_step_calls: int | None = None,
+        goal_id: str = "py_goal",
+        objective: str = "mean_neg_l1",
+        token: Any = None,
+    ) -> Any:
+        """Executes a full ``encode -> fork -> step -> score`` rollout on ``CallbackEngine``."""
+        if self._mode != "native_callback":
+            raise NotImplementedError(
+                "WorldEngine.execute_rollout requires backend='native' with a callback adapter; "
+                f"current mode is {self._mode!r}."
+            )
+        req: dict[str, Any] = {
+            "num_candidates": num_candidates,
+            "horizon": horizon,
+            "action_repeat": action_repeat,
+            "seed": seed,
+            "storage_dtype": storage_dtype,
+            "obs": [
+                (str(name), str(dtype), [int(d) for d in shape])
+                for name, dtype, shape in (obs or [("obs", "f32", [1])])
+            ],
+            "goal_id": goal_id,
+            "objective": objective,
+        }
+        if chunk_size is not None:
+            req["chunk_size"] = chunk_size
+        if transfer_policy is not None:
+            req["transfer_policy"] = dict(transfer_policy)
+        if max_step_calls is not None:
+            req["max_step_calls"] = max_step_calls
+        return self._native_engine.execute(req, token=token)
+
+    def rollout(
+        self,
+        branches: Sequence[WorldStateRef],
+        actions: Sequence[Any],
+        *,
+        horizon: int = 1,
+        chunk_size: int | None = None,
+        seed: int = 0,
+        storage_dtype: str = "f32",
+        transfer_policy: Mapping[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """Rolls out branches under actions (raises in ``schema`` mode)."""
-        if self._mode != "mock":
+        if self._mode not in ("mock", "native_callback"):
             raise NotImplementedError(
                 "WorldEngine.rollout requires an implemented execution backend; "
                 f"current mode is {self._mode!r} (no real CUDA backend available, and no silent fallback)."
@@ -872,7 +1042,47 @@ class WorldEngine:
             raise ValueError(
                 f"actions length ({len(actions)}) must match branches length ({len(branches)})"
             )
-        futures: list[dict[str, Any]] = []
+        if self._mode == "native_callback":
+            obs_specs = branches[0].metadata.get("obs_specs", [("obs", "f32", [1])])
+            res = self.execute_rollout(
+                num_candidates=len(branches),
+                horizon=horizon,
+                chunk_size=chunk_size,
+                seed=seed,
+                storage_dtype=storage_dtype,
+                obs=obs_specs,
+                transfer_policy=transfer_policy,
+            )
+            futures: list[dict[str, Any]] = []
+            for idx, branch in enumerate(branches):
+                score = res.scores[idx] if idx < len(res.scores) else None
+                unc = res.uncertainties[idx] if idx < len(res.uncertainties) else None
+                futures.append(
+                    {
+                        "branch_id": branch.state_id,
+                        "branch_index": idx,
+                        "score_fp32": float(score) if score is not None else float("nan"),
+                        "uncertainty": float(unc) if unc is not None else None,
+                        "mode": "native_callback",
+                    }
+                )
+            return {
+                "mode": "native_callback",
+                "real_gpu_executed": False,
+                "num_branches": len(branches),
+                "exec_id": res.exec_id,
+                "status": res.status,
+                "chunk_size": res.chunk_size,
+                "completed_candidates": res.completed_candidates,
+                "peak_accounted_bytes": res.peak_accounted_bytes,
+                "host_copy_bytes": res.host_copy_bytes,
+                "host_sync_ops": res.host_sync_ops,
+                "step_calls": res.step_calls,
+                "zero_leak": res.zero_leak,
+                "futures": futures,
+            }
+
+        futures = []
         for idx, (branch, action) in enumerate(zip(branches, actions)):
             if callable(self.model):
                 val = self.model(branch, action)
@@ -904,7 +1114,7 @@ class WorldEngine:
         top_k: int | None = None,
     ) -> dict[str, Any]:
         """Ranks rollout futures with deterministic lowest-index tie-breaking."""
-        if self._mode != "mock":
+        if self._mode not in ("mock", "native_callback"):
             raise NotImplementedError(
                 "WorldEngine.rank requires an implemented execution backend; "
                 f"current mode is {self._mode!r}."
@@ -929,7 +1139,7 @@ class WorldEngine:
         scored.sort(key=lambda t: (-t[2], t[0]))
         limit = len(scored) if top_k is None else max(0, min(top_k, len(scored)))
         return {
-            "mode": "mock",
+            "mode": self._mode,
             "real_gpu_executed": False,
             "tie_break": "lowest_index",
             "score_dtype": "fp32",

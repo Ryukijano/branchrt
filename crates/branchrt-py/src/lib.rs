@@ -28,9 +28,12 @@
 #![warn(missing_docs)]
 
 pub mod dlpack;
+pub mod dlpack_capsule;
 pub mod engine;
 pub mod errors;
 pub mod handles;
 
+#[cfg(feature = "python")]
+pub mod callback;
 #[cfg(feature = "python")]
 pub mod python;

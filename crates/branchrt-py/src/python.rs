@@ -5,7 +5,8 @@
 //! [`BranchError`] to the `branchrt.BranchError` exception with the stable
 //! `ErrorCode`. No scheduling or arena logic lives here.
 
-use std::sync::Mutex;
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex};
 
 use pyo3::create_exception;
 use pyo3::exceptions::PyException;
@@ -17,10 +18,11 @@ use branchrt_core::ids::{ExecId, StateHandle, StateId};
 use branchrt_core::ledger::MemoryLedgerConfig;
 use branchrt_core::policy::{PrecisionPolicy, RetentionPolicy, TransferPolicy};
 use branchrt_core::{BranchError, GoalSpec, ObjectiveSpec};
-use branchrt_sched::executor::ExecutionRequest;
+use branchrt_sched::executor::{ExecutionRequest, ExecutionResult, ExecutionStatus};
 use branchrt_sched::mock::MockAdapter;
 use branchrt_sched::{CancelMode, CancellationToken};
 
+use crate::callback::PyCallbackAdapter;
 use crate::dlpack::{parse_dtype, DlpackImport, ImportExpectation};
 use crate::engine::{AdapterFactory, EngineInner, MockAdapterFactory};
 use crate::errors::StructuredError;
@@ -248,12 +250,7 @@ impl PyEngine {
         py: Python<'_>,
         obs: Vec<(String, String, Vec<usize>)>,
     ) -> PyResult<PyStateHandle> {
-        let specs: Vec<TensorSpec> = obs
-            .into_iter()
-            .map(|(name, dtype, shape)| {
-                parse_dtype_str(&dtype).map(|dt| TensorSpec::new(name, dt, shape))
-            })
-            .collect::<PyResult<_>>()?;
+        let specs = parse_obs_specs(obs)?;
         // Lock *inside* the Ungil closure: `MutexGuard` is !Send and cannot
         // be held across `allow_threads`.
         let inner = &self.inner;
@@ -339,26 +336,251 @@ impl PyEngine {
         let inner = &self.inner;
         let res = py.allow_threads(move || inner.lock().expect("engine mutex").execute(&req, &tok));
         match res {
-            Ok(r) => Ok(PyRolloutResult {
-                exec_id: r.exec_id.get(),
-                status: match r.status {
-                    branchrt_sched::executor::ExecutionStatus::Completed => "completed",
-                    branchrt_sched::executor::ExecutionStatus::Cancelled => "cancelled",
-                }
-                .to_string(),
-                chunk_size: r.chunk_size,
-                completed_candidates: r.completed_candidates,
-                scores: r.scores,
-                uncertainties: r.uncertainties,
-                peak_accounted_bytes: r.peak_accounted_bytes,
-                host_copy_bytes: r.host_copy_bytes,
-                host_sync_ops: r.host_sync_ops,
-                step_calls: r.step_calls,
-                zero_leak: r.zero_leak,
-            }),
+            Ok(r) => Ok(execution_result_to_py(r)),
             Err(e) => Err(to_py_err(py, &e)),
         }
     }
+}
+
+/// Rollout engine backed by a Python world-model adapter (`PyCallbackAdapter`).
+///
+/// Enforces Invariant D4 structurally: every blocking entry point releases the
+/// GIL via `py.allow_threads`, while Python callbacks re-acquire the GIL inside
+/// `PyCallbackAdapter`. `cancel` reads a separate `tokens` map so it never
+/// blocks on the engine mutex while `execute` is in flight.
+#[pyclass(name = "CallbackEngine")]
+pub struct PyCallbackEngine {
+    inner: Mutex<EngineInner<PyCallbackAdapter>>,
+    tokens: Arc<Mutex<BTreeMap<ExecId, CancellationToken>>>,
+}
+
+#[pymethods]
+impl PyCallbackEngine {
+    /// Creates an engine driving `adapter` under the five-bucket ledger.
+    #[new]
+    #[pyo3(signature = (
+        adapter,
+        budget_bytes,
+        safety_margin_bytes = 0,
+        arch = "gb10_sm121",
+        model_id = None,
+        fixed_bytes = 0,
+        per_candidate_bytes = 4096,
+        action_dim = 1,
+        host_sync_ops_per_step = 0,
+    ))]
+    #[allow(clippy::too_many_arguments)]
+    fn new(
+        py: Python<'_>,
+        adapter: Py<PyAny>,
+        budget_bytes: u64,
+        safety_margin_bytes: u64,
+        arch: &str,
+        model_id: Option<&str>,
+        fixed_bytes: u64,
+        per_candidate_bytes: u64,
+        action_dim: usize,
+        host_sync_ops_per_step: u32,
+    ) -> PyResult<Self> {
+        let arch = parse_arch(arch)?;
+        let ledger = MemoryLedgerConfig::new(arch, budget_bytes, safety_margin_bytes, None)
+            .map_err(|e| PyErr::new::<pyo3::exceptions::PyValueError, _>(e.to_string()))?;
+        let resolved_model_id = match model_id {
+            Some(id) => id.to_string(),
+            None => adapter
+                .bind(py)
+                .getattr("model_id")
+                .ok()
+                .and_then(|v| v.extract::<String>().ok())
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or_else(|| "python-callback".to_string()),
+        };
+        let cb_adapter = py_err(
+            py,
+            PyCallbackAdapter::new(
+                resolved_model_id,
+                adapter,
+                Some(fixed_bytes),
+                Some(per_candidate_bytes),
+                Some(action_dim),
+                Some(host_sync_ops_per_step),
+            ),
+        )?;
+        Ok(Self {
+            inner: Mutex::new(EngineInner::new(cb_adapter, ledger)),
+            tokens: Arc::new(Mutex::new(BTreeMap::new())),
+        })
+    }
+
+    /// Model handle for the bound Python callback adapter.
+    pub fn model_handle(&self, py: Python<'_>) -> PyModelHandle {
+        let inner = &self.inner;
+        let model_id = py.allow_threads(move || {
+            inner
+                .lock()
+                .expect("callback engine mutex")
+                .model_id()
+                .as_str()
+                .to_string()
+        });
+        PyModelHandle { model_id }
+    }
+
+    /// Encodes `obs` (list of `(name, dtype_str, shape)` tuples) via
+    /// `adapter.encode`. GIL released around engine lock.
+    pub fn create_state(
+        &self,
+        py: Python<'_>,
+        obs: Vec<(String, String, Vec<usize>)>,
+    ) -> PyResult<PyStateHandle> {
+        let specs = parse_obs_specs(obs)?;
+        let inner = &self.inner;
+        let h = py.allow_threads(move || {
+            inner
+                .lock()
+                .expect("callback engine mutex")
+                .create_state(&specs)
+        });
+        py_err(py, h).map(PyStateHandle::from_core)
+    }
+
+    /// Forks `parent` into `n_branches` child state handles via
+    /// `adapter.fork_meta`.
+    pub fn fork_state(
+        &self,
+        py: Python<'_>,
+        parent: &PyStateHandle,
+        n_branches: usize,
+    ) -> PyResult<Vec<PyStateHandle>> {
+        let h = parent.to_core();
+        let inner = &self.inner;
+        let out = py.allow_threads(move || {
+            inner
+                .lock()
+                .expect("callback engine mutex")
+                .fork_state(&h, n_branches)
+        });
+        py_err(py, out).map(|v| v.into_iter().map(PyStateHandle::from_core).collect())
+    }
+
+    /// Releases a state handle; stale handles raise `BranchError`
+    /// (`code == "handle_expired"`).
+    pub fn release_state(&self, py: Python<'_>, handle: &PyStateHandle) -> PyResult<()> {
+        let h = handle.to_core();
+        let inner = &self.inner;
+        py_err(
+            py,
+            py.allow_threads(move || {
+                inner
+                    .lock()
+                    .expect("callback engine mutex")
+                    .release_state(&h)
+            }),
+        )
+    }
+
+    /// Creates a caller-held cancellation token, pre-bound to the exec id the
+    /// next `execute` call will be assigned.
+    pub fn new_token(&self, py: Python<'_>) -> PyExecToken {
+        let inner = &self.inner;
+        let (exec_id, token) = py.allow_threads(move || {
+            let guard = inner.lock().expect("callback engine mutex");
+            (guard.next_exec_id().get(), guard.new_token())
+        });
+        PyExecToken {
+            exec_id: Some(exec_id),
+            token,
+        }
+    }
+
+    /// ExecId the next `execute` call will be assigned.
+    pub fn next_exec_id(&self, py: Python<'_>) -> u64 {
+        let inner = &self.inner;
+        py.allow_threads(move || {
+            inner
+                .lock()
+                .expect("callback engine mutex")
+                .next_exec_id()
+                .get()
+        })
+    }
+
+    /// Requests cancellation of `exec_id`; `False` if unknown/finished.
+    ///
+    /// Reads only the separate `tokens` map so it never blocks on the engine
+    /// mutex while `execute` is running (Invariant D4).
+    pub fn cancel(&self, exec_id: u64, mode: &str) -> PyResult<bool> {
+        let m = parse_cancel_mode(mode)?;
+        let map = self.tokens.lock().expect("tokens mutex");
+        match map.get(&ExecId::new(exec_id)) {
+            Some(t) => {
+                t.cancel(m);
+                Ok(true)
+            }
+            None => Ok(false),
+        }
+    }
+
+    /// Executes a chunked rollout against the Python callback adapter with
+    /// the GIL released around Rust orchestration.
+    #[pyo3(signature = (request, token = None))]
+    pub fn execute(
+        &self,
+        py: Python<'_>,
+        request: &Bound<'_, PyDict>,
+        token: Option<&PyExecToken>,
+    ) -> PyResult<PyRolloutResult> {
+        let req = build_request(request)?;
+        let tok = token.map(|t| t.token.clone()).unwrap_or_default();
+        let inner = &self.inner;
+        let tokens = &self.tokens;
+        let res = py.allow_threads(move || {
+            let mut guard = inner.lock().expect("callback engine mutex");
+            let predicted = guard.next_exec_id();
+            {
+                let mut map = tokens.lock().expect("tokens mutex");
+                map.insert(predicted, tok.clone());
+            }
+            let out = guard.execute(&req, &tok);
+            {
+                let mut map = tokens.lock().expect("tokens mutex");
+                map.remove(&predicted);
+            }
+            out
+        });
+        match res {
+            Ok(r) => Ok(execution_result_to_py(r)),
+            Err(e) => Err(to_py_err(py, &e)),
+        }
+    }
+}
+
+fn execution_result_to_py<M>(r: ExecutionResult<M>) -> PyRolloutResult {
+    PyRolloutResult {
+        exec_id: r.exec_id.get(),
+        status: match r.status {
+            ExecutionStatus::Completed => "completed",
+            ExecutionStatus::Cancelled => "cancelled",
+        }
+        .to_string(),
+        chunk_size: r.chunk_size,
+        completed_candidates: r.completed_candidates,
+        scores: r.scores,
+        uncertainties: r.uncertainties,
+        peak_accounted_bytes: r.peak_accounted_bytes,
+        host_copy_bytes: r.host_copy_bytes,
+        host_sync_ops: r.host_sync_ops,
+        step_calls: r.step_calls,
+        zero_leak: r.zero_leak,
+    }
+}
+
+fn parse_obs_specs(obs: Vec<(String, String, Vec<usize>)>) -> PyResult<Vec<TensorSpec>> {
+    obs.into_iter()
+        .map(|(name, dtype, shape)| {
+            parse_dtype_str(&dtype).map(|dt| TensorSpec::new(name, dt, shape))
+        })
+        .collect()
 }
 
 fn parse_arch(s: &str) -> PyResult<branchrt_core::DeviceArch> {
@@ -421,12 +643,29 @@ fn build_request(d: &Bound<'_, PyDict>) -> PyResult<ExecutionRequest> {
         .map(|v| v.extract())
         .transpose()?
         .unwrap_or_default();
-    let obs_specs = obs
-        .into_iter()
-        .map(|(name, dtype, shape)| {
-            parse_dtype_str(&dtype).map(|dt| TensorSpec::new(name, dt, shape))
-        })
-        .collect::<PyResult<Vec<_>>>()?;
+    let obs_specs = parse_obs_specs(obs)?;
+    let goal_id: String = get("goal_id")?
+        .map(|v| v.extract())
+        .transpose()?
+        .unwrap_or_else(|| "py_goal".to_string());
+    let objective_str: String = get("objective")?
+        .map(|v| v.extract())
+        .transpose()?
+        .unwrap_or_else(|| "mean_neg_l1".to_string());
+    let objective = match objective_str.as_str() {
+        "mean_neg_l1" => ObjectiveSpec::MeanNegL1 { view_weights: None },
+        "neg_mse_last_step" => ObjectiveSpec::NegMseLastStep,
+        "counterfactual_contrast" => ObjectiveSpec::CounterfactualContrast,
+        "weighted_return" => ObjectiveSpec::WeightedReturn {
+            gamma: 0.99,
+            uncertainty_penalty: 0.0,
+        },
+        other => {
+            return Err(PyErr::new::<pyo3::exceptions::PyValueError, _>(format!(
+                "unknown objective {other:?}"
+            )));
+        }
+    };
     let precision = PrecisionPolicy::with_fp32_accum(parse_dtype_str(&storage)?);
     Ok(ExecutionRequest {
         obs_specs,
@@ -439,11 +678,11 @@ fn build_request(d: &Bound<'_, PyDict>) -> PyResult<ExecutionRequest> {
         retention_policy: RetentionPolicy::FinalOnly,
         seed,
         goal: GoalSpec {
-            goal_id: "py_goal".to_string(),
+            goal_id,
             target_steps: None,
             layout: TensorSpec::new("goal", precision.storage_dtype, vec![1]),
         },
-        objective: ObjectiveSpec::MeanNegL1 { view_weights: None },
+        objective,
         max_step_calls,
     })
 }
@@ -552,11 +791,24 @@ fn error_codes() -> Vec<&'static str> {
 fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("BranchError", m.py().get_type::<BranchErrorPy>())?;
     m.add_class::<PyEngine>()?;
+    m.add_class::<PyCallbackEngine>()?;
     m.add_class::<PyModelHandle>()?;
     m.add_class::<PyStateHandle>()?;
     m.add_class::<PyRolloutResult>()?;
     m.add_class::<PyExecToken>()?;
     m.add_function(wrap_pyfunction!(validate_dlpack_import, m)?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::dlpack_capsule::py_capsule::inspect_dlpack_capsule,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::dlpack_capsule::py_capsule::validate_dlpack_capsule,
+        m
+    )?)?;
+    m.add_function(wrap_pyfunction!(
+        crate::dlpack_capsule::py_capsule::cuda_dlpack_available_py,
+        m
+    )?)?;
     m.add_function(wrap_pyfunction!(error_codes, m)?)?;
     Ok(())
 }

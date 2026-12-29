@@ -39,6 +39,7 @@ version = "0.1.0"
 dependencies = [
  "branchrt-arena",
  "branchrt-core",
+ "branchrt-cuda-sys",
  "branchrt-sched",
  "pyo3",
 ]
