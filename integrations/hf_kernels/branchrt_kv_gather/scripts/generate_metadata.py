@@ -103,12 +103,82 @@ def build_metadata(
     }
 
 
+def _validate_upstream_metadata(variant_dir: Path, data: dict) -> list[str]:
+    """Validate upstream `huggingface/kernels` Nix-built `metadata.json` and base64 digests."""
+    import base64
+
+    errors: list[str] = []
+    for key in ("id", "name", "version", "license", "backend", "digest"):
+        if key not in data:
+            errors.append(f"missing required key: {key}")
+    if errors:
+        return errors
+
+    if not isinstance(data["id"], str) or not data["id"].strip():
+        errors.append("id must be a non-empty string")
+    if not isinstance(data["name"], str) or not data["name"].strip():
+        errors.append("name must be a non-empty string")
+    if isinstance(data["version"], bool) or not isinstance(data["version"], int) or data["version"] < 0:
+        errors.append("version must be a non-negative integer")
+    if not isinstance(data["license"], str) or not data["license"].strip():
+        errors.append("license must be a non-empty string")
+
+    backend = data["backend"]
+    if not isinstance(backend, dict) or not isinstance(backend.get("type"), str) or not backend["type"].strip():
+        errors.append("backend must be an object with non-empty 'type'")
+    elif "archs" in backend and backend["archs"] is not None:
+        archs = backend["archs"]
+        if not isinstance(archs, list) or not all(isinstance(a, str) and a for a in archs):
+            errors.append("backend.archs must be a list of non-empty strings")
+
+    provenance = data.get("provenance")
+    if provenance is not None and not isinstance(provenance, dict):
+        errors.append("provenance must be an object when present")
+
+    digest = data["digest"]
+    if not isinstance(digest, dict):
+        errors.append("digest must be an object")
+        return errors
+
+    alg = digest.get("algorithm")
+    if alg not in ("sha256", "sha512"):
+        errors.append(f"unsupported digest.algorithm: {alg!r}")
+        return errors
+
+    files = digest.get("files")
+    if not isinstance(files, dict) or not files:
+        errors.append("digest.files must be a non-empty mapping")
+        return errors
+
+    hash_fn = getattr(hashlib, alg)
+    for rel_path, expected_b64 in files.items():
+        if not isinstance(rel_path, str) or not isinstance(expected_b64, str):
+            errors.append(f"invalid digest entry: {rel_path!r}")
+            continue
+        rel = Path(rel_path)
+        if rel.is_absolute() or ".." in rel.parts:
+            errors.append(f"unsafe relative path in digest.files: {rel_path}")
+            continue
+        artifact = variant_dir / rel
+        if not artifact.is_file():
+            errors.append(f"missing artifact listed in digest.files: {rel_path}")
+            continue
+        actual_b64 = base64.b64encode(hash_fn(artifact.read_bytes()).digest()).decode("ascii")
+        if actual_b64 != expected_b64:
+            errors.append(f"digest mismatch for {rel_path}: expected {expected_b64}, got {actual_b64}")
+
+    return errors
+
+
 def validate_metadata_file(variant_dir: Path) -> list[str]:
     """Validate `metadata.json` fields and verify all artifact SHA-256 digests."""
     meta_path = variant_dir / "metadata.json"
     if not meta_path.is_file():
         return [f"missing {meta_path}"]
     data = json.loads(meta_path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and isinstance(data.get("backend"), dict):
+        return _validate_upstream_metadata(variant_dir, data)
+
     errors: list[str] = []
 
     required = (
