@@ -175,7 +175,7 @@ Standalone kernels stay decoupled from the BranchRT runtime workspace so they re
 
 **Mandatory Upstream Audit Rule:**
 Before designing or promoting any custom kernel, audit mature upstream ecosystems (**NVIDIA Warp, cuRobo, CCCL/CUB, FlashAttention-2/3, FlashInfer, cuBLASLt, `kernels-community-rs`, and `torch.compile`**). **Never headline eager-only speedups** when `torch.compile` matches the kernel!
-- *Verified Aire L40S evidence (`reports/crossarch/CROSSARCH_STATUS.md`, job `10234184`):* K1 contiguous `group_size=128` quant is **`1.040–1.044×`** vs `torch.compile` (separate-layer compiled loop **`0.998×` parity**), K1 dequant is **`1.026–1.058×`**, while K2 Mode A is **`1.797×`** vs `torch.compile` (`6.809 ms → 3.790 ms`). Eager-only `6–16×` figures are diagnostic, never public headlines.
+- *Verified Aire L40S evidence (`reports/crossarch/CROSSARCH_STATUS.md`, job `10234184`):* K1 contiguous `group_size=128` quant is **`1.040–1.044×`** vs `torch.compile` (separate-layer compiled loop **`0.998×` parity**), K1 dequant is **`1.026–1.058×`**, while fair `fp16` re-benchmarking of K2 Mode A (job `10267615`) measured **`0.899×`** vs `torch.compile` (`torch.compile` `3.434 ms` vs BranchRT `3.820 ms`, `669.1 GB/s`; pre-fix `1.797×` retired). Eager-only `6–16×` figures are diagnostic, never public headlines.
 
 ---
 
@@ -184,8 +184,8 @@ Before designing or promoting any custom kernel, audit mature upstream ecosystem
 | Host / Hardware | Arch / Memory | Assigned Role | Current Status (2026-12-28) |
 |---|---|---|---|
 | **DGX Spark** (`spark-1240-tailscale`) | `GB10 sm_121a`, 128 GB unified LPDDR5X (`273 GB/s` nom., `231.9 GB/s` meas. triad), 24 MB L2 | Interactive dev, `cuda-oxide` builds, **`Cosmos3-Nano` cached locally**, bandwidth-bound profiling (`MemAvailable ≥ 25 GiB`) | Live (CUDA `13.0.88`, driver `580.173.02`, K1/RoPE/K2 verified) |
-| **Aire** (Slurm) | `L40S sm_89`, 48 GB GDDR6 (`864 GB/s`), 96 MB L2 | Discrete-VRAM & L2 cache-cliff checks, full 4-tool sanitizer sweeps, `torch.compile` baselines | Live via WSL/Slurm (jobs `10222840`, `10234184`, `10234204` green) |
-| **Calder** (Slurm) | `H200 NVL sm_90`, 141 GB HBM3e (`4.8 TB/s`), 50 MB L2 | Final Hopper HBM3e rooflines & 1B scaling tests | Job `1387192` submitted/pending (*no H200 result yet*) |
+| **Aire** (Slurm) | `L40S sm_89`, 48 GB GDDR6 (`864 GB/s`), 96 MB L2 | Discrete-VRAM & L2 cache-cliff checks, full 4-tool sanitizer sweeps, `torch.compile` baselines | Live via WSL/Slurm (jobs `10222840`, `10234184`, `10234204`, `10267615` green — fair `fp16` K2 + hoisted-pointer RoPE + 4/4 sanitizers) |
+| **Calder** (Slurm) | `H200 NVL sm_90`, 141 GB HBM3e (`4.8 TB/s`), 50 MB L2 | Final Hopper HBM3e rooflines & 1B scaling tests | Post-opt job `1427560` **completed** `2026-12-28T01:40:36Z` (`1387192` retained as pre-opt history) |
 | **Isambard-AI** | `GH200 sm_90`, 95 GiB usable HBM3e (`4.0 TB/s`) | Historical RoboJEPA 22M/1B baseline host; real checkpoint runs when reopened | Logins closed until **2027-01-05** (*blocked*) |
 | **Local Laptop** (Windows) | CPU / local CUDA 12.8 | Zero-dep `branchrt-core` cargo tests/clippy, pure-Python `api.py` & reference `pytest`, doc synthesis | Live (`cargo 1.100.1`, `Python 3.13.16`, `pytest 9.2.0`) |
 
@@ -196,7 +196,7 @@ Before designing or promoting any custom kernel, audit mature upstream ecosystem
 
 **DLPack Boundary Caveats:**
 1. Preserve exact `device_code` distinction (`DL_CUDA = 2` vs `DL_CUDA_MANAGED = 13` vs `DL_CPU = 1` vs `DL_CUDA_HOST = 3`).
-2. Propagate `DLPACK_FLAG_BITMASK_READ_ONLY (0x80)` on exported immutable prefix views (`TextConditioningKv`, committed shared KV prefixes).
+2. Propagate `DLPACK_FLAG_BITMASK_READ_ONLY (0x01)` on exported immutable prefix views (`TextConditioningKv`, committed shared KV prefixes).
 3. Fail closed on dtype/alignment/stride mismatch (`ShapeOrStrideMismatch`) — **never** run silent `.contiguous()` or implicit float casts.
 4. Keep idempotent refcounted deleters bound to stream-ordered completion events (no `Drop`-time free while kernels remain in flight).
 

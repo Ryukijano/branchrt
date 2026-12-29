@@ -93,4 +93,4 @@ Cluster validation scripts are in `integrations/cluster/` (`cuda_validate.sh` + 
 
 ## License / status
 
-Research-grade pre-1.0 software. Kernel specs in `crates/branchrt-kernels/SPEC_KV_GATHER_SCATTER.md`; architecture blueprint in `docs/architecture_blueprint.md`.
+Research-grade pre-1.0 software. Kernel specs in `crates/branchrt-kernels/SPEC_KV_GATHER_SCATTER.md`; architecture blueprint in `docs/architecture_blueprint.md` (revised architecture/status: [`docs/REVISED_ARCHITECTURE_2026-12-28.md`](docs/REVISED_ARCHITECTURE_2026-12-28.md)).

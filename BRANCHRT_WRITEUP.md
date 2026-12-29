@@ -1,7 +1,7 @@
 # BranchRT execution write-up
 
 Date: 2026-12-26  
-Status: **DGX Spark + Aire L40S implementation evidence complete; Calder H200 queued; HF/cutile/Isambard externally blocked**
+Status: **DGX Spark + Aire L40S implementation evidence complete; Calder H200 post-opt job `1427560` completed (`2026-12-28T01:40:36Z`); HF/cutile/Isambard externally blocked**
 
 ## 1. What was built
 
@@ -38,7 +38,7 @@ GPU and benchmark workloads were run remotely, not on the local workstation:
 
 - DGX Spark / GB10 through `spark-1240-tailscale`
 - Aire L40S through the already-authenticated Perch/WSL connection
-- Calder H200 job submitted through the same Perch connection
+- Calder H200 post-opt job `1427560` completed through the same Perch connection (`2026-12-28T01:40:36Z`; partial baselines/sanitizers — `torch.compile` baselines blocked on `Python.h`, `memcheck` only)
 
 The final runtime workspace verification on Spark was:
 
@@ -142,7 +142,7 @@ L40S theoretical memory bandwidth is roughly 864 GB/s. Achieving around 670 GB/s
 |---|---:|
 | axial RoPE/KV, GB10 original run | 13.255 ms |
 | axial RoPE/KV, GB10 rerun | 15.414 ms |
-| axial RoPE/KV, L40S | 4.095 ms |
+| axial RoPE/KV, L40S (job `10267615`, hoisted pointer tables) | 4.021 ms |
 | K2, GB10, B=1024 | 156.52 ms |
 | K2, L40S, B=256 | 3.809 ms |
 
@@ -181,7 +181,7 @@ K1 post-optimization sanitizer sweep: Aire job `10234204` ran memcheck, racechec
 
 Yes, with precise caveats.
 
-The strongest evidence is not the 10x-style speedup by itself. Eager PyTorch baselines can be slow because they allocate temporary tensors and perform multiple unfused memory passes. The stronger evidence is correctness plus memory bandwidth: K1 dequant, axial RoPE/KV, and K2 all reach roughly **670 GB/s** on L40S. The `torch.compile` comparison also shows an important boundary: TorchInductor is already excellent at simple dense quant/dequant, so BranchRT only earns a performance claim after the optimized group-128 path was measured against it.
+The strongest evidence is not the 10x-style speedup by itself. Eager PyTorch baselines can be slow because they allocate temporary tensors and perform multiple unfused memory passes. The stronger evidence is correctness plus memory bandwidth: K1 dequant and K2 reach roughly **670 GB/s** on L40S, and axial RoPE/KV reaches **686.8 GB/s**. The `torch.compile` comparison also shows an important boundary: TorchInductor is already excellent at simple dense quant/dequant, so BranchRT only earns a performance claim after the optimized group-128 path was measured against it.
 
 What is good now:
 
@@ -192,7 +192,7 @@ What is good now:
 
 What is not yet proven:
 
-- H200 performance, because the Calder job is still queued.
+- H200 `torch.compile` baselines and the remaining three sanitizer tools (only `memcheck` ran in Calder job `1427560`).
 - K1 quant performance beyond the optimized contiguous group-size-128 fast path; other group sizes and non-contiguous layouts still need measurement or optimization.
 - Rust cuda-oxide performance parity with the CUDA C++ fallback.
 - cutile-rs correctness or performance, because compilation is toolchain-blocked.
@@ -359,7 +359,7 @@ SHA256:
 ## 11. Recommended next steps
 
 1. Generalize the K1 quant optimization beyond contiguous group-size-128 or clearly document that the compile-level performance claim is limited to that fast path.
-2. Repair the Calder Python 3.9/`Python.h` env (ideally aligning PyTorch to `2.11`) and re-run fair fp16 K2, hoisted-pointer RoPE, and full 4-tool sanitizers on L40S and H200.
+2. Repair the Calder Python 3.9/`Python.h` env (ideally aligning PyTorch to `2.11`) and re-run fair fp16 K2, hoisted-pointer RoPE, and full 4-tool sanitizers on H200. The L40S re-run is complete (job `10267615`); only H200 remains.
 3. If H200 confirms the same bandwidth pattern, treat the CUDA fallback kernels as cross-architecture validated, while keeping the quant fast-path scope explicit.
 4. Tune the K1 Rust cuda-oxide dequant path toward the CUDA C++ fallback.
 5. Provision a CUDA >= 13.2/tileiras environment or Nix kernel-builder environment before attempting K2 cutile compilation.
