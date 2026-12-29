@@ -74,7 +74,7 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 | `crates/branchrt-arena` | Immutable prefix slabs, CoW block tables, ring buffers, async event-gated staging, DLPack 1.x descriptors — 29/29 tests |
 | `crates/branchrt-cuda-sys` | CUDA driver/runtime FFI leaf crate, `DLManagedTensorVersioned` C-ABI exporter/deleter, retirement ring — 6/6 tests |
 | `crates/branchrt-sched` | Memory-budget admission, chunk planning, deterministic RNG/ranking, Stage 2B conformal branch-and-verify, cancellation, trace export — 34/34 tests |
-| `crates/branchrt-mcp` | Typed schema for 10 control-plane tools, `SchedulerExecutionService` over `branchrt-sched::Engine`, proto schema-of-record — 18/18 tests |
+| `crates/branchrt-mcp` | Typed schema for 10 control-plane tools, `SchedulerExecutionService` over `branchrt-sched::Engine`, stdio MCP JSON-RPC 2.0 + CLI binary, proto schema-of-record — 23/23 tests |
 | `crates/branchrt-py` | PyO3 bindings (`Engine`, `CallbackEngine`, `WorldEngine` native bridge, `dltensor_versioned` PyCapsule validator) — 20/20 Rust tests |
 | `crates/branchrt-kernels` | K1 CUDA/cuda-oxide kernels, references, verification harnesses |
 | `crates/branchrt-kernels/axial-rope-kv-rs` | Fused axial RoPE + KV append kernel |
@@ -84,7 +84,7 @@ The earlier pre-optimization job `1387192` is retained in `reports/crossarch/cal
 | `reports/` | Archived benchmark JSON, sanitizer logs, cross-architecture evidence |
 | `BRANCHRT_WRITEUP.md` | Full engineering narrative write-up |
 
-Workspace: **121 tests passing** (`branchrt-arena`, `branchrt-core`, `branchrt-cuda-sys`, `branchrt-mcp`, `branchrt-py`, `branchrt-sched`), `clippy -D warnings` clean (including `branchrt-py --features python`), `cargo fmt --check` clean.
+Workspace: **126 tests passing** (`branchrt-arena`, `branchrt-core`, `branchrt-cuda-sys`, `branchrt-mcp`, `branchrt-py`, `branchrt-sched`), `clippy -D warnings` clean (including `branchrt-py --features python`), `cargo fmt --check` clean.
 
 ## Why this exists
 
