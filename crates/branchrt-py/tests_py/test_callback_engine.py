@@ -327,7 +327,7 @@ def test_callback_engine_pre_cancelled_and_cross_thread_cancel():
 
     def canceller():
         assert in_chunk.wait(timeout=5.0)
-        cancel_results.append(eng.cancel(target_exec_id, "graceful_chunk"))
+        cancel_results.append(eng2.cancel(target_exec_id, "graceful_chunk"))
         proceed.set()
 
     eng2 = branchrt.CallbackEngine(
