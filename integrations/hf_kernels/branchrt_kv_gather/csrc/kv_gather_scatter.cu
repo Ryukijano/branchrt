@@ -16,6 +16,7 @@
 
 #include <cstdint>
 #include <cmath>
+#include <cstring>
 
 namespace {
 
@@ -103,12 +104,51 @@ __host__ __device__ __forceinline__ int64_t elem_size_bytes(int dtype) {
 }
 
 __host__ __device__ __forceinline__ bool is_aligned_16(const void* p) {
-    return (reinterpret_cast<uintptr_t>(p) & 15ULL) == 0ULL;
+    return p != nullptr && (reinterpret_cast<uintptr_t>(p) & 15ULL) == 0ULL;
+}
+
+__host__ __device__ __forceinline__ bool is_aligned_8(const void* p) {
+    return p != nullptr && (reinterpret_cast<uintptr_t>(p) & 7ULL) == 0ULL;
 }
 
 struct Strides6 {
     int64_t s[6];
 };
+
+struct FastDiv32 {
+    uint32_t d;
+    uint32_t m;
+    uint32_t s;
+
+    __device__ __forceinline__ void divmod(uint32_t n, uint32_t& q, uint32_t& r) const {
+        if (d == 1u) {
+            q = n;
+            r = 0u;
+        } else {
+            const uint32_t t = __umulhi(m, n);
+            q = (t + ((n - t) >> 1)) >> s;
+            r = n - q * d;
+        }
+    }
+};
+
+__host__ __device__ __forceinline__ FastDiv32 make_fast_div32(uint32_t d) {
+    if (d <= 1u) {
+        return FastDiv32{1u, 0u, 0u};
+    }
+    uint32_t l = 0u;
+    uint32_t tmp = d - 1u;
+    while (tmp > 0u) {
+        tmp >>= 1;
+        ++l;
+    }
+    if ((d & (d - 1u)) == 0u) {
+        return FastDiv32{d, 0u, l - 1u};
+    }
+    const uint64_t rem = ((1ULL << l) - static_cast<uint64_t>(d)) << 32;
+    const uint32_t m = static_cast<uint32_t>(rem / static_cast<uint64_t>(d) + 1ULL);
+    return FastDiv32{d, m, l - 1u};
+}
 
 // ---------------------------------------------------------------------------
 // 1. Device Index Validator (bounds, <-1, duplicate dst, same-storage overlap)
@@ -638,6 +678,202 @@ __global__ void k_quant_i8_sym_g128_fast(
     }
 }
 
+__device__ __forceinline__ void store8_packed_i8(int8_t* dp, const int (&q)[8], bool aligned8) {
+    if (aligned8) {
+        const uint32_t w0 = static_cast<uint32_t>(static_cast<uint8_t>(q[0])) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[1])) << 8) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[2])) << 16) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[3])) << 24);
+        const uint32_t w1 = static_cast<uint32_t>(static_cast<uint8_t>(q[4])) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[5])) << 8) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[6])) << 16) |
+            (static_cast<uint32_t>(static_cast<uint8_t>(q[7])) << 24);
+        *reinterpret_cast<uint2*>(dp) = make_uint2(w0, w1);
+    } else {
+        #pragma unroll
+        for (int k = 0; k < 8; ++k) {
+            dp[k] = static_cast<int8_t>(q[k]);
+        }
+    }
+}
+
+// 3c. quant_i8_sym vec16 path: contiguous group_size == 128, fp16/bf16.
+// Half-warp (16 lanes) per 128-element group (2 groups per warp), 16-byte uint4
+// load (8 elements/lane), 8-byte uint2 store, and FastDiv32 index decomposition.
+template <bool USE_PTRS, int DTYPE_TAG>
+__global__ void k_quant_i8_sym_g128_vec16(
+    const void* src_base,
+    int8_t* dst_base,
+    float* scale_base,
+    const void* const* src_ptrs,
+    void* const* dst_ptrs,
+    void* const* scale_ptrs,
+    const void* src_slot,
+    const void* dst_slot,
+    const void* src_t,
+    const void* dst_t,
+    int idx_dtype,
+    int has_t,
+    int strict_finite,
+    int64_t L,
+    int64_t n_ops,
+    FastDiv32 div_n_groups,
+    FastDiv32 div_S,
+    FastDiv32 div_T_copy,
+    uint32_t total_groups,
+    Strides6 ss_st,
+    Strides6 ds_st,
+    Strides6 sc_st,
+    int32_t* err_out
+) {
+    static_assert(DTYPE_TAG == DTYPE_FP16 || DTYPE_TAG == DTYPE_BF16,
+                  "k_quant_i8_sym_g128_vec16 only supports fp16 and bf16");
+
+    const int64_t l = blockIdx.z;
+    const int64_t op_i = blockIdx.y;
+    if (l >= L || op_i >= n_ops) return;
+
+    int64_t ss = 0, ds = 0, st = 0, dt = 0;
+    if (is_sentinel_op(src_slot, dst_slot, src_t, dst_t, idx_dtype, has_t, op_i, ss, ds, st, dt)) {
+        return;
+    }
+
+    const int lane = threadIdx.x & 31;
+    const int half_lane = threadIdx.x & 15;
+    const int half_warp_in_block = threadIdx.x >> 4;
+    const int half_warps_per_block = blockDim.x >> 4;
+    const unsigned half_mask = (lane < 16) ? 0x0000ffffu : 0xffff0000u;
+
+    const uint32_t g_global_start = static_cast<uint32_t>(blockIdx.x) * static_cast<uint32_t>(half_warps_per_block)
+        + static_cast<uint32_t>(half_warp_in_block);
+    const uint32_t g_stride = static_cast<uint32_t>(gridDim.x) * static_cast<uint32_t>(half_warps_per_block);
+
+    const void* s_layer = USE_PTRS
+        ? src_ptrs[l]
+        : static_cast<const char*>(src_base) + l * ss_st.s[0] * 2LL;
+    int8_t* d_layer = USE_PTRS
+        ? static_cast<int8_t*>(dst_ptrs[l])
+        : dst_base + l * ds_st.s[0];
+    float* sc_layer = USE_PTRS
+        ? static_cast<float*>(scale_ptrs[l])
+        : scale_base + l * sc_st.s[0];
+
+    const bool s_aligned16 = !USE_PTRS || ((reinterpret_cast<uintptr_t>(s_layer) & 15ULL) == 0ULL);
+    const bool d_aligned8  = !USE_PTRS || ((reinterpret_cast<uintptr_t>(d_layer) & 7ULL) == 0ULL);
+
+    for (uint64_t gi64 = g_global_start; gi64 < static_cast<uint64_t>(total_groups); gi64 += g_stride) {
+        uint32_t rem1 = 0u, rem2 = 0u;
+        uint32_t g = 0u, s_idx = 0u, t_loc = 0u, h = 0u;
+        div_n_groups.divmod(static_cast<uint32_t>(gi64), rem1, g);
+        div_S.divmod(rem1, rem2, s_idx);
+        div_T_copy.divmod(rem2, h, t_loc);
+
+        const int64_t t_src_idx = has_t ? st : static_cast<int64_t>(t_loc);
+        const int64_t t_dst_idx = has_t ? dt : static_cast<int64_t>(t_loc);
+        const int64_t d0 = static_cast<int64_t>(g) * 128LL;
+
+        const int64_t s_row_off = ss * ss_st.s[1] + static_cast<int64_t>(h) * ss_st.s[2]
+            + t_src_idx * ss_st.s[3] + static_cast<int64_t>(s_idx) * ss_st.s[4];
+        const int64_t d_row_off = ds * ds_st.s[1] + static_cast<int64_t>(h) * ds_st.s[2]
+            + t_dst_idx * ds_st.s[3] + static_cast<int64_t>(s_idx) * ds_st.s[4];
+        const int64_t sc_off = ds * sc_st.s[1] + static_cast<int64_t>(h) * sc_st.s[2]
+            + t_dst_idx * sc_st.s[3] + static_cast<int64_t>(s_idx) * sc_st.s[4]
+            + static_cast<int64_t>(g) * sc_st.s[5];
+
+        const char* sp = static_cast<const char*>(s_layer)
+            + (s_row_off + d0 + static_cast<int64_t>(half_lane) * 8LL) * 2LL;
+        int8_t* dp = d_layer + d_row_off + d0 + static_cast<int64_t>(half_lane) * 8LL;
+
+        float x[8];
+        if (s_aligned16) {
+            const uint4 v = *reinterpret_cast<const uint4*>(sp);
+            const uint32_t words[4] = {v.x, v.y, v.z, v.w};
+            #pragma unroll
+            for (int k = 0; k < 4; ++k) {
+                float2 f2;
+                if constexpr (DTYPE_TAG == DTYPE_FP16) {
+                    __half2 h2;
+                    std::memcpy(&h2, &words[k], sizeof(h2));
+                    f2 = __half22float2(h2);
+                } else {
+                    __nv_bfloat162 b2;
+                    std::memcpy(&b2, &words[k], sizeof(b2));
+                    f2 = __bfloat1622float2(b2);
+                }
+                x[2 * k]     = f2.x;
+                x[2 * k + 1] = f2.y;
+            }
+        } else if constexpr (DTYPE_TAG == DTYPE_FP16) {
+            const __half* s8 = reinterpret_cast<const __half*>(sp);
+            #pragma unroll
+            for (int k = 0; k < 8; ++k) {
+                x[k] = __half2float(s8[k]);
+            }
+        } else {
+            const __nv_bfloat16* s8 = reinterpret_cast<const __nv_bfloat16*>(sp);
+            #pragma unroll
+            for (int k = 0; k < 8; ++k) {
+                x[k] = __bfloat162float(s8[k]);
+            }
+        }
+
+        int local_nan = 0;
+        int local_inf = 0;
+        #pragma unroll
+        for (int k = 0; k < 8; ++k) {
+            local_nan |= isnan(x[k]) ? 1 : 0;
+            local_inf |= isinf(x[k]) ? 1 : 0;
+        }
+        const int has_nan = __any_sync(half_mask, local_nan);
+        const int has_inf = __any_sync(half_mask, local_inf);
+
+        if (has_nan || has_inf) {
+            if (half_lane == 0) {
+                if (strict_finite && err_out != nullptr) {
+                    atomicOr(err_out, ERR_NON_FINITE);
+                }
+                sc_layer[sc_off] = has_nan
+                    ? __int_as_float(0x7fc00000)
+                    : __int_as_float(0x7f800000);
+            }
+            int q[8];
+            #pragma unroll
+            for (int k = 0; k < 8; ++k) {
+                if (has_nan) {
+                    q[k] = 0;
+                } else {
+                    q[k] = isinf(x[k]) ? ((x[k] > 0.0f) ? 127 : -127) : 0;
+                }
+            }
+            store8_packed_i8(dp, q, d_aligned8);
+            continue;
+        }
+
+        float local_max = fabsf(x[0]);
+        #pragma unroll
+        for (int k = 1; k < 8; ++k) {
+            local_max = fmaxf(local_max, fabsf(x[k]));
+        }
+        #pragma unroll
+        for (int offset = 8; offset > 0; offset >>= 1) {
+            local_max = fmaxf(local_max, __shfl_xor_sync(half_mask, local_max, offset));
+        }
+
+        const float scale = (local_max > 0.0f) ? (local_max / 127.0f) : 1.0f;
+        if (half_lane == 0) {
+            sc_layer[sc_off] = scale;
+        }
+        const float inv_scale = 1.0f / scale;
+
+        int q[8];
+        #pragma unroll
+        for (int k = 0; k < 8; ++k) {
+            q[k] = static_cast<int>(fminf(127.0f, fmaxf(-127.0f, rintf(x[k] * inv_scale))));
+        }
+        store8_packed_i8(dp, q, d_aligned8);
+    }
+}
+
 template <bool USE_PTRS>
 __global__ void k_quant_i8_sym_small_group(
     const void* src_base,
@@ -1029,34 +1265,88 @@ int launch_impl(
         const int64_t n_groups = D / group_size;
         const int64_t total_groups = H_kv * T_copy * S * n_groups;
         if (group_size >= 32) {
-            constexpr int WARPS_PER_BLOCK = BLOCK / 32;
-            const unsigned int gx = static_cast<unsigned int>(
-                (total_groups + WARPS_PER_BLOCK - 1) / WARPS_PER_BLOCK
-            );
-            const unsigned int gx_cap = (gx > 65535u) ? 65535u : gx;
-            dim3 grid(gx_cap, static_cast<unsigned int>(n_ops), static_cast<unsigned int>(L));
-            if (group_size == 128 && ss_st.s[5] == 1 && ds_st.s[5] == 1) {
-                k_quant_i8_sym_g128_fast<USE_PTRS><<<grid, BLOCK, 0, stream>>>(
-                    src_base,
-                    static_cast<int8_t*>(dst_base),
-                    static_cast<float*>(dst_scales_base),
-                    src_ptrs, dst_ptrs, dst_scale_ptrs,
-                    src_slot, dst_slot, src_t, dst_t,
-                    data_dtype, idx_dtype, has_t, strict_finite,
-                    L, n_ops, H_kv, T_copy, S, n_groups,
-                    ss_st, ds_st, sc_st, err_out
-                );
+            bool vec16_quant = (group_size == 128) &&
+                (data_dtype == DTYPE_FP16 || data_dtype == DTYPE_BF16) &&
+                (ss_st.s[5] == 1) && (ds_st.s[5] == 1) &&
+                (n_groups >= 1 && n_groups <= 0xffffffffLL) &&
+                (S >= 1 && S <= 0xffffffffLL) &&
+                (T_copy >= 1 && T_copy <= 0xffffffffLL) &&
+                (H_kv >= 1 && H_kv <= 0xffffffffLL) &&
+                (total_groups >= 1 && total_groups <= 0xffffffffLL);
+            if (vec16_quant) {
+                for (int k = USE_PTRS ? 1 : 0; k < 5; ++k) {
+                    if ((ss_st.s[k] & 7LL) != 0 || (ds_st.s[k] & 7LL) != 0) {
+                        vec16_quant = false;
+                        break;
+                    }
+                }
+            }
+            if (vec16_quant && !USE_PTRS) {
+                vec16_quant = is_aligned_16(src_base) && is_aligned_8(dst_base);
+            }
+
+            if (vec16_quant) {
+                constexpr int HALF_WARPS_PER_BLOCK = BLOCK / 16;
+                const int64_t gx64 = (total_groups + HALF_WARPS_PER_BLOCK - 1) / HALF_WARPS_PER_BLOCK;
+                const unsigned int gx_cap = (gx64 > 65535LL) ? 65535u : static_cast<unsigned int>(gx64);
+                dim3 grid(gx_cap, static_cast<unsigned int>(n_ops), static_cast<unsigned int>(L));
+                const FastDiv32 div_n_groups = make_fast_div32(static_cast<uint32_t>(n_groups));
+                const FastDiv32 div_S = make_fast_div32(static_cast<uint32_t>(S));
+                const FastDiv32 div_T_copy = make_fast_div32(static_cast<uint32_t>(T_copy));
+                const uint32_t total_groups_u32 = static_cast<uint32_t>(total_groups);
+                if (data_dtype == DTYPE_FP16) {
+                    k_quant_i8_sym_g128_vec16<USE_PTRS, DTYPE_FP16><<<grid, BLOCK, 0, stream>>>(
+                        src_base,
+                        static_cast<int8_t*>(dst_base),
+                        static_cast<float*>(dst_scales_base),
+                        src_ptrs, dst_ptrs, dst_scale_ptrs,
+                        src_slot, dst_slot, src_t, dst_t,
+                        idx_dtype, has_t, strict_finite,
+                        L, n_ops, div_n_groups, div_S, div_T_copy, total_groups_u32,
+                        ss_st, ds_st, sc_st, err_out
+                    );
+                } else {
+                    k_quant_i8_sym_g128_vec16<USE_PTRS, DTYPE_BF16><<<grid, BLOCK, 0, stream>>>(
+                        src_base,
+                        static_cast<int8_t*>(dst_base),
+                        static_cast<float*>(dst_scales_base),
+                        src_ptrs, dst_ptrs, dst_scale_ptrs,
+                        src_slot, dst_slot, src_t, dst_t,
+                        idx_dtype, has_t, strict_finite,
+                        L, n_ops, div_n_groups, div_S, div_T_copy, total_groups_u32,
+                        ss_st, ds_st, sc_st, err_out
+                    );
+                }
             } else {
-                k_quant_i8_sym_warp<USE_PTRS><<<grid, BLOCK, 0, stream>>>(
-                    src_base,
-                    static_cast<int8_t*>(dst_base),
-                    static_cast<float*>(dst_scales_base),
-                    src_ptrs, dst_ptrs, dst_scale_ptrs,
-                    src_slot, dst_slot, src_t, dst_t,
-                    data_dtype, idx_dtype, has_t, strict_finite,
-                    L, n_ops, H_kv, T_copy, S, group_size, n_groups,
-                    ss_st, ds_st, sc_st, err_out
+                constexpr int WARPS_PER_BLOCK = BLOCK / 32;
+                const unsigned int gx = static_cast<unsigned int>(
+                    (total_groups + WARPS_PER_BLOCK - 1) / WARPS_PER_BLOCK
                 );
+                const unsigned int gx_cap = (gx > 65535u) ? 65535u : gx;
+                dim3 grid(gx_cap, static_cast<unsigned int>(n_ops), static_cast<unsigned int>(L));
+                if (group_size == 128 && ss_st.s[5] == 1 && ds_st.s[5] == 1) {
+                    k_quant_i8_sym_g128_fast<USE_PTRS><<<grid, BLOCK, 0, stream>>>(
+                        src_base,
+                        static_cast<int8_t*>(dst_base),
+                        static_cast<float*>(dst_scales_base),
+                        src_ptrs, dst_ptrs, dst_scale_ptrs,
+                        src_slot, dst_slot, src_t, dst_t,
+                        data_dtype, idx_dtype, has_t, strict_finite,
+                        L, n_ops, H_kv, T_copy, S, n_groups,
+                        ss_st, ds_st, sc_st, err_out
+                    );
+                } else {
+                    k_quant_i8_sym_warp<USE_PTRS><<<grid, BLOCK, 0, stream>>>(
+                        src_base,
+                        static_cast<int8_t*>(dst_base),
+                        static_cast<float*>(dst_scales_base),
+                        src_ptrs, dst_ptrs, dst_scale_ptrs,
+                        src_slot, dst_slot, src_t, dst_t,
+                        data_dtype, idx_dtype, has_t, strict_finite,
+                        L, n_ops, H_kv, T_copy, S, group_size, n_groups,
+                        ss_st, ds_st, sc_st, err_out
+                    );
+                }
             }
         } else {
             const unsigned int gx = static_cast<unsigned int>((total_groups + BLOCK - 1) / BLOCK);
