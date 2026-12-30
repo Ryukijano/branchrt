@@ -1,0 +1,24 @@
+{
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-12.6)",
+  "checks": [
+    {
+      "name": "ptr_table_float32_biasFalse",
+      "pass": true,
+      "detail": "max_abs=4.768e-07"
+    },
+    {
+      "name": "ptr_table_float16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ring_pos_sentinel_skip",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 3,
+  "total": 3,
+  "gpu": "NVIDIA L40S",
+  "torch": "2.11.0+cu126"
+}
