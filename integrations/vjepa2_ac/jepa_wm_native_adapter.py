@@ -32,10 +32,14 @@ _THIS_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _THIS_DIR.parents[1]
 _BRANCHRT_PY = _REPO_ROOT / "crates" / "branchrt-py" / "python"
 
-for _candidate_path in (_THIS_DIR, _BRANCHRT_PY):
-    _s = str(_candidate_path)
-    if _s not in sys.path:
-        sys.path.insert(0, _s)
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+try:
+    import branchrt as _branchrt_probe  # noqa: F401
+except ImportError:
+    _bp = str(_BRANCHRT_PY)
+    if _bp not in sys.path:
+        sys.path.append(_bp)
 
 try:
     import torch
