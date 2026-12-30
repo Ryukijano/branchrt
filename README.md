@@ -29,17 +29,20 @@ The GB10 axial-RoPE sanitizer logs predate a no-op `[[maybe_unused]]` warning cl
 | Workload | `torch.compile` | BranchRT CUDA | Result |
 |---|---:|---:|---|
 | K1 contiguous quant (1B/22M shapes, GB10 `f293f92`) | 2.528–3.068 ms | **2.474–2.974 ms** (`241.25–241.74 GB/s`) | **1.02–1.03× faster** vs `torch.compile` |
-| K1 contiguous quant (1B/22M shapes, L40S) | 672–682 GB/s | **702–710 GB/s** | **1.04× faster** |
-| K1 dequant (L40S) | 651–654 GB/s | **670–689 GB/s** | **1.03–1.06× faster** |
-| K1 separate-layer pointer-table quant (L40S) | 707.8 GB/s | 706.5 GB/s | **0.998× — parity** |
-| K2 trajectory-risk reduction (GB10 `f293f92`, fair `fp16` input) | **10.109 ms** (`10.125 ms` BranchRT, `252.42 GB/s`) | **14.86×** vs eager (`150.481 ms`) | **0.998× — parity** vs `torch.compile` |
-| K2 trajectory-risk reduction (L40S job `10267615`, fair `fp16` input) | **3.434 ms** (~744 GB/s) | 3.820 ms, 669 GB/s | **0.899× — `torch.compile` is ~10% faster** |
+| K1 contiguous quant (`22M_24L_B32`, L40S `v2` job `10299166`, `vec16`) | 1.060 ms (`676.8 GB/s`) | **1.014 ms (`707.8 GB/s`)** | **1.045× faster** (`16.60×` vs eager) |
+| K1 contiguous quant (`1B_40L_B16`, L40S `v2` job `10299166`, `vec16`) | 0.888 ms (`673.6 GB/s`) | **0.878 ms (`681.1 GB/s`)** | **1.011× faster** (`16.13×` vs eager) |
+| K1 dequant (`1B_40L_B16`, L40S `v2` job `10299166`) | 0.918 ms (`651.4 GB/s`) | **0.867 ms (`689.4 GB/s`)** | **1.059× faster** (`6.59×` vs eager) |
+| K1 separate-layer pointer-table quant (L40S `v2` job `10299166`) | 1.694 ms (`706.1 GB/s`) | 1.709 ms (`699.7 GB/s`) | **0.991× — parity** |
+| K2 trajectory-risk reduction (GB10 `f293f92`, fair `fp16` input) | **10.109 ms** | `10.125 ms` (`252.42 GB/s`; `14.86×` eager) | **0.998× — parity** vs `torch.compile` |
+| K2 trajectory-risk reduction (L40S `v2` job `10299166`, fair `fp16` input) | **3.433 ms** | **3.498 ms** (`730.7 GB/s`; `14.37×` eager) | **0.982× — near parity** (up from `0.899×`) |
 
-Job `10267615` re-ran K2 with the fixed `fair_fp16_input_cast_inside_timed_callable_v1` harness (matching `fp16` external inputs, `gamma=0.9`, `valid_len`, `step_dist`, `warmup=5, iters=20`) and zero `nvcc` warnings after dead-code cleanup. Eager `fp16`-input took `50.281 ms` (`13.16×`), confirming eager is the wrong baseline: Inductor beats the current scalar K2 CUDA kernel (`3.434 ms` vs `3.820 ms`). The archived pre-fix `1.80×` claim is retired. On the same job, hoisted-pointer RoPE (`hoisted_device_pointer_tables_v1`) measured **`4.021 ms` / `686.75 GB/s`** (up from `4.095 ms` / `674.4 GB/s`; remaining headroom is inside the scalar kernel). Raw artifacts: `reports/crossarch/aire-l40s-fair-20261228/`.
+Job `10299166` (`aire-l40s-v2`, `sm_89`, `0` spills, **12/12 `compute-sanitizer` runs green**) verified the vectorized K2 (`3.820 ms → 3.498 ms`, +9.2%) and `uint4`+`FastDiv32` K1 `vec16` kernels on L40S. The earlier archived K2 `1.80×` claim remains retired. For axial RoPE, the subsequent fused Q+K `Vec2` kernel (`axial_rope_kv.cu`) cut hot `fp16` register pressure from `48 → 24` regs (`0` spills across all 60 kernels, **11/11** local parity, **`241.84 GB/s` med / `245.00 GB/s` p25** = `94.5%–95.7%` of RTX 4060 `256 GB/s` peak, plus **7/7** parity & **4/4** sanitizers on Spark GB10); Aire L40S re-run awaits fresh Duo login. Raw L40S artifacts: `reports/crossarch/aire-l40s-v2/`.
+
+**Real-checkpoint E2E (DGX Spark GB10, `28bd14d`):** Both `jepa-wm-droid` (`bf16`, 8 branches, horizon 3) and `cosmos3-edge-policy-droid` (`bf16`, 4 branches, horizon 2, `diffusers 0.44.0` overlay) passed end-to-end through Rust `WorldEngine(..., backend="native")` (`zero_leak=True`, `host_copy_bytes=0`, `host_sync_ops=0`, `top1_match=True`; see `reports/stage1b/gb10_jepa_world_engine_native.json` and `reports/stage1c/gb10_cosmos3_world_engine_native.json`). CUDA DLPack capsule suite `test_dlpack_capsule.py` passed **`9/9`** on GB10 including `test_torch_cuda_capsule_if_available`.
 
 On L40S only, the valid K1 ~670–710 GB/s figures are roughly 75–80% of nominal 864 GB/s — evidence of memory-bandwidth efficiency on that GPU. This is more meaningful than large speedups vs. eager PyTorch, which is a weak baseline, and it must not be generalized to H200 where utilization is much lower.
 
-### H200 results (Calder job 1427560 — completed 2026-12-28)
+### H200 results (Calder job 1427560 — completed 2026-12-28; v2 job 1547985 queued 2026-12-29)
 
 Calder job `1427560` completed on 2026-12-28 (`torch 2.8.0+cu126`, Python 3.9, CUDA 13.3 toolkit). K1 parity remained **38/38**, axial RoPE/KV **7/7**, and K2 **11/11**. All five K1 `torch.compile` baselines in this job failed to build because the Calder Python environment lacks `Python.h`; the harness recorded those errors in JSON instead of failing nonzero. No H200 compile comparison is claimed. K2 had no `torch.compile` baseline on H200.
 
