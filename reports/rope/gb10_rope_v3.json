@@ -1,0 +1,69 @@
+{
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0)",
+  "checks": [
+    {
+      "name": "ptr_table_float32_biasFalse",
+      "pass": true,
+      "detail": "max_abs=4.768e-07"
+    },
+    {
+      "name": "ptr_table_float32_biasTrue",
+      "pass": true,
+      "detail": "max_abs=9.537e-07"
+    },
+    {
+      "name": "ptr_table_float16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_float16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=3.815e-06"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ring_pos_sentinel_skip",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130",
+  "bench": {
+    "L": 7,
+    "B": 128,
+    "Hq": 4,
+    "Hkv": 4,
+    "N": 602,
+    "D": 128,
+    "dtype": "float16",
+    "benchmark_schema": "hoisted_device_pointer_tables_v1",
+    "warmup": 5,
+    "iters": 20,
+    "median_ms": 27.729792594909668,
+    "min_ms": 23.863487243652344,
+    "max_ms": 31.048831939697266,
+    "rw_gb": 2.76168704,
+    "eff_gbps": 99.59277663356777,
+    "pointer_tables": {
+      "table_count": 5,
+      "hoisted_outside_timed_loop": true,
+      "device_tensor_construction_in_timed_loop": false
+    },
+    "residual_kernel_caveat": "This harness-only fix does not edit the CUDA kernel: scalar two-element loads/stores and runtime 64-bit div/mod indexing remain inside the kernel and require separate kernel-source optimization plus fresh measurements.",
+    "legacy_unfair_comparison_notice": "Archived pre-fix RoPE timings allocated five CUDA pointer-table tensors inside every timed iteration and are not comparable with this schema.",
+    "mem_available_gib": 103.37
+  }
+}
