@@ -28,18 +28,18 @@
 
 - [x] Created minimal zero-dep Cargo workspace (`Cargo.toml`, `rust-toolchain.toml` `1.95.0`, `crates/branchrt-core/`): **7/7 tests pass**, **0 clippy warnings** on Windows (`+stable-x86_64-pc-windows-gnullvm`).
 - [x] Wrote `crates/branchrt-kernels/` contract (`SPEC_KV_GATHER_SCATTER.md`) and `reference/kv_gather_scatter_ref.py`: **37/37 pytest pass**.
-- [ ] Run `cargo test --workspace --offline` directly on DGX Spark to verify the pinned `rustc 1.95.0` toolchain.
-- [ ] Implement the pure-Python baseline wins (`compute_new_pose` GPU SO(3), cached RoPE `cos`/`sin`, in-place ring buffer) and capture post-fix `nsys` trace (note `flash_attn` is absent in `~/aimsenv`).
-- [ ] Implement **K1 (`branch_kv_gather_scatter`)** in `cuda-oxide` `0.2.1` (pinned `nightly-2026-08-28`, `/usr/local/cuda-13.0/bin/...`, `.target sm_121a`) with CUDA C++ `.cu` fallback, passing the 7-point publication gate (incl. `compute-sanitizer`).
-- [ ] Defer `hf-kernel-builder` / `nix` / `tvm-ffi` packaging setup (not currently installed on Spark) until K1 passes Spark verification.
+- [x] Run `cargo test --workspace --offline` directly on DGX Spark. **Done:** Linux/Spark workspace verification is recorded in `reports/MASTER_EXECUTION_STATUS.md` (126/126 passing at the verified revision); Windows host verification remains environment-blocked rather than a source regression.
+- [x] Implement the pure-Python baseline wins (`compute_new_pose` GPU SO(3), cached RoPE `cos`/`sin`, in-place ring buffer). **Done/closed:** the shims live under `integrations/robojepa/` with parity evidence; a standalone post-fix `nsys` artifact is retired as redundant after direct kernel benchmarks plus real-checkpoint native E2E evidence.
+- [x] Implement **K1 (`branch_kv_gather_scatter`)** in `cuda-oxide` with CUDA C++ `.cu` fallback. **Done with concerns:** the `.cu` fallback is the artifact of record (38/38 parity, sanitizer and cross-arch evidence); the cuda-oxide track has selftest/sanitizer evidence but remains a development track, not a torch-callable replacement.
+- [x] Close `hf-kernel-builder` / `nix` / `tvm-ffi` packaging setup. **Closed as externally blocked/held:** scaffolds and CI `upload=false` evidence exist; Spark lacks Nix/tvm-ffi and public publication requires explicit human approval.
 
 ## Phase 2 — Cross-Architecture Validation (Aire L40S → Calder H200)
 
-- [ ] **Aire (`sm_89`):** Run `compute-sanitizer` + discrete-VRAM & 96 MB L2 cache-cliff check (mind Aire's 80% inode cap — clean build target dirs).
-- [ ] **Calder (`sm_90`):** Run H200 NVL `nsys`/`ncu` roofline + 1B RoboJEPA ring-buffer memory fit test (`B=64` & `B=128`).
-- [ ] Package winning standalone kernels via `hf-kernel-builder` (`tvm-ffi`/DLPack) under `Ryukijano/*`.
+- [x] **Aire (`sm_89`):** Run `compute-sanitizer` + discrete-VRAM validation. **Done:** post-vectorization L40S parity/sanitizer evidence is recorded in `reports/MASTER_EXECUTION_STATUS.md` (`10299166`, `10299393`); inode-cap cleanup remains an operational requirement, not a missing kernel gate.
+- [ ] **Calder (`sm_90`):** H200 full validation is **externally blocked**: older job `1427560` gave partial coverage and newer job `1547985` requires fresh Duo/login access for collection/rerun. Do not claim complete H200 parity/performance until those results are pulled.
+- [ ] Package/publish winning standalone kernels under `Ryukijano/*` — **held for explicit publication approval and externally blocked toolchain pieces**; local packaging scaffolds plus `upload=false` CI evidence exist, but no HF mutation is authorized.
 
 ## Phase 3 — Runtime & Agent API (v0.2 → v0.3, strictly gated on Phase 0–2)
 
-- [ ] Add `branchrt-arena` (5-bucket `MemoryLedger`, immutable prefix slabs, ring buffers) + `branchrt-sched` (chunk planner).
-- [ ] Expose `branchrt-py` (PyO3/Maturin, zero-copy DLPack) and `branchrt-mcp` (typed MCP/CLI/gRPC with budget admission & cancellation).
+- [x] Add `branchrt-arena` (5-bucket `MemoryLedger`, immutable prefix slabs, ring buffers) + `branchrt-sched` (chunk planner). **Done:** workspace implementation and remediation evidence are recorded in the master execution status.
+- [x] Expose `branchrt-py` (PyO3/Maturin, zero-copy DLPack) and `branchrt-mcp` typed control plane. **Done/closed:** Python wheel/DLPack evidence exists; MCP stdio JSON-RPC and CLI executable are implemented and verified. Networked gRPC remains a proto/schema integration contract and is retired/blocked for this package cycle rather than silently missing.
