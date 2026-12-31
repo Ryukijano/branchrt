@@ -184,10 +184,28 @@ impl DeviceArch {
     }
 
     /// Canonical SM tag (e.g., `"sm_121"`).
+    ///
+    /// This is the architecture-normalized control-plane/device identifier. It is
+    /// intentionally not always the exact `nvcc` compilation target; use
+    /// [`Self::cuda_compile_target`] for compiler invocation metadata.
     #[must_use]
     pub const fn sm_tag(self) -> &'static str {
         match self {
             Self::Gb10Sm121 => "sm_121",
+            Self::L40sSm89 => "sm_89",
+            Self::H200Sm90 | Self::Gh200Sm90 => "sm_90",
+        }
+    }
+
+    /// CUDA compilation target for architecture-specific `nvcc` invocations.
+    ///
+    /// GB10 uses the architecture-specific `sm_121a` target even though the
+    /// canonical control-plane tag is `sm_121`. Other supported architectures
+    /// currently use their canonical tags directly.
+    #[must_use]
+    pub const fn cuda_compile_target(self) -> &'static str {
+        match self {
+            Self::Gb10Sm121 => "sm_121a",
             Self::L40sSm89 => "sm_89",
             Self::H200Sm90 | Self::Gh200Sm90 => "sm_90",
         }

@@ -199,8 +199,11 @@ fn unified_memory_gb10_vs_discrete_h200_l40s_accounting() {
     assert!(!DeviceArch::Gh200Sm90.is_unified_memory());
 
     assert_eq!(DeviceArch::Gb10Sm121.sm_tag(), "sm_121");
+    assert_eq!(DeviceArch::Gb10Sm121.cuda_compile_target(), "sm_121a");
     assert_eq!(DeviceArch::L40sSm89.sm_tag(), "sm_89");
+    assert_eq!(DeviceArch::L40sSm89.cuda_compile_target(), "sm_89");
     assert_eq!(DeviceArch::H200Sm90.sm_tag(), "sm_90");
+    assert_eq!(DeviceArch::H200Sm90.cuda_compile_target(), "sm_90");
 
     let req = MemoryBuckets {
         weights_bytes: 2 * GIB,

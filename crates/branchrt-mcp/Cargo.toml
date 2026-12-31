@@ -20,11 +20,15 @@ branchrt-sched = { path = "../branchrt-sched" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
 
+[[bin]]
+name = "branchrt-mcp"
+path = "src/bin/branchrt-mcp.rs"
+required-features = ["cli"]
+
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
 
-# Standalone package: intentionally not listed in the root workspace `members`
-# (root Cargo.toml is a shared file this slice must not edit). An empty
-# [workspace] table makes this crate its own workspace root so `cargo test`
-# works in isolation; `branchrt-core` is still reachable via the path dep.
+# Workspace package: the root Cargo.toml lists this crate in `members`.
+# Historical slice notes claiming a standalone empty [workspace] table are stale;
+# no such table exists here, and path dependencies resolve through the workspace.

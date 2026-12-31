@@ -43,7 +43,7 @@ Tests:
 
 ## Design decisions / trade-offs
 
-- **Not a workspace member.** Root `Cargo.toml` is out of bounds; an empty `[workspace]` table makes the crate its own root. When the parent later adds `crates/branchrt-mcp` to `members`, remove the table and switch `version`/`edition`/`license`/`rust-version` to `*.workspace = true`.
+- **Workspace member.** The historical standalone-slice note is obsolete: the root `Cargo.toml` now lists `crates/branchrt-mcp` in `members`; no crate-local `[workspace]` table exists.
 - **Wire types are independent of core types.** Core types have no `serde` (zero-dep by design); the mcp layer owns serde-capable structs with `const` converters — keeps `branchrt-core` untouched.
 - **Sync trait.** `ExecutionService` is a plain `Send + Sync` trait (no async runtime dep); async wrappers land with the real transports.
 - **Proto is text-only.** No `tonic`/`prost` dep in this slice; parity is enforced textually by `proto_rpc_parity` + snake_case tag tests. `optional`/`repeated` map to `Option`/`Vec`; `metadata_json`/`details_json`/`target_spec_json` carry free-form JSON where the wire schema uses `serde_json::Value`.
@@ -55,6 +55,15 @@ None. Crates.io access from Spark worked; `serde`/`serde_json` locked and compil
 
 ## Integration notes / next actions
 
-- To wire into the workspace: add `"crates/branchrt-mcp"` to root `members`, drop the `[workspace]` table, adopt workspace package fields.
-- v0.3 real frontends: implement `ExecutionService` over the arena/sched crates; MCP SDK stdio/HTTP server, clap CLI, and `tonic` codegen for the proto each consume the same `tools.rs` types.
+- Workspace wiring is complete. The executable transport uses the existing tracked `src/bin/branchrt-mcp.rs` source, now registered as the `branchrt-mcp` binary target.
+- v0.3 transport closure: stdio JSON-RPC MCP and the CLI consume the same `tools.rs` types. Networked HTTP/`tonic` codegen remains future integration scope, not a claim for this package cycle.
 - gRPC codegen (`prost`) intentionally deferred — enable under `grpc` feature when networking is in scope.
+
+
+## 2026-12-31 UTC Update — stdio MCP/CLI executable registered and verified
+
+The original schema slice intentionally deferred executable transports. The existing tracked `src/bin/branchrt-mcp.rs` source has now been registered in `Cargo.toml` with `required-features = ["cli"]`; the source file is byte-identical to `HEAD`, so the actual gap was manifest registration rather than missing source. It provides default/`stdio` line-delimited JSON-RPC 2.0 MCP transport, `list-tools`, one-shot `call <tool> [json_payload]`, architecture/memory-budget/trace-root flags, and a scheduler-backed deterministic `MockAdapter` service for offline package validation.
+
+Spark verification (`~/projects/branchrt`, `cargo test -p branchrt-mcp --offline`): **1 lib test + 5 dispatch/stdio tests + 7 scheduler-service tests + 10 schema tests passed; 0 failed**. Direct smoke evidence: `list-tools` emitted 10 tools; `call discover_capabilities {}` returned valid capability JSON; piped stdio initialize/tools-list returned server `branchrt-mcp 0.1.0` and 10 tools.
+
+Closure decision: stdio MCP + CLI is the implementable package transport. Networked HTTP/gRPC servers are not claimed in this package cycle; the proto and transport schema remain integration contracts.
