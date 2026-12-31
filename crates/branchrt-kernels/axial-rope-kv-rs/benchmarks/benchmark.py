@@ -26,7 +26,7 @@ def main() -> int:
 
     lib = verify_spark.load_lib(Path(args.so))
     print("Loaded:", lib.branchrt_axial_rope_version().decode())
-    bench = verify_spark.run_bench(lib)
+    bench = verify_spark.run_bench(lib, so_path=Path(args.so))
     payload = {
         "kernel": "axial-rope-kv-rs",
         "track": "cuda-cxx-fallback",

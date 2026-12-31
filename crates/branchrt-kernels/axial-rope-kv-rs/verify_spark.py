@@ -5,10 +5,16 @@ from __future__ import annotations
 import argparse
 import ast
 import ctypes
+import hashlib
 import json
 import math
+import os
+import platform
+import shutil
 import statistics
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import torch
@@ -35,6 +41,138 @@ def mem_available_gib() -> float:
     except OSError:
         pass
     return torch.cuda.mem_get_info()[0] / 1024**3
+
+
+def _run_text(cmd, cwd=None):
+    try:
+        proc = subprocess.run(
+            cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            text=True, timeout=5, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return proc.stdout.strip() if proc.returncode == 0 else None
+
+
+def git_provenance():
+    """Controlled git provenance without embedding filenames or environment.
+
+    Build machines sometimes receive a source snapshot without .git metadata.
+    In that case the orchestrator may explicitly stamp the three controlled
+    values below; arbitrary environment variables are never copied.
+    """
+    repo = ROOT.parents[2] if len(ROOT.parents) >= 3 else ROOT
+    rev = _run_text(["git", "rev-parse", "HEAD"], cwd=repo)
+    status = _run_text(["git", "status", "--porcelain"], cwd=repo)
+    status_count = None if status is None else (0 if not status else len(status.splitlines()))
+    source = "git"
+
+    env_rev = os.environ.get("BRANCHRT_SOURCE_GIT_REV")
+    if env_rev:
+        rev = env_rev
+        source = "controlled_env"
+    env_dirty = os.environ.get("BRANCHRT_SOURCE_GIT_DIRTY")
+    if env_dirty is not None:
+        dirty = env_dirty.strip().lower() in {"1", "true", "yes"}
+        source = "controlled_env"
+    else:
+        dirty = None if status_count is None else status_count != 0
+    env_count = os.environ.get("BRANCHRT_SOURCE_GIT_STATUS_ENTRIES")
+    if env_count is not None:
+        try:
+            status_count = int(env_count)
+            source = "controlled_env"
+        except ValueError:
+            pass
+
+    return {
+        "git_rev": rev,
+        "git_dirty": dirty,
+        "git_status_entry_count": status_count,
+        "git_provenance_source": source,
+    }
+
+
+def sha256_file(path: Path) -> str | None:
+    try:
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except OSError:
+        return None
+
+
+def nvcc_version() -> str | None:
+    candidates = [Path("/usr/local/cuda-13.0/bin/nvcc")]
+    found = shutil.which("nvcc")
+    if found:
+        candidates.append(Path(found))
+    for nvcc in candidates:
+        if not nvcc.exists():
+            continue
+        out = _run_text([str(nvcc), "--version"])
+        if out:
+            for line in out.splitlines():
+                if "release" in line:
+                    return line.strip()
+            return out.splitlines()[-1].strip()
+    return None
+
+
+def benchmark_provenance(kernel_version: str, so_path: Path | None = None, seed: int = 0) -> dict:
+    """Benchmark-artifact provenance using only controlled, non-secret fields.
+
+    `gatekeeper_provenance_v1` is the schema of record for Python benchmark
+    artifacts. It is intentionally distinct from the smaller control-plane
+    `Provenance` used in `branchrt.core.v0.1` traces. Dirty-tree metadata is a
+    conservative qualifier, not a causal attribution: artifacts do not infer
+    whether dirt came from this harness or unrelated source edits; snapshot
+    builders must use the controlled stamping variables when `.git` is absent
+    or when they can attest a clean source snapshot.
+    """
+    git = git_provenance()
+    arch = "cpu"
+    gpu = None
+    if torch.cuda.is_available():
+        major, minor = torch.cuda.get_device_capability(0)
+        props = torch.cuda.get_device_properties(0)
+        arch = f"sm_{major}{minor}"
+        gpu = {
+            "name": torch.cuda.get_device_name(0),
+            "capability": arch,
+            "total_memory_bytes": int(props.total_memory),
+        }
+    nvcc = nvcc_version()
+    cuda_toolkit = torch.version.cuda
+    if nvcc and "release " in nvcc:
+        cuda_toolkit = nvcc.split("release ", 1)[1].split(",", 1)[0].strip()
+    payload = {
+        "schema": "gatekeeper_provenance_v1",
+        "generated_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        **git,
+        # Canonical BranchRT Gatekeeper provenance fields (Blueprint §4.3).
+        "git_rev": git["git_rev"] or "unknown",
+        "toolchain": f"python-{platform.python_version()}+torch-{torch.__version__}",
+        "cuda_ver": cuda_toolkit,
+        "arch": arch,
+        "seed": int(seed),
+        "model_id": "axial-rope-kv-rs",
+        # Controlled benchmark metadata that makes the canonical fields auditable.
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "torch_cuda": torch.version.cuda,
+        "nvcc": nvcc,
+        "kernel_version": kernel_version,
+        "benchmark_seed": seed,
+    }
+    if gpu is not None:
+        payload["gpu"] = gpu
+    if so_path is not None:
+        path = Path(so_path)
+        payload["kernel_so_sha256"] = sha256_file(path)
+    return payload
 
 
 def load_lib(path: Path):
@@ -221,7 +359,28 @@ def validate_benchmark_source(source: str) -> None:
 
 def run_self_test() -> int:
     """CPU-only validation for Windows/CI hosts without a CUDA device or .so."""
-    validate_benchmark_source(Path(__file__).read_text(encoding="utf-8"))
+    source = Path(__file__).read_text(encoding="utf-8")
+    validate_benchmark_source(source)
+    if "benchmark_provenance(" not in source or '"provenance": benchmark_provenance' not in source:
+        raise AssertionError("benchmark artifacts must embed controlled Gatekeeper provenance")
+    prov = benchmark_provenance("selftest-kernel-version", so_path=None, seed=0)
+    for key in ("schema", "generated_utc", "git_rev", "toolchain", "cuda_ver", "arch", "seed", "model_id", "git_dirty", "python", "torch", "torch_cuda", "kernel_version", "benchmark_seed"):
+        if key not in prov:
+            raise AssertionError(f"provenance missing {key}")
+    if prov["schema"] != "gatekeeper_provenance_v1":
+        raise AssertionError("benchmark provenance schema-of-record mismatch")
+    if set(prov) & {"env", "environment", "token", "password", "secret"}:
+        raise AssertionError("provenance must not dump environment or secrets")
+    if not isinstance(prov["git_rev"], str) or not prov["git_rev"]:
+        raise AssertionError("canonical git_rev must be a non-empty string")
+    if not isinstance(prov["seed"], int) or not isinstance(prov["toolchain"], str):
+        raise AssertionError("canonical seed/toolchain types do not match Gatekeeper provenance")
+    if not isinstance(prov["git_dirty"], (bool, type(None))):
+        raise AssertionError("git_dirty must be boolean or unknown")
+    if not isinstance(prov["git_status_entry_count"], (int, type(None))):
+        raise AssertionError("git_status_entry_count must be an integer count or unknown")
+    if prov["git_provenance_source"] not in {"git", "controlled_env"}:
+        raise AssertionError("git provenance source must be controlled and explicit")
 
     device = torch.device("cpu")
     qs = [torch.randn(2, 3, device=device), torch.randn(2, 3, device=device)]
@@ -260,11 +419,11 @@ def run_self_test() -> int:
     return 0
 
 
-def run_bench(lib):
+def run_bench(lib, so_path=None, seed=0):
     if mem_available_gib() < 30:
         return {"skipped": f"low memory {mem_available_gib():.1f} GiB"}
     L, B, Hq, Hkv, N, D, T, S = 7, 128, 4, 4, 602, 128, 8, 602
-    qs, ks, qos, kos, caches, cq, sq, ck, sk, _, _, rp = make_case(B,Hq,Hkv,N,N,D,T,S,L=L,dtype=torch.float16)
+    qs, ks, qos, kos, caches, cq, sq, ck, sk, _, _, rp = make_case(B,Hq,Hkv,N,N,D,T,S,L=L,dtype=torch.float16,seed=seed)
     prepared_ptrs = prepare_ptr_arrays(qs, ks, qos, kos, caches)
     def run():
         return launch_prepped(lib, prepared_ptrs, L, cq, sq, ck, sk, None, None, rp,
@@ -295,6 +454,10 @@ def run_bench(lib):
                 "Archived pre-fix RoPE timings allocated five CUDA pointer-table tensors "
                 "inside every timed iteration and are not comparable with this schema."
             ),
+            "benchmark_seed": seed,
+            "provenance": benchmark_provenance(
+                lib.branchrt_axial_rope_version().decode(), so_path=so_path, seed=seed
+            ),
             "mem_available_gib": round(mem_available_gib(), 2)}
 
 
@@ -316,7 +479,7 @@ def main():
                "passed": sum(c["pass"] for c in checks), "total": len(checks),
                "gpu": torch.cuda.get_device_name(0), "torch": torch.__version__}
     if args.bench and not args.sanitizer_only:
-        payload["bench"] = run_bench(lib)
+        payload["bench"] = run_bench(lib, so_path=Path(args.so))
     Path(args.out_json).write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Parity {payload['passed']}/{payload['total']} -> {args.out_json}")
     if payload["passed"] != payload["total"]:

@@ -1,0 +1,95 @@
+{
+  "version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0, sm_121a)",
+  "checks": [
+    {
+      "name": "ptr_table_float32_biasFalse",
+      "pass": true,
+      "detail": "max_abs=4.768e-07"
+    },
+    {
+      "name": "ptr_table_float32_biasTrue",
+      "pass": true,
+      "detail": "max_abs=9.537e-07"
+    },
+    {
+      "name": "ptr_table_float16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_float16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=3.815e-06"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasFalse",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ptr_table_bfloat16_biasTrue",
+      "pass": true,
+      "detail": "max_abs=0.000e+00"
+    },
+    {
+      "name": "ring_pos_sentinel_skip",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "gpu": "NVIDIA GB10",
+  "torch": "2.11.0+cu130",
+  "bench": {
+    "L": 7,
+    "B": 128,
+    "Hq": 4,
+    "Hkv": 4,
+    "N": 602,
+    "D": 128,
+    "dtype": "float16",
+    "benchmark_schema": "hoisted_device_pointer_tables_v1",
+    "warmup": 5,
+    "iters": 20,
+    "median_ms": 13.61784029006958,
+    "min_ms": 13.046784400939941,
+    "max_ms": 14.300640106201172,
+    "rw_gb": 2.76168704,
+    "eff_gbps": 202.79919437841264,
+    "pointer_tables": {
+      "table_count": 5,
+      "hoisted_outside_timed_loop": true,
+      "device_tensor_construction_in_timed_loop": false
+    },
+    "residual_kernel_caveat": "This harness-only fix does not edit the CUDA kernel: scalar two-element loads/stores and runtime 64-bit div/mod indexing remain inside the kernel and require separate kernel-source optimization plus fresh measurements.",
+    "legacy_unfair_comparison_notice": "Archived pre-fix RoPE timings allocated five CUDA pointer-table tensors inside every timed iteration and are not comparable with this schema.",
+    "benchmark_seed": 0,
+    "provenance": {
+      "schema": "gatekeeper_provenance_v1",
+      "generated_utc": "2026-12-31T07:37:28.144184Z",
+      "git_rev": "202d2a9fb2bf1f4b0e8fd5c6d7021f1d8a7f3060",
+      "git_dirty": true,
+      "git_status_entry_count": 9,
+      "git_provenance_source": "controlled_env",
+      "toolchain": "python-3.12.3+torch-2.11.0+cu130",
+      "cuda_ver": "13.0",
+      "arch": "sm_121",
+      "seed": 0,
+      "model_id": "axial-rope-kv-rs",
+      "python": "3.12.3",
+      "torch": "2.11.0+cu130",
+      "torch_cuda": "13.0",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "kernel_version": "branchrt-fused-axial-rope-kv 0.1.0 (cuda-13.0, sm_121a)",
+      "benchmark_seed": 0,
+      "gpu": {
+        "name": "NVIDIA GB10",
+        "capability": "sm_121",
+        "total_memory_bytes": 130663170048
+      },
+      "kernel_so_sha256": "7b3fb9d13ac560e1a65db122be002feb9c892b65c9934bf1157aea6a10075f0b"
+    },
+    "mem_available_gib": 100.35
+  }
+}

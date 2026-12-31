@@ -26,6 +26,10 @@
 #define BRANCHRT_CUDA_TAG "cuda-unknown"
 #endif
 
+#ifndef BRANCHRT_TARGET_ARCH
+#define BRANCHRT_TARGET_ARCH "unknown-arch"
+#endif
+
 namespace {
 
 constexpr int DTYPE_FP32 = 0;
@@ -628,7 +632,7 @@ int launch_typed(
 extern "C" {
 
 const char* branchrt_axial_rope_version(void) {
-    return "branchrt-fused-axial-rope-kv 0.1.0 (" BRANCHRT_CUDA_TAG ")";
+    return "branchrt-fused-axial-rope-kv 0.1.0 (" BRANCHRT_CUDA_TAG ", " BRANCHRT_TARGET_ARCH ")";
 }
 
 int branchrt_axial_rope_kv_launch_ptrs(
